@@ -8,7 +8,7 @@ Celebrating transience, Buffer provides a minimal editing space for all those th
 
 ## Install
 
-<a href="https://flathub.org/apps/details/org.gnome.gitlab.cheywood.Buffer"><img src="https://flathub.org/assets/badges/flathub-badge-i-en.png" width="190px" /></a>
+<a href="https://flathub.org/apps/details/org.gnome.gitlab.cheywood.Buffer"><img src="https://flathub.org/api/badge?svg&locale=en&light" width="240" alt="Get it on Flathub" /></a>
 
 ## Issues & contact
 
