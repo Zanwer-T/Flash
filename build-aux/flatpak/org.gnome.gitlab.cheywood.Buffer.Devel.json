@@ -36,8 +36,8 @@
             {
                 "type": "git",
                 "url": "https://gitlab.gnome.org/chergert/libspelling.git",
-                "commit": "0e9b8b2187ecda4dc1ce48a9bcc9a9976490fda2",
-                "tag": "0.2.1"
+                "commit": "47f1d5e7a09b5affef343cb4a45c3040b4238e08",
+                "tag": "0.4.6"
             }
           ]
         },
