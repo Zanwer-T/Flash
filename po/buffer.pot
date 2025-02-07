@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-11 13:12+1000\n"
+"POT-Creation-Date: 2025-02-07 16:48+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,22 +18,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
 msgstr ""
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
-msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
-"buffer;gnome;gtk;"
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
+msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
 msgstr ""
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
@@ -163,19 +161,19 @@ msgstr ""
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:26 data/ui/theme_selector.ui:29
+#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
 msgid "Follow System Style"
 msgstr ""
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:45 data/ui/theme_selector.ui:48
+#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
 msgid "Light Style"
 msgstr ""
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:64 data/ui/theme_selector.ui:67
+#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
 msgid "Dark Style"
 msgstr ""
 
@@ -184,9 +182,27 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
+#. Translators: Menu item
+#: data/ui/window.ui:24
+msgid "Help Moving The Window"
+msgstr ""
+
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:22
+#: data/ui/window.ui:29
 msgid "About Buffer"
+msgstr ""
+
+#: buffer/application.py:238
+msgid ""
+"Buffer is designed for keyboard workflows on the desktop.\n"
+"\n"
+"One of the easiest ways to move windows under most Linux desktop "
+"environments is by holding the super key and dragging the window. For many "
+"of us the super key is the button on the keyboard with a Microsoft Windows "
+"logo on it.\n"
+"\n"
+"While less convenient it's also possible to move the window by dragging from "
+"the area around the menu button."
 msgstr ""
 
 #. Translators: Description, {0} the current position in {1} a number of search results
@@ -196,23 +212,23 @@ msgid "{0} of {1}"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:216
+#: buffer/window.py:226
 msgid "Line length limit already disabled"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: buffer/window.py:236
 msgid "Line length limit disabled"
 msgstr ""
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:487
+#: buffer/window.py:498
 #, python-brace-format
 msgid "Line length now {0}px"
 msgstr ""
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:493
+#: buffer/window.py:504
 #, python-brace-format
 msgid "Font size now {0}pt"
 msgstr ""

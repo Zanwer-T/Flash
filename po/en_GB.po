@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-11 13:12+1000\n"
-"PO-Revision-Date: 2024-09-11 13:12+1000\n"
+"POT-Creation-Date: 2025-02-07 16:48+1000\n"
+"PO-Revision-Date: 2025-02-07 16:49+1000\n"
 "Last-Translator: Chris Heywood <nospam@nospam.nospam>\n"
 "Language-Team: \n"
 "Language: en_GB\n"
@@ -18,25 +18,25 @@ msgstr ""
 "X-Generator: Poedit 3.4.4\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
 msgstr "Buffer"
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr "Embrace ephemeral text"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
 msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;"
-"temporary;buffer;gnome;gtk;"
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
+"buffer;gnome;gtk;"
 msgstr ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;"
-"temporary;buffer;gnome;gtk;"
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
+"buffer;gnome;gtk;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:48
@@ -74,13 +74,11 @@ msgstr "Back"
 
 #. Translators: Button tooltip
 #: data/ui/editor_search_header_bar.ui:39
-#| msgid "Previous match"
 msgid "Previous Match"
 msgstr "Previous Match"
 
 #. Translators: Button tooltip
 #: data/ui/editor_search_header_bar.ui:47
-#| msgid "Next match"
 msgid "Next Match"
 msgstr "Next Match"
 
@@ -92,14 +90,12 @@ msgstr "Replace"
 #. Translators: Button tooltip
 #. Translators: Button
 #: data/ui/font_size_selector.ui:15 data/ui/font_size_selector.ui:19
-#| msgid "Zoom out"
 msgid "Zoom Out"
 msgstr "Zoom Out"
 
 #. Translators: Button tooltip
 #. Translators: Button
 #: data/ui/font_size_selector.ui:35 data/ui/font_size_selector.ui:39
-#| msgid "Zoom in"
 msgid "Zoom In"
 msgstr "Zoom In"
 
@@ -172,22 +168,19 @@ msgstr "Show Recovery Files"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:26 data/ui/theme_selector.ui:29
-#| msgid "Follow system style"
+#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
 msgid "Follow System Style"
 msgstr "Follow System Style"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:45 data/ui/theme_selector.ui:48
-#| msgid "Light style"
+#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
 msgid "Light Style"
 msgstr "Light Style"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:64 data/ui/theme_selector.ui:67
-#| msgid "Dark style"
+#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
 msgid "Dark Style"
 msgstr "Dark Style"
 
@@ -196,10 +189,37 @@ msgstr "Dark Style"
 msgid "Preferences"
 msgstr "Preferences"
 
+#. Translators: Menu item
+#: data/ui/window.ui:24
+msgid "Help Moving The Window"
+msgstr "Help Moving The Window"
+
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:22
+#: data/ui/window.ui:29
 msgid "About Buffer"
 msgstr "About Buffer"
+
+#: buffer/application.py:238
+msgid ""
+"Buffer is designed for keyboard workflows on the desktop.\n"
+"\n"
+"One of the easiest ways to move windows under most Linux desktop "
+"environments is by holding the super key and dragging the window. For many "
+"of us the super key is the button on the keyboard with a Microsoft Windows "
+"logo on it.\n"
+"\n"
+"While less convenient it's also possible to move the window by dragging from "
+"the area around the menu button."
+msgstr ""
+"Buffer is designed for keyboard workflows on the desktop.\n"
+"\n"
+"One of the easiest ways to move windows under most Linux desktop "
+"environments is by holding the super key and dragging the window. For many "
+"of us the super key is the button on the keyboard with a Microsoft Windows "
+"logo on it.\n"
+"\n"
+"While less convenient it's also possible to move the window by dragging from "
+"the area around the menu button."
 
 #. Translators: Description, {0} the current position in {1} a number of search results
 #: buffer/editor_search_entry.py:66
@@ -208,23 +228,23 @@ msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
 #. Translators: Description, notification
-#: buffer/window.py:216
+#: buffer/window.py:226
 msgid "Line length limit already disabled"
 msgstr "Line length limit already disabled"
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: buffer/window.py:236
 msgid "Line length limit disabled"
 msgstr "Line length limit disabled"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:487
+#: buffer/window.py:498
 #, python-brace-format
 msgid "Line length now {0}px"
 msgstr "Line length now {0}px"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:493
+#: buffer/window.py:504
 #, python-brace-format
 msgid "Font size now {0}pt"
 msgstr "Font size now {0}pt"
