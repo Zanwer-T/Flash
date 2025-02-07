@@ -237,8 +237,8 @@ class Application(Adw.Application):
         text = _(
             "Buffer is designed for keyboard workflows on the desktop.\n\n"
             "One of the easiest ways to move windows under most Linux desktop environments is by "
-            "holding the super key and dragging the window. For many of us the super key is the "
-            "button on the keyboard with a Microsoft Windows logo on it.\n\n"
+            "holding the super key and dragging the window. The super key is typically found "
+            "between ctrl and alt with a Microsoft Windows logo on it.\n\n"
             "While less convenient it's also possible to move the window by dragging from the area "
             "around the menu button."
         )
