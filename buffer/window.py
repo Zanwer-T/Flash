@@ -4,7 +4,6 @@ import gi
 gi.require_version("GtkSource", "5")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango
 
-import logging
 import time
 from typing import Optional
 
@@ -13,6 +12,7 @@ from buffer import const
 from buffer.editor_text_view import EditorTextView
 from buffer.font_size_selector import FontSizeSelector
 from buffer.theme_selector import ThemeSelector
+from buffer.utils import get_logger
 
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/window.ui")
@@ -37,6 +37,7 @@ class Window(Adw.ApplicationWindow):
 
     def __init__(self, app: Adw.Application, dbus_proxy: Optional[Gio.DBusProxy]):
         super().__init__(application=app)
+        self.__logger = get_logger(__name__)
 
         self.__dbus_proxy = dbus_proxy
 
@@ -71,7 +72,9 @@ class Window(Adw.ApplicationWindow):
         self.set_default_size(width, height)
 
         if self.__dbus_proxy is None:
-            logging.warning("Unable to establish D-Bus proxy for FreeDesktop.org font setting")
+            self.__logger.warning(
+                "Unable to establish D-Bus proxy for FreeDesktop.org font setting"
+            )
         else:
             self.__load_font_family_from_setting()
             self.__dbus_proxy.connect_object("g-signal", self.__on_desktop_setting_changed, None)
@@ -212,7 +215,7 @@ class Window(Adw.ApplicationWindow):
 
     def __on_line_length_changed(self) -> None:
         length = config_manager.get_line_length()
-        logging.info(f"Line length now {length}px")
+        self.__logger.info(f"Line length now {length}px")
         self.__refresh_line_length_from_setting()
 
     def __on_increase_line_length(self) -> None:
@@ -443,7 +446,9 @@ class Window(Adw.ApplicationWindow):
                 cancellable=None,
             )
         except GLib.GError as e:
-            logging.warning("Unable to access D-Bus FreeDesktop.org font family setting: %s", e)
+            self.__logger.warning(
+                "Unable to access D-Bus FreeDesktop.org font family setting: %s", e
+            )
             return
 
         self.__process_desktop_settings(variant)

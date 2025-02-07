@@ -16,6 +16,7 @@ from buffer.emergency_saves_manager import EmergencySavesManager
 from buffer.preferences_dialog import PreferencesDialog
 from buffer.widgets import load_widgets
 from buffer.window import Window
+from buffer.utils import get_logger
 
 
 class Application(Adw.Application):
@@ -56,6 +57,8 @@ class Application(Adw.Application):
         signal(SIGINT, lambda _s, _f: self.__quit())
         signal(SIGTERM, lambda _s, _f: self.__quit())
 
+        self.__logger = get_logger(__name__)
+
     def __on_handle_local_options(self, _obj: GObject.Object, options: GLib.VariantDict) -> int:
         """Handle options, setup logging."""
         options = options.end().unpack()
@@ -67,7 +70,7 @@ class Application(Adw.Application):
             loglevel = logging.DEBUG
 
         logging.basicConfig(
-            format="%(asctime)s | %(module)s | %(levelname)s | %(message)s",
+            format="%(asctime)s | %(name)s | %(levelname)s | %(message)s",
             datefmt="%H:%M:%S",
             level=loglevel,
         )
@@ -203,7 +206,7 @@ class Application(Adw.Application):
         if self.__base_css_provider is None:
             self.__base_css_provider = Gtk.CssProvider()
             if not self.__base_css_provider:
-                logging.warning("Failed to get CSS provider")
+                self.__logger.warning("Failed to get CSS provider")
                 return
             self.__base_css_provider.load_from_resource(self.__base_css_resource)
         else:

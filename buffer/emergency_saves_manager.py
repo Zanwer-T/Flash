@@ -1,12 +1,12 @@
 from gi.repository import Gio, GObject, GLib
 
 import datetime
-import logging
 import os
 from pathlib import Path
 from typing import Optional
 
 import buffer.config_manager as config_manager
+from buffer.utils import get_logger
 
 
 class EmergencySavesManager(GObject.Object):
@@ -16,6 +16,7 @@ class EmergencySavesManager(GObject.Object):
 
     def __init__(self) -> None:
         super().__init__()
+        self.__logger = get_logger(__name__)
 
     def save(self, contents: str) -> None:
         """Save to file.
@@ -37,7 +38,7 @@ class EmergencySavesManager(GObject.Object):
             try:
                 os.makedirs(self.DIRECTORY)
             except OSError as e:
-                logging.warning(
+                self.__logger.warning(
                     f"Failed to create emergency recovery directory {self.DIRECTORY}: %s", e
                 )
                 return False
@@ -60,9 +61,9 @@ class EmergencySavesManager(GObject.Object):
             with open(filename, "w") as f:
                 f.write(contents)
         except OSError as e:
-            logging.warning(f"Failed to save to {filename}: %s", e)
+            self.__logger.warning(f"Failed to save to {filename}: %s", e)
             return
-        logging.info(f"Saved to {filename}")
+        self.__logger.info(f"Saved to {filename}")
 
     def __trim(self) -> None:
         paths = sorted(Path(self.DIRECTORY).iterdir(), key=os.path.getmtime)
@@ -71,14 +72,14 @@ class EmergencySavesManager(GObject.Object):
         if len(paths) > limit:
             for path in paths[: len(paths) - limit]:
                 try:
-                    logging.debug(f"Trimming {path}")
+                    self.__logger.debug(f"Trimming {path}")
                     Path.unlink(path)
                 except OSError as e:
-                    logging.warning(
+                    self.__logger.warning(
                         f"Failed to remove {path} for emergency recovery trimming: %s", e
                     )
         else:
-            logging.debug(f"Not trimming recovery files, count {len(paths)} < {limit}")
+            self.__logger.debug(f"Not trimming recovery files, count {len(paths)} < {limit}")
 
     @staticmethod
     def show_directory() -> None:

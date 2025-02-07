@@ -4,12 +4,12 @@ gi.require_version("GtkSource", "5")
 from gi.repository import Gdk, GLib, GObject, Gtk, GtkSource
 
 import locale
-import logging
 import re
 import sys
 from typing import Callable, Optional
 
 import buffer.config_manager as config_manager
+from buffer.utils import get_logger
 
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/editor_text_view.ui")
@@ -35,6 +35,7 @@ class EditorTextView(GtkSource.View):
 
     def __init__(self) -> None:
         super().__init__()
+        self.__logger = get_logger(__name__)
 
         self.__line_length = -1
         self.__font_family = "monospace"
@@ -194,15 +195,19 @@ class EditorTextView(GtkSource.View):
         pref_language = config_manager.get_spelling_language()
         if pref_language:
             language_code: Optional[str] = pref_language
-            logging.debug(f'Attempting to use spelling language from preference "{pref_language}"')
+            self.__logger.debug(
+                f'Attempting to use spelling language from preference "{pref_language}"'
+            )
         else:
             language_code, _ = locale.getdefaultlocale()
             if not language_code:
-                logging.warning(
+                self.__logger.warning(
                     "Failed to determine default locale, abandoning spelling initialisation"
                 )
                 return
-            logging.debug(f'Attempting to use locale default spelling language "{language_code}"')
+            self.__logger.debug(
+                f'Attempting to use locale default spelling language "{language_code}"'
+            )
 
         self.__spellchecker = Spelling.Checker.get_default()
         self.__spellchecker.set_language(language_code)
@@ -228,7 +233,7 @@ class EditorTextView(GtkSource.View):
 
         language_in_use = self.__spellchecker.get_language()
         if language_in_use != pref_language:
-            logging.warning(
+            self.__logger.warning(
                 f'Spelling language from preference "{pref_language}" not found, clearing'
                 " preference"
             )
@@ -238,10 +243,12 @@ class EditorTextView(GtkSource.View):
                 gi.require_version("Spelling", "1")
                 from gi.repository import Spelling
 
-            logging.info("Available languages:")
+            self.__logger.info("Available languages:")
             provider = Spelling.Provider.get_default()
             for language_info in provider.list_languages():
-                logging.info(" - %s (%5s)" % (language_info.get_name(), language_info.get_code()))
+                self.__logger.info(
+                    " - %s (%5s)" % (language_info.get_name(), language_info.get_code())
+                )
 
             config_manager.set_spelling_language("")
 
@@ -250,7 +257,7 @@ class EditorTextView(GtkSource.View):
             return
 
         language = self.__spellchecker.get_language()
-        logging.info(f'New spelling language "{language}"')
+        self.__logger.info(f'New spelling language "{language}"')
         config_manager.set_spelling_language(language)
         self.__spelling_adapter.invalidate_all()
 
