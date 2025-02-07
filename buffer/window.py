@@ -137,6 +137,13 @@ class Window(Adw.ApplicationWindow):
         """
         return self._textview.get_buffer().get_property("text")
 
+    def set_text(self, text: str) -> str:
+        """Set the buffer contents.
+
+        :param str text: New text
+        """
+        return self._textview.get_buffer().set_property("text", text)
+
     @Gtk.Template.Callback()
     def _on_window_close_clicked(self, _button: Gtk.Button) -> None:
         self.close()
