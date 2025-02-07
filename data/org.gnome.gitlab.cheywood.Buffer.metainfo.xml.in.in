@@ -64,6 +64,11 @@
   </screenshots>
 
   <releases>
+    <release version="0.9.8" date="2025-02-07T00:00:00Z">
+      <description translate="no">
+        <p>An Italian translation has been added by Sebastiano D'Angelo.</p>
+      </description>
+    </release>
     <release version="0.9.7" date="2024-10-15T00:00:00Z">
       <description translate="no">
         <p>Spell checking has been fixed, Brazilian Portuguese and Norwegian Bokmål translations have been added and the German translation has been updated.</p>
