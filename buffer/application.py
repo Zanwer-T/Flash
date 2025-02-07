@@ -1,3 +1,4 @@
+from gettext import gettext as _
 import gi
 
 gi.require_version("Adw", "1")
@@ -117,6 +118,9 @@ class Application(Adw.Application):
         self.__windows.remove(window)
         return False
 
+    def __on_preferences_dialog_closed(self, _dialog: GObject.Object) -> None:
+        self.__preferences_dialog = None
+
     def __quit(self) -> None:
         if config_manager.get_quit_closes_window():
             self.get_active_window().close()
@@ -176,6 +180,7 @@ class Application(Adw.Application):
             lambda _o, _v: self.__create_window_from_clipboard(),
             "<Control><Shift>v",
         )
+        add_action("window-moving-help", lambda _o, _v: self.__show_window_moving_help())
 
     def __create_window(self) -> Window:
         window = Window(self, self.__dbus_proxy)
@@ -224,8 +229,19 @@ class Application(Adw.Application):
         window = self.get_active_window()
         self.__preferences_dialog.present(window)
 
-    def __on_preferences_dialog_closed(self, _dialog: GObject.Object) -> None:
-        self.__preferences_dialog = None
+    def __show_window_moving_help(self) -> None:
+        # Translators: Help
+        text = _(
+            "Buffer is designed for keyboard workflows on the desktop.\n\n"
+            "One of the easiest ways to move windows under most Linux desktop environments is by "
+            "holding the super key and dragging the window. For many of us the super key is the "
+            "button on the keyboard with a Microsoft Windows logo on it.\n\n"
+            "While less convenient it's also possible to move the window by dragging from the area "
+            "around the menu button."
+        )
+
+        window = self.__create_window()
+        window.set_text(text)
 
     @staticmethod
     def apply_style() -> None:

@@ -17,6 +17,13 @@
         <attribute name="label" translatable="yes">Preferences</attribute>
         <attribute name="action">app.settings</attribute>
       </item>
+    </section>
+    <section>
+      <item>
+        <!-- Translators: Menu item -->
+        <attribute name="label" translatable="yes">Help Moving The Window</attribute>
+        <attribute name="action">app.window-moving-help</attribute>
+      </item>
       <item>
         <!-- Translators: Menu item, Buffer is the application name and shouldn't be translated -->
         <attribute name="label" translatable="yes">About Buffer</attribute>
