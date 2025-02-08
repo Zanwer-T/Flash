@@ -1,12 +1,12 @@
 # Italian translation for Buffer
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2024 the author(s) of buffer.
 # This file is distributed under the same license as the PACKAGE package.
-# Sebastiano D'Angelo <sebastianoda56@gmail.com>, 2025.
+# Sebastiano D'Angelo <sebastianoda56@gmail.com>, 2024-2025.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-02-08 07:58+1000\n"
 "PO-Revision-Date: 2025-02-08 11:54+0100\n"
