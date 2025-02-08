@@ -2,37 +2,37 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# Filipe Motta <luizfilipemotta@gmail.com>, 2024.
+# Filipe Motta <luizfilipemotta@gmail.com>, 2024-2025.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: unnamed project\n"
+"Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-11 13:12+1000\n"
-"PO-Revision-Date: 2024-09-19 03:43-0300\n"
+"POT-Creation-Date: 2025-02-08 07:58+1000\n"
+"PO-Revision-Date: 2025-02-08 03:17-0300\n"
 "Last-Translator: Filipe Motta <luizfilipemotta@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Gtranslator 46.1\n"
 "Plural-Forms: nplurals=2; plural=(n > 1)\n"
+"X-Generator: Gtranslator 47.1\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
 msgstr "Buffer"
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr "Abrace o texto efêmero"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
 msgid ""
 "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
 "buffer;gnome;gtk;"
@@ -174,19 +174,19 @@ msgstr "Mostrar arquivos de recuperação"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:26 data/ui/theme_selector.ui:29
+#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
 msgid "Follow System Style"
 msgstr "Seguir o estilo do sistema"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:45 data/ui/theme_selector.ui:48
+#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
 msgid "Light Style"
 msgstr "Modo claro"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:64 data/ui/theme_selector.ui:67
+#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
 msgid "Dark Style"
 msgstr "Modo escuro"
 
@@ -195,10 +195,38 @@ msgstr "Modo escuro"
 msgid "Preferences"
 msgstr "Preferências"
 
+#. Translators: Menu item
+#: data/ui/window.ui:24
+msgid "Help Moving The Window"
+msgstr "Ajuda para mover a janela"
+
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:22
+#: data/ui/window.ui:29
 msgid "About Buffer"
 msgstr "Sobre o Buffer"
+
+#: buffer/application.py:238
+msgid ""
+"Buffer is designed for keyboard workflows on the desktop.\n"
+"\n"
+"One of the easiest ways to move windows under most Linux desktop "
+"environments is by holding the super key and dragging the window. The super "
+"key is typically found between ctrl and alt with a Microsoft Windows logo on "
+"it.\n"
+"\n"
+"While less convenient it's also possible to move the window by dragging from "
+"the area around the menu button."
+msgstr ""
+"O Buffer é projetado para fluxos de trabalho centrados no teclado no "
+"desktop.\n"
+"\n"
+"Uma das maneiras mais fáceis de mover janelas na maioria dos ambientes de "
+"desktop do Linux é mantendo a tecla Super pressionada e clicando e "
+"arrastando a janela. A tecla Super geralmente se encontra entre as teclas "
+"Ctrl e Alt, marcada com um logo do Microsoft Windows.\n"
+"\n"
+"Apesar de ser menos conveniente, também é possível mover a janela clicando "
+"na área ao redor do botão de menu e arrastando a janela."
 
 #. Translators: Description, {0} the current position in {1} a number of search results
 #: buffer/editor_search_entry.py:66
@@ -207,23 +235,23 @@ msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
 #. Translators: Description, notification
-#: buffer/window.py:216
+#: buffer/window.py:226
 msgid "Line length limit already disabled"
 msgstr "Limite de comprimento de linha já desativado"
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: buffer/window.py:236
 msgid "Line length limit disabled"
 msgstr "Limite de comprimento de linha desativado"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:487
+#: buffer/window.py:498
 #, python-brace-format
 msgid "Line length now {0}px"
 msgstr "O comprimento de linha agora é de {0}px"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:493
+#: buffer/window.py:504
 #, python-brace-format
 msgid "Font size now {0}pt"
 msgstr "O tamanho da fonte agora é de {0}pt"
