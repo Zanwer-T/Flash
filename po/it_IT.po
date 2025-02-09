@@ -1,15 +1,15 @@
 # Italian translation for Buffer
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2024 the author(s) of buffer.
 # This file is distributed under the same license as the PACKAGE package.
-# Sebastiano D'Angelo <sebastianoda56@gmail.com>, 2025.
+# Sebastiano D'Angelo <sebastianoda56@gmail.com>, 2024-2025.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-11 13:12+1000\n"
-"PO-Revision-Date: 2025-02-06 17:53+0100\n"
+"POT-Creation-Date: 2025-02-08 07:58+1000\n"
+"PO-Revision-Date: 2025-02-08 11:54+0100\n"
 "Last-Translator: Sebastiano D'Angelo <sebastianoda56@gmail.com>\n"
 "Language-Team: \n"
 "Language: it_IT\n"
@@ -18,25 +18,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
 msgstr "Buffer"
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr "Abbraccia il testo effimero"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
 msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;"
-"temporary;buffer;gnome;gtk;"
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
+"buffer;gnome;gtk;"
 msgstr ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;"
-"temporary;buffer;gnome;gtk;"
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
+"buffer;gnome;gtk;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:48
@@ -44,13 +44,13 @@ msgid ""
 "Celebrating transience, Buffer provides a minimal editing space for all "
 "those things that don't need keeping."
 msgstr ""
-"Celebrando la transitorietà, Buffer fornisce uno spazio di modifica "
-"minimale per tutto ciò che non è necessario conservare."
+"Celebrando la transitorietà, Buffer fornisce uno spazio di modifica minimale "
+"per tutto ciò che non è necessario conservare."
 
 #. Translators: Part of metainfo description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:50
 msgid "Designed for keyboard workflows on desktop."
-msgstr "Progettato per flussi di lavoro tramite tastiera su desktop."
+msgstr "Progettato per flussi di lavoro tramite tastiera sul desktop."
 
 #. Translators: A screenshot description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:57
@@ -91,13 +91,13 @@ msgstr "Sostituisci"
 #. Translators: Button
 #: data/ui/font_size_selector.ui:15 data/ui/font_size_selector.ui:19
 msgid "Zoom Out"
-msgstr "Riduci ingrandimento"
+msgstr "Riduci"
 
 #. Translators: Button tooltip
 #. Translators: Button
 #: data/ui/font_size_selector.ui:35 data/ui/font_size_selector.ui:39
 msgid "Zoom In"
-msgstr "Aumenta ingrandimento"
+msgstr "Aumenta"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.ui:11
@@ -137,14 +137,14 @@ msgstr "Controllo ortografico"
 #. Translators: Title
 #: data/ui/preferences_dialog.ui:58
 msgid "Quit Only Closes Current Window"
-msgstr "Esci chiude solo la finestra corrente."
+msgstr "Esci chiude solo la finestra corrente"
 
 #. Translators: Description, preference
 #: data/ui/preferences_dialog.ui:61
 msgid "When disabled Ctrl Q will close all windows (on all workspaces)."
 msgstr ""
-"Se disabilitato, Ctrl Q chiuderà tutte le finestre (in tutti gli spazi "
-"di lavoro)"
+"Se disabilitato, Ctrl Q chiuderà tutte le finestre (in tutti gli spazi di "
+"lavoro)"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.ui:68
@@ -161,29 +161,29 @@ msgstr "Salva file di ripristino ed emergenza"
 msgid ""
 "Each buffer is saved when (and only when) closed. The last ten are kept."
 msgstr ""
-"Ogni buffer viene salvato quando (e solo quando) viene chiuso. Gli "
-"ultimi dieci vengono mantenuti."
+"Ogni buffer viene salvato quando (e solo quando) viene chiuso. Gli ultimi "
+"dieci vengono mantenuti."
 
 #. Translators: Button
 #: data/ui/preferences_dialog.ui:90
 msgid "Show Recovery Files"
-msgstr "Mostra file di recupero"
+msgstr "Mostra file recuperati"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:26 data/ui/theme_selector.ui:29
+#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
 msgid "Follow System Style"
 msgstr "Segui lo stile di sistema"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:45 data/ui/theme_selector.ui:48
+#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
 msgid "Light Style"
 msgstr "Stile chiaro"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:64 data/ui/theme_selector.ui:67
+#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
 msgid "Dark Style"
 msgstr "Stile scuro"
 
@@ -192,10 +192,37 @@ msgstr "Stile scuro"
 msgid "Preferences"
 msgstr "Preferenze"
 
+#. Translators: Menu item
+#: data/ui/window.ui:24
+msgid "Help Moving The Window"
+msgstr "Aiuto su come spostare la finestra"
+
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:22
+#: data/ui/window.ui:29
 msgid "About Buffer"
 msgstr "Informazioni su Buffer"
+
+#: buffer/application.py:238
+msgid ""
+"Buffer is designed for keyboard workflows on the desktop.\n"
+"\n"
+"One of the easiest ways to move windows under most Linux desktop "
+"environments is by holding the super key and dragging the window. The super "
+"key is typically found between ctrl and alt with a Microsoft Windows logo on "
+"it.\n"
+"\n"
+"While less convenient it's also possible to move the window by dragging from "
+"the area around the menu button."
+msgstr ""
+"Buffer è progettato per flussi di lavoro tramite tastiera sul desktop.\n"
+"\n"
+"Uno dei modi più semplici per spostare una finestra nella maggior parte "
+"degli ambienti desktop Linux è tenere premuto il tasto Super e trascinare la "
+"finestra. Il tasto Super si può trovare in genere tra Ctrl e Alt con un logo "
+"di Microsoft Windows su di esso\n"
+"\n"
+"Per quanto meno comodo, è anche possibile trascinare la finestra "
+"trascinandola dall'area attorno al pulsante del menù."
 
 #. Translators: Description, {0} the current position in {1} a number of search results
 #: buffer/editor_search_entry.py:66
@@ -204,23 +231,23 @@ msgid "{0} of {1}"
 msgstr "{0} di {1}"
 
 #. Translators: Description, notification
-#: buffer/window.py:216
+#: buffer/window.py:226
 msgid "Line length limit already disabled"
 msgstr "Limite lunghezza linea già disabilitato"
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: buffer/window.py:236
 msgid "Line length limit disabled"
 msgstr "Limite lunghezza linea disabilitato"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:487
+#: buffer/window.py:498
 #, python-brace-format
 msgid "Line length now {0}px"
 msgstr "Limite lunghezza linea impostato a {0}px"
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:493
+#: buffer/window.py:504
 #, python-brace-format
 msgid "Font size now {0}pt"
 msgstr "Dimensione del carattere impostato a {0}pt"
