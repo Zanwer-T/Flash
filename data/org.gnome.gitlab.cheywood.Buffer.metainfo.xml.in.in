@@ -64,6 +64,15 @@
   </screenshots>
 
   <releases>
+    <release version="0.9.9" date="2025-02-24T00:00:00Z">
+      <description translate="no">
+        <p>For new Linux users a little help has been provided for moving the window and translations have been updated for Brazilian Portuguese, German and Italian.</p>
+        <p>Contributors</p>
+          <li>Filipe Motta</li>
+          <li>Jürgen Benvenuti</li>
+          <li>Sebastiano D'Angelo</li>
+      </description>
+    </release>
     <release version="0.9.8" date="2025-02-07T00:00:00Z">
       <description translate="no">
         <p>An Italian translation has been added by Sebastiano D'Angelo.</p>

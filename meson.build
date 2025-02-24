@@ -1,5 +1,5 @@
 project('buffer',
-        version: '0.9.8',
+        version: '0.9.9',
         meson_version: '>= 0.59',
         license: 'GPL-3.0-or-later'
        )
@@ -10,7 +10,7 @@ gnome = import('gnome')
 project_id = 'org.gnome.gitlab.cheywood.Buffer'
 project_name = 'Buffer'
 package_url = 'https://gitlab.gnome.org/cheywood/buffer'
-copyright = '© 2024 Chris Heywood'
+copyright = '© 2024-2025 Chris Heywood'
 contributors = '\n'.join([
     'Chris Heywood',
                         ])
