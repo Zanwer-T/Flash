@@ -7,7 +7,7 @@ check-filenames = true
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py311"
 
 [tool.ruff.lint]
 extend-select = ["E501"]
@@ -21,7 +21,7 @@ extend-select = ["E501"]
 [tool.mypy]
 ignore_missing_imports = true
 follow_imports = "silent"
-python_version = "3.9"
+python_version = "3.11"
 packages = "buffer"
 
 [[tool.mypy.overrides]]
