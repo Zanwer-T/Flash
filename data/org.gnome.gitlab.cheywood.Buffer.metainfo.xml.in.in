@@ -97,7 +97,6 @@
         <ul>
           <li>Added margin below cursor when appending at bottom of window</li>
           <li>Added F10 menu shortcut</li>
-          <li>Made ctrl-f refocus the search entry</li>
           <li>Switched to v47 SDK</li>
           <li>German translation updated</li>
           <li>Other minor changes (see git log)</li>
