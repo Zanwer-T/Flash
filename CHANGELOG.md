@@ -11,10 +11,10 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Changed
 
-- Switched to target Python v3.11+
-- Brazilian Portuguese translation updated by Filipe Motta (@Tuba2)
-- German translation updated by Jürgen Benvenuti (@gastornis)
-- Italian translation updated by Sebastiano D'Angelo (@nostalgickitsune)
+- Switch to target Python v3.11+
+- Brazilian Portuguese translation update by Filipe Motta (@Tuba2)
+- German translation update by Jürgen Benvenuti (@gastornis)
+- Italian translation update by Sebastiano D'Angelo (@nostalgickitsune)
 
 
 ## [0.9.8] - 2025-02-07
@@ -33,7 +33,7 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Changed
 
-- German translation updated by Jürgen Benvenuti (@gastornis)
+- German translation update by Jürgen Benvenuti (@gastornis)
 
 ### Fixed
 
@@ -49,11 +49,11 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Changed
 
-- Switched to v47 SDK
-- Switched to target Python v3.9+
-- GTK v4.16 CSS variables and deprecation updates
-- String updates for capitalisation consistency
-- German translation updated by Jürgen Benvenuti (@gastornis)
+- Switch to v47 SDK
+- Switch to target Python v3.9+
+- Update CSS for GTK v4.16 variables and deprecations
+- Tweak strings for capitalisation consistency
+- German translation update by Jürgen Benvenuti (@gastornis)
 
 ### Fixed
 
@@ -108,8 +108,8 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Changed
 
-- Reduced minimum margin for thin windows
-- Tweaked preferences help text
+- Reduce minimum margin for thin windows
+- Tweak preferences help text
 
 ### Fixed
 
