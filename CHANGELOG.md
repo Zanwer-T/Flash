@@ -11,7 +11,7 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Changed
 
-- Target Python v3.11+
+- Switched to target Python v3.11+
 - Brazilian Portuguese translation updated by Filipe Motta (@Tuba2)
 - German translation updated by Jürgen Benvenuti (@gastornis)
 - Italian translation updated by Sebastiano D'Angelo (@nostalgickitsune)
@@ -50,7 +50,7 @@ All notable changes will be documented in this file, the format for which is bas
 ### Changed
 
 - Switched to v47 SDK
-- Target Python v3.9+
+- Switched to target Python v3.9+
 - GTK v4.16 CSS variables and deprecation updates
 - String updates for capitalisation consistency
 - German translation updated by Jürgen Benvenuti (@gastornis)
@@ -101,15 +101,15 @@ All notable changes will be documented in this file, the format for which is bas
 
 ### Added
 
-- Handling of SIGINT and SIGTERM signals so that when received the (optional) emergency saves are
+- Handling of `SIGINT` and `SIGTERM` signals so that when received the (optional) emergency saves are
   created before closing
 - Ability to show line numbers
 - `Ctrl + Shift + L` shortcut to toggle line length limit
 
 ### Changed
 
-- Reduce minimum margin for thin windows
-- Tweak preferences help text
+- Reduced minimum margin for thin windows
+- Tweaked preferences help text
 
 ### Fixed
 
