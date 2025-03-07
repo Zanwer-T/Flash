@@ -1,4 +1,14 @@
-include: 'https://gitlab.gnome.org/GNOME/citemplates/raw/master/flatpak/flatpak_ci_initiative.yml'
+include:
+  - project: "GNOME/citemplates"
+    file: "flatpak/flatpak_ci_initiative.yml"
+  - component: gitlab.gnome.org/GNOME/citemplates/release-service@master
+    inputs:
+      dist-job-name: "flatpak"
+      tarball-artifact-path: "${TARBALL_ARTIFACT_PATH}"
+
+variables:
+  FLATPAK_MODULE: "buffer"
+  TARBALL_ARTIFACT_PATH: ".flatpak-builder/build/${FLATPAK_MODULE}/_flatpak_build/meson-dist/${CI_PROJECT_NAME}-${CI_COMMIT_TAG}.tar.xz"
 
 flake8:
     image: python:3.8
@@ -19,11 +29,10 @@ codespell:
         - codespell
 
 flatpak:
+    extends: ".flatpak"
     variables:
         MANIFEST_PATH: "build-aux/flatpak/org.gnome.gitlab.cheywood.Buffer.Devel.json"
-        FLATPAK_MODULE: "buffer"
+        MESON_ARGS: "-Dprofile=Devel"
         RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
         APP_ID: "org.gnome.gitlab.cheywood.Buffer"
         BUNDLE: "org.gnome.gitlab.cheywood.Buffer.Devel.flatpak"
-        MESON_ARGS: "-Dprofile=Devel"
-    extends: .flatpak
