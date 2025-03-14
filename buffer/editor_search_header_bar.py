@@ -5,6 +5,8 @@ from gi.repository import Gio, GObject, Gtk, GtkSource
 
 from typing import Optional
 
+from buffer.editor_search_entry import EditorSearchEntry
+
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/editor_search_header_bar.ui")
 class EditorSearchHeaderBar(Gtk.Box):
@@ -14,12 +16,12 @@ class EditorSearchHeaderBar(Gtk.Box):
         "open-for-replace": (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
-    _search_entry = Gtk.Template.Child()
-    _backward_button = Gtk.Template.Child()
-    _forward_button = Gtk.Template.Child()
-    _revealer = Gtk.Template.Child()
-    _replace_entry = Gtk.Template.Child()
-    _replace_toggle = Gtk.Template.Child()
+    _search_entry: EditorSearchEntry = Gtk.Template.Child()
+    _backward_button: Gtk.Button = Gtk.Template.Child()
+    _forward_button: Gtk.Button = Gtk.Template.Child()
+    _revealer: Gtk.Revealer = Gtk.Template.Child()
+    _replace_entry: Gtk.Entry = Gtk.Template.Child()
+    _replace_toggle: Gtk.ToggleButton = Gtk.Template.Child()
 
     def __init__(self) -> None:
         super().__init__()

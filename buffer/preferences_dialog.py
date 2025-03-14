@@ -9,7 +9,7 @@ from buffer.emergency_saves_manager import EmergencySavesManager
 class PreferencesDialog(Adw.PreferencesDialog):
     __gtype_name__ = "PreferencesDialog"
 
-    _show_files_button = Gtk.Template.Child()
+    _show_files_button: Gtk.Button = Gtk.Template.Child()
 
     def __init__(self) -> None:
         super().__init__()

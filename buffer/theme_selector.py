@@ -9,9 +9,9 @@ class ThemeSelector(Gtk.Box):
 
     __gtype_name__ = "ThemeSelector"
 
-    _follow = Gtk.Template.Child()
-    _light = Gtk.Template.Child()
-    _dark = Gtk.Template.Child()
+    _follow: Gtk.CheckButton = Gtk.Template.Child()
+    _light: Gtk.CheckButton = Gtk.Template.Child()
+    _dark: Gtk.CheckButton = Gtk.Template.Child()
 
     def __init__(self) -> None:
         super().__init__()

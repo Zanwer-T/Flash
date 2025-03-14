@@ -7,9 +7,9 @@ from typing import Callable, Optional
 class TimedRevealerNotification(Gtk.Revealer):
     __gtype_name__ = "TimedRevealerNotification"
 
-    _label = Gtk.Template.Child()
-    _button = Gtk.Template.Child()
-    _icon = Gtk.Template.Child()
+    _label: Gtk.Label = Gtk.Template.Child()
+    _button: Gtk.Button = Gtk.Template.Child()
+    _icon: Gtk.Image = Gtk.Template.Child()
 
     def __init__(self) -> None:
         super().__init__()

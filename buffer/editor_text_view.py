@@ -1,9 +1,11 @@
 import gi
 
 gi.require_version("GtkSource", "5")
-from gi.repository import Gdk, GLib, GObject, Gtk, GtkSource
+gi.require_version("Spelling", "1")
+from gi.repository import Gdk, GLib, GObject, Gtk, GtkSource, Spelling
 
 import locale
+import logging
 import re
 import sys
 from typing import Callable, Optional
@@ -40,7 +42,8 @@ class EditorTextView(GtkSource.View):
         self.__line_length = -1
         self.__font_family = "monospace"
 
-        self.__spellchecker = None
+        # self.__spellchecker = None
+        self.__spellchecker: Optional[Spelling.Checker] = None
         self.__spelling_adapter = None
         if config_manager.get_spelling_enabled():
             self.__init_spellchecker()
@@ -189,9 +192,6 @@ class EditorTextView(GtkSource.View):
         if self.__spellchecker is not None:
             return
 
-        gi.require_version("Spelling", "1")
-        from gi.repository import Spelling
-
         pref_language = config_manager.get_spelling_language()
         if pref_language:
             language_code: Optional[str] = pref_language
@@ -209,12 +209,18 @@ class EditorTextView(GtkSource.View):
                 f'Attempting to use locale default spelling language "{language_code}"'
             )
 
-        self.__spellchecker = Spelling.Checker.get_default()
-        self.__spellchecker.set_language(language_code)
+        spellchecker = Spelling.Checker.get_default()
+        if spellchecker:
+            self.__spellchecker = spellchecker
+            print(self.__spellchecker)
+            self.__spellchecker.set_language(language_code)
 
         buffer = self.get_buffer()
 
         self.__spelling_adapter = Spelling.TextBufferAdapter.new(buffer, self.__spellchecker)
+        if self.__spelling_adapter is None:
+            logging.warning("Failed to get spelling adapter")
+            return
 
         extra_menu = self.__spelling_adapter.get_menu_model()
         self.set_extra_menu(extra_menu)
@@ -253,7 +259,7 @@ class EditorTextView(GtkSource.View):
             config_manager.set_spelling_language("")
 
     def __spelling_language_changed(self) -> None:
-        if self.__spellchecker is None:
+        if self.__spellchecker is None or self.__spelling_adapter is None:
             return
 
         language = self.__spellchecker.get_language()

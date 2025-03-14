@@ -7,7 +7,7 @@ import buffer.config_manager as config_manager
 class FontSizeSelector(Gtk.Box):
     __gtype_name__ = "FontSizeSelector"
 
-    _label = Gtk.Template.Child()
+    _label: Gtk.Label = Gtk.Template.Child()
 
     VALID_SIZES = [
         6,

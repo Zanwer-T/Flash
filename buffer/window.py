@@ -9,9 +9,11 @@ from typing import Optional
 
 import buffer.config_manager as config_manager
 from buffer import const
+from buffer.editor_search_header_bar import EditorSearchHeaderBar
 from buffer.editor_text_view import EditorTextView
 from buffer.font_size_selector import FontSizeSelector
 from buffer.theme_selector import ThemeSelector
+from buffer.timed_revealer_notification import TimedRevealerNotification
 from buffer.utils import get_logger
 
 
@@ -26,14 +28,14 @@ class Window(Adw.ApplicationWindow):
     LINE_LENGTH_STEP = 50
     MARGIN_BELOW_CURSOR = 22
 
-    _textview = Gtk.Template.Child()
-    _scrolled_window = Gtk.Template.Child()
-    _menu_button = Gtk.Template.Child()
-    _close_button = Gtk.Template.Child()
-    _revealer = Gtk.Template.Child()
-    _timed_notification = Gtk.Template.Child()
-    _toolbar_view = Gtk.Template.Child()
-    _search_header_bar = Gtk.Template.Child()
+    _textview: EditorTextView = Gtk.Template.Child()
+    _scrolled_window: Gtk.ScrolledWindow = Gtk.Template.Child()
+    _menu_button: Gtk.MenuButton = Gtk.Template.Child()
+    _close_button: Gtk.Button = Gtk.Template.Child()
+    _revealer: Gtk.Revealer = Gtk.Template.Child()
+    _timed_notification: TimedRevealerNotification = Gtk.Template.Child()
+    _toolbar_view: Adw.ToolbarView = Gtk.Template.Child()
+    _search_header_bar: EditorSearchHeaderBar = Gtk.Template.Child()
 
     def __init__(self, app: Adw.Application, dbus_proxy: Optional[Gio.DBusProxy]):
         super().__init__(application=app)

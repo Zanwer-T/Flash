@@ -9,8 +9,8 @@ class EditorSearchEntry(Gtk.Box):
         "activate": (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
-    text = Gtk.Template.Child()
-    _info = Gtk.Template.Child()
+    text: Gtk.Text = Gtk.Template.Child()
+    _info: Gtk.Label = Gtk.Template.Child()
 
     def __init__(self) -> None:
         self.__occurrence_count = 0
