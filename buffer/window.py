@@ -45,7 +45,7 @@ class Window(Adw.ApplicationWindow):
 
         self.__initialising = True
         self.__font_families: dict[str, str] = {}
-        self.__timeout_signal_id = None
+        self.__timeout_signal_id: Optional[int] = None
         self.__motion_during_menu_hide_timeout: Optional[float] = None
         self.__paste_during_init = False
 

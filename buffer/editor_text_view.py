@@ -42,9 +42,8 @@ class EditorTextView(GtkSource.View):
         self.__line_length = -1
         self.__font_family = "monospace"
 
-        # self.__spellchecker = None
         self.__spellchecker: Optional[Spelling.Checker] = None
-        self.__spelling_adapter = None
+        self.__spelling_adapter: Optional[Spelling.TextBufferAdapter] = None
         if config_manager.get_spelling_enabled():
             self.__init_spellchecker()
 
@@ -212,7 +211,6 @@ class EditorTextView(GtkSource.View):
         spellchecker = Spelling.Checker.get_default()
         if spellchecker:
             self.__spellchecker = spellchecker
-            print(self.__spellchecker)
             self.__spellchecker.set_language(language_code)
 
         buffer = self.get_buffer()

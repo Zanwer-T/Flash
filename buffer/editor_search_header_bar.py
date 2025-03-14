@@ -35,9 +35,9 @@ class EditorSearchHeaderBar(Gtk.Box):
         )
         self.__context: Optional[GtkSource.SearchContext] = None
         self.__offset_when_entered = 0
-        self.__context_signal_handler_id = None
-        self.__cursor_signal_handler_id = None
-        self.__current_match_tag = None
+        self.__context_signal_handler_id: Optional[int] = None
+        self.__cursor_signal_handler_id: Optional[int] = None
+        self.__current_match_tag: Optional[Gtk.TextTag] = None
         self.__avoid_jumping_during_replace = False
         self.__active = False
         self.__restarting_with_nonempty_term = False

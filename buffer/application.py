@@ -133,8 +133,8 @@ class Application(Adw.Application):
 
     def __initialise_styling(self) -> None:
         self.__base_css_resource = f"{self.props.resource_base_path}/ui/base_style.css"
-        self.__base_css_provider = None
-        self.__index_category_label_css_provider = None
+        self.__base_css_provider: Optional[Gtk.CssProvider] = None
+        self.__index_category_label_css_provider: Optional[Gtk.CssProvider] = None
         style_manager = Adw.StyleManager.get_default()
         style_manager.connect("notify::dark", lambda _o, _v: self.__on_style_change())
         style_manager.connect("notify::high-contrast", lambda _o, _v: self.__on_style_change())

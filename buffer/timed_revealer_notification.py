@@ -15,7 +15,7 @@ class TimedRevealerNotification(Gtk.Revealer):
         super().__init__()
         self.__button_callback: Optional[Callable[[], None]] = None
         self.__finished_callback: Optional[Callable[[], None]] = None
-        self.__event_source_id = None
+        self.__event_source_id: Optional[int] = None
         self._button.connect("clicked", lambda _o: self.__clicked())
         self.connect("notify::child-revealed", lambda _o, _v: self.__revealed())
 
