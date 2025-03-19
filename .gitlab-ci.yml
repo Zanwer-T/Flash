@@ -28,6 +28,12 @@ codespell:
         - pip install codespell tomli
         - codespell
 
+mypy:
+    image: python:3.11
+    script:
+        - pip install mypy
+        - mypy
+
 flatpak:
     extends: ".flatpak"
     variables:
