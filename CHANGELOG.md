@@ -2,6 +2,14 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
+## [0.9.10] - 2025-03-20
+
+### Changed
+
+- Update to GNOME platform v48
+- Code quality improvements via mypy linting
+
+
 ## [0.9.9] - 2025-02-24
 
 ### Added

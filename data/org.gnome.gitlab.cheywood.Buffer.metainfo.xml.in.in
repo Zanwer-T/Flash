@@ -64,6 +64,11 @@
   </screenshots>
 
   <releases>
+    <release version="0.9.10" date="2025-03-20T00:00:00Z">
+      <description translate="no">
+        <p>Updated to GNOME platform v48.</p>
+      </description>
+    </release>
     <release version="0.9.9" date="2025-02-24T00:00:00Z">
       <description translate="no">
         <p>For new Linux users a little help has been provided for moving the window and translations have been updated for Brazilian Portuguese, German and Italian.</p>
