@@ -23,7 +23,3 @@ ignore_missing_imports = true
 follow_imports = "silent"
 python_version = "3.11"
 packages = "buffer"
-
-[[tool.mypy.overrides]]
-module = "buffer.application,buffer.preferences_dialog,buffer.window"
-disallow_subclassing_any = false
