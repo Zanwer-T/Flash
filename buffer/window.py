@@ -19,6 +19,8 @@ from buffer.utils import get_logger
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/window.ui")
 class Window(Adw.ApplicationWindow):
+    """Application window."""
+
     __gtype_name__ = "Window"
 
     FONT_SETTING_KEYS = ["monospace-font-name", "document-font-name"]

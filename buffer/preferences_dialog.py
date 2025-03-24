@@ -7,6 +7,8 @@ from buffer.emergency_saves_manager import EmergencySavesManager
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/preferences_dialog.ui")
 class PreferencesDialog(Adw.PreferencesDialog):
+    """Preferences dialog."""
+
     __gtype_name__ = "PreferencesDialog"
 
     _show_files_button: Gtk.Button = Gtk.Template.Child()

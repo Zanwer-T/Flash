@@ -5,6 +5,8 @@ from typing import Callable, Optional
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/timed_revealer_notification.ui")
 class TimedRevealerNotification(Gtk.Revealer):
+    """Revealer notification."""
+
     __gtype_name__ = "TimedRevealerNotification"
 
     _label: Gtk.Label = Gtk.Template.Child()

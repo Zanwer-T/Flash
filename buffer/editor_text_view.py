@@ -15,6 +15,8 @@ from buffer.utils import get_logger
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/editor_text_view.ui")
 class EditorTextView(GtkSource.View):
+    """Main editor widget."""
+
     __gtype_name__ = "EditorTextView"
 
     __gsignals__ = {
@@ -108,8 +110,14 @@ class EditorTextView(GtkSource.View):
         self.emit("size-allocated")
 
     def move_cursor(self, x: float, y: float) -> None:
-        # Move the cursor before the popup menu is shown, needed for libspelling to display
-        # updated suggestions
+        """Move the cursor to window coordinates.
+
+        Used to move the cursor before the popup menu is shown, needed for libspelling to display
+        updated suggestions.
+
+        :param float x: Window x coordinate
+        :param float y: Window y coordinate
+        """
         (buffer_x, buffer_y) = self.window_to_buffer_coords(Gtk.TextWindowType.TEXT, x, y)
         (_within, click_iter) = self.get_iter_at_location(buffer_x, buffer_y)
         buffer = self.get_buffer()
@@ -137,6 +145,11 @@ class EditorTextView(GtkSource.View):
 
     @GObject.Property(type=int, default=-1)
     def line_length(self) -> int:
+        """Get line length.
+
+        :return: Line length
+        :rtype: int
+        """
         return self.__line_length
 
     @line_length.setter
@@ -145,6 +158,11 @@ class EditorTextView(GtkSource.View):
 
     @GObject.Property(type=bool, default=False)
     def spellchecker_enabled(self) -> bool:
+        """Get whether spell checking is enabled.
+
+        :return: Whether enabled
+        :rtype: bool
+        """
         if self.__spelling_adapter is not None:
             return self.__spelling_adapter.get_enabled()
         return False

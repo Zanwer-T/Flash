@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-24 12:05+1000\n"
+"POT-Creation-Date: 2025-03-24 12:33+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -194,7 +194,7 @@ msgstr ""
 msgid "About Buffer"
 msgstr ""
 
-#: buffer/application.py:239
+#: buffer/application.py:241
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
@@ -208,29 +208,29 @@ msgid ""
 msgstr ""
 
 #. Translators: Description, {0} the current position in {1} a number of search results
-#: buffer/editor_search_entry.py:66
+#: buffer/editor_search_entry.py:68
 #, python-brace-format
 msgid "{0} of {1}"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:228
+#: buffer/window.py:230
 msgid "Line length limit already disabled"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:237
+#: buffer/window.py:239
 msgid "Line length limit disabled"
 msgstr ""
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:498
+#: buffer/window.py:500
 #, python-brace-format
 msgid "Line length now {0}px"
 msgstr ""
 
 #. Translators: Description, notification, {0} is a number
-#: buffer/window.py:504
+#: buffer/window.py:506
 #, python-brace-format
 msgid "Font size now {0}pt"
 msgstr ""

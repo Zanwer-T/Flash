@@ -5,6 +5,8 @@ from buffer import config_manager
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/font_size_selector.ui")
 class FontSizeSelector(Gtk.Box):
+    """Font size selector widget."""
+
     __gtype_name__ = "FontSizeSelector"
 
     _label: Gtk.Label = Gtk.Template.Child()
@@ -42,10 +44,12 @@ class FontSizeSelector(Gtk.Box):
         )
 
     def setup(self) -> None:
+        """Initialisation."""
         self.__setup_actions()
         self.__refresh_from_setting()
 
     def increase(self) -> bool:
+        """Increase font size."""
         if not self.__increase_action.get_enabled():
             return False
 
@@ -55,6 +59,7 @@ class FontSizeSelector(Gtk.Box):
         return True
 
     def decrease(self) -> bool:
+        """Decrease font size."""
         if not self.__decrease_action.get_enabled():
             return False
 
@@ -64,6 +69,7 @@ class FontSizeSelector(Gtk.Box):
         return True
 
     def reset(self) -> None:
+        """Reset to defaults."""
         previous_size = config_manager.get_font_size()
         default_size = config_manager.get_default_font_size()
         if previous_size != default_size:

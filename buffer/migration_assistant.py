@@ -8,6 +8,7 @@ from buffer.utils import get_logger
 
 
 class MigrationAssistant(GObject.Object):
+    """Version migration assistant."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -15,6 +16,7 @@ class MigrationAssistant(GObject.Object):
         self.__version_migrations: dict[str, Callable[[], None]] = {}
 
     def handle_version_migration(self) -> None:
+        """Handle any version migration."""
         previous_version = config_manager.get_last_launched_version()
         current_version = const.VERSION
         if "-" in current_version:

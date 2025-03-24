@@ -4,6 +4,8 @@ from gi.repository import GObject, Gtk
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/editor_search_entry.ui")
 class EditorSearchEntry(Gtk.Box):
+    """Entry for editor search input."""
+
     __gtype_name__ = "EditorSearchEntry"
     __gsignals__ = {
         "activate": (GObject.SignalFlags.RUN_FIRST, None, ()),

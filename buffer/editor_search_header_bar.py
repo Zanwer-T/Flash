@@ -10,6 +10,8 @@ from buffer.editor_search_entry import EditorSearchEntry
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/editor_search_header_bar.ui")
 class EditorSearchHeaderBar(Gtk.Box):
+    """Search header bar for the editor."""
+
     __gtype_name__ = "EditorSearchHeaderBar"
     __gsignals__ = {
         "resumed": (GObject.SignalFlags.RUN_FIRST, None, ()),
@@ -118,6 +120,11 @@ class EditorSearchHeaderBar(Gtk.Box):
 
     @GObject.Property(type=bool, default=False)
     def active(self) -> bool:
+        """Get whether active.
+
+        :return: Whether active
+        :rtype: bool
+        """
         return self.__active
 
     @Gtk.Template.Callback()

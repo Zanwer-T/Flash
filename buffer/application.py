@@ -20,6 +20,8 @@ from buffer.utils import get_logger
 
 
 class Application(Adw.Application):
+    """The main application singleton."""
+
     development_mode = const.IS_DEVEL
     application_id = const.APP_ID
 

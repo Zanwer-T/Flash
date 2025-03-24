@@ -10,6 +10,7 @@ from buffer.utils import get_logger
 
 
 class EmergencySavesManager(GObject.Object):
+    """Emergency saves manager."""
 
     DEFAULT_EMERGENCY_FILES = 10
     DIRECTORY = os.path.join(GLib.get_user_data_dir(), "buffer", "recovery")
