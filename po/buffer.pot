@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-08 07:58+1000\n"
+"POT-Creation-Date: 2025-03-24 12:05+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,20 +18,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
 msgid "Buffer"
 msgstr ""
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
-msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
+msgid ""
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
+"buffer;gnome;gtk;"
 msgstr ""
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
@@ -192,7 +194,7 @@ msgstr ""
 msgid "About Buffer"
 msgstr ""
 
-#: buffer/application.py:238
+#: buffer/application.py:239
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
@@ -212,12 +214,12 @@ msgid "{0} of {1}"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: buffer/window.py:228
 msgid "Line length limit already disabled"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:236
+#: buffer/window.py:237
 msgid "Line length limit disabled"
 msgstr ""
 
