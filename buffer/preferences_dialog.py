@@ -1,6 +1,6 @@
 from gi.repository import Adw, Gio, GLib, Gtk
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 from buffer.editor_text_view import EditorTextView
 from buffer.emergency_saves_manager import EmergencySavesManager
 
@@ -13,8 +13,6 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
     def __init__(self) -> None:
         super().__init__()
-        self.__app = Gio.Application.get_default()
-
         self.__build_actions()
 
     @Gtk.Template.Callback()
@@ -49,7 +47,6 @@ class PreferencesDialog(Adw.PreferencesDialog):
         action = Gio.SimpleAction.new_stateful(key, None, GLib.Variant("b", init_state))
         action.connect("change-state", self.__on_emergency_recovery_files_state_change)
         action_group.add_action(action)
-        self.__files_action = action
         self._show_files_button.set_sensitive(init_state)
 
         self.insert_action_group("settings", action_group)

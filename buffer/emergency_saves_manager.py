@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 from buffer.utils import get_logger
 
 
@@ -58,7 +58,7 @@ class EmergencySavesManager(GObject.Object):
 
     def __save(self, filename: str, contents: str) -> None:
         try:
-            with open(filename, "w") as f:
+            with open(filename, "w", encoding="utf-8") as f:
                 f.write(contents)
         except OSError as e:
             self.__logger.warning(f"Failed to save to {filename}: %s", e)

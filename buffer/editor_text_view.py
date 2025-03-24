@@ -7,10 +7,9 @@ from gi.repository import Gdk, GLib, GObject, Gtk, GtkSource, Spelling
 import locale
 import logging
 import re
-import sys
 from typing import Callable, Optional
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 from buffer.utils import get_logger
 
 
@@ -157,9 +156,9 @@ class EditorTextView(GtkSource.View):
 
     def __on_key_pressed(
         self,
-        controller: Gtk.EventControllerKey,
+        _controller: Gtk.EventControllerKey,
         keyval: int,
-        keycode: int,
+        _keycode: int,
         state: Gdk.ModifierType,
     ) -> bool:
         if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter):
@@ -198,7 +197,7 @@ class EditorTextView(GtkSource.View):
                 f'Attempting to use spelling language from preference "{pref_language}"'
             )
         else:
-            language_code, _ = locale.getdefaultlocale()
+            language_code, _encoding = locale.getlocale()
             if not language_code:
                 self.__logger.warning(
                     "Failed to determine default locale, abandoning spelling initialisation"
@@ -242,16 +241,11 @@ class EditorTextView(GtkSource.View):
                 " preference"
             )
 
-            # Primarily with linting, for lazy loaded init above
-            if "Spelling" not in sys.modules:
-                gi.require_version("Spelling", "1")
-                from gi.repository import Spelling
-
             self.__logger.info("Available languages:")
             provider = Spelling.Provider.get_default()
             for language_info in provider.list_languages():
                 self.__logger.info(
-                    " - %s (%5s)" % (language_info.get_name(), language_info.get_code())
+                    f" - {language_info.get_name()} ({language_info.get_code(): >5})"
                 )
 
             config_manager.set_spelling_language("")
@@ -268,7 +262,7 @@ class EditorTextView(GtkSource.View):
     def __check_line_for_bullet_list_item(self, searchterm: str) -> Optional[re.Match]:
         term = r"^\s*("
         escaped_tokens = []
-        for token in self.BULLET_LIST_TOKENS.keys():
+        for token in self.BULLET_LIST_TOKENS:
             escaped_tokens.append(re.escape(token))
         term += "|".join(escaped_tokens)
         term += ")"
@@ -357,8 +351,8 @@ class EditorTextView(GtkSource.View):
             previous_index = EditorTextView.calculate_ordered_list_index(index, -1)
             if previous_index is None:
                 return None
-            else:
-                return self.format_ordered_list_item(spacing, previous_index, marker)
+
+            return self.format_ordered_list_item(spacing, previous_index, marker)
 
         empty_list_line = self.inserted_empty_item_at_end_of_list(
             previous_line, "".join(regex_groups), line_start, generate_sequence_previous_item

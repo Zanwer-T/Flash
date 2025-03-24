@@ -41,6 +41,9 @@ class EditorSearchHeaderBar(Gtk.Box):
         self.__avoid_jumping_during_replace = False
         self.__active = False
         self.__restarting_with_nonempty_term = False
+        self.__sourceview: GtkSource.View
+        self.__action_group: Gio.SimpleActionGroup
+        self.__replace_action: Gio.SimpleAction
 
         self._search_entry.text.connect(
             "notify::text", lambda _o, _v: self.__on_search_text_changed()

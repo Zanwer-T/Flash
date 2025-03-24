@@ -2,7 +2,7 @@ from gi.repository import GObject
 
 from typing import Callable
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 from buffer import const
 from buffer.utils import get_logger
 

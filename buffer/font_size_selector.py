@@ -1,6 +1,6 @@
 from gi.repository import Gio, Gtk
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/font_size_selector.ui")
@@ -35,6 +35,8 @@ class FontSizeSelector(Gtk.Box):
 
     def __init__(self) -> None:
         super().__init__()
+        self.__increase_action: Gio.SimpleAction
+        self.__decrease_action: Gio.SimpleAction
         config_manager.settings.connect(
             f"changed::{config_manager.FONT_SIZE}", lambda _o, _k: self.__refresh_from_setting()
         )
@@ -86,7 +88,6 @@ class FontSizeSelector(Gtk.Box):
         action_group.add_action(action)
 
         app.get_active_window().insert_action_group("font-size-selector", action_group)
-        self.__action_group = action_group
 
     def __refresh_from_setting(self) -> None:
         size = config_manager.get_font_size()
