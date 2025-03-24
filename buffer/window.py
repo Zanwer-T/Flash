@@ -7,7 +7,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, GtkSource, Pango
 import time
 from typing import Optional
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 from buffer import const
 from buffer.editor_search_header_bar import EditorSearchHeaderBar
 from buffer.editor_text_view import EditorTextView
@@ -154,7 +154,7 @@ class Window(Adw.ApplicationWindow):
         self.close()
 
     @Gtk.Template.Callback()
-    def _on_motion(self, _obj: GObject.Object, x: float, y: float) -> None:
+    def _on_motion(self, _obj: GObject.Object, _x: float, y: float) -> None:
         if self._toolbar_view.get_reveal_top_bars():
             return
 
@@ -164,10 +164,10 @@ class Window(Adw.ApplicationWindow):
     @Gtk.Template.Callback()
     def _on_key_pressed(
         self,
-        controller: Gtk.EventControllerKey,
+        _controller: Gtk.EventControllerKey,
         keyval: int,
-        keycode: int,
-        state: Gdk.ModifierType,
+        _keycode: int,
+        _state: Gdk.ModifierType,
     ) -> bool:
         if not self._revealer.get_reveal_child():
             return Gdk.EVENT_PROPAGATE
@@ -227,8 +227,7 @@ class Window(Adw.ApplicationWindow):
             # Translators: Description, notification
             self.__notify_setting_change(_("Line length limit already disabled"))
             return
-        else:
-            new_length = current_length + self.LINE_LENGTH_STEP
+        new_length = current_length + self.LINE_LENGTH_STEP
         if new_length < self.get_width() - 2 * self._textview.BASE_MARGIN:
             config_manager.set_line_length(new_length)
             self.__notify_line_length_change(new_length)
@@ -402,7 +401,6 @@ class Window(Adw.ApplicationWindow):
         app.set_accels_for_action("win.menu", ["F10"])
 
         self.insert_action_group("win", action_group)
-        self.__action_group = action_group
 
     def __toggle_fullscreen(self) -> None:
         if self.is_fullscreen():

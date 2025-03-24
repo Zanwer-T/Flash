@@ -1,6 +1,6 @@
 from gi.repository import Gio, Gtk
 
-import buffer.config_manager as config_manager
+from buffer import config_manager
 
 
 @Gtk.Template(resource_path="/org/gnome/gitlab/cheywood/Buffer/ui/theme_selector.ui")

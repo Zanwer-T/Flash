@@ -9,7 +9,7 @@ from signal import signal, SIGINT, SIGTERM
 from typing import Any, Callable, Optional
 
 import buffer.const as const
-import buffer.config_manager as config_manager
+from buffer import config_manager
 
 from buffer.migration_assistant import MigrationAssistant
 from buffer.emergency_saves_manager import EmergencySavesManager
@@ -36,6 +36,8 @@ class Application(Adw.Application):
         self.__actions: dict[str, Gio.SimpleAction] = {}
         self.__emergency_saves_manager = EmergencySavesManager()
         self.__preferences_dialog: Optional[PreferencesDialog] = None
+        self.__debug_session: bool
+        self.__base_css_provider: Optional[Gtk.CssProvider]
 
         self.__add_cli_options()
         self.__initialise_styling()
@@ -133,8 +135,7 @@ class Application(Adw.Application):
 
     def __initialise_styling(self) -> None:
         self.__base_css_resource = f"{self.props.resource_base_path}/ui/base_style.css"
-        self.__base_css_provider: Optional[Gtk.CssProvider] = None
-        self.__index_category_label_css_provider: Optional[Gtk.CssProvider] = None
+        self.__base_css_provider = None
         style_manager = Adw.StyleManager.get_default()
         style_manager.connect("notify::dark", lambda _o, _v: self.__on_style_change())
         style_manager.connect("notify::high-contrast", lambda _o, _v: self.__on_style_change())
