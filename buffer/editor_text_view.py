@@ -366,7 +366,7 @@ class EditorTextView(GtkSource.View):
         def generate_sequence_previous_item() -> Optional[str]:
             # Verify there's more than one list item. This allows inserting lines with list start
             # tokens and nothing else.
-            previous_index = EditorTextView.calculate_ordered_list_index(index, -1)
+            previous_index = self.calculate_ordered_list_index(index, -1)
             if previous_index is None:
                 return None
 

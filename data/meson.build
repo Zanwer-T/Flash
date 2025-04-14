@@ -91,17 +91,12 @@ appstreamcli = find_program('appstreamcli', required: false, disabler: true)
 test('Validate appstream file', appstreamcli,
      args: ['validate', '--no-net', '--explain', join_paths(meson.current_build_dir (), application_id + '.metainfo.xml')])
 
-subdir('icons')
 
-install_data('gtksourceview-5/styles/buffer.xml',
-  install_dir: get_option('datadir') / 'gtksourceview-5' / 'styles'
-)
-install_data('gtksourceview-5/styles/buffer-dark.xml',
-  install_dir: get_option('datadir') / 'gtksourceview-5' / 'styles'
-)
-install_data('gtksourceview-5/styles/buffer-high-contrast.xml',
-  install_dir: get_option('datadir') / 'gtksourceview-5' / 'styles'
-)
-install_data('gtksourceview-5/styles/buffer-high-contrast-dark.xml',
-  install_dir: get_option('datadir') / 'gtksourceview-5' / 'styles'
-)
+# Install sourceview styles
+styles_dir = get_option('datadir') / 'gtksourceview-5' / 'styles'
+install_data('gtksourceview-5/styles/buffer.xml', install_dir: styles_dir)
+install_data('gtksourceview-5/styles/buffer-dark.xml', install_dir: styles_dir)
+install_data('gtksourceview-5/styles/buffer-high-contrast.xml', install_dir: styles_dir)
+install_data('gtksourceview-5/styles/buffer-high-contrast-dark.xml', install_dir: styles_dir)
+
+subdir('icons')
