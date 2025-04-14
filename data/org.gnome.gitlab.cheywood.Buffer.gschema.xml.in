@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
-    <schema path="/org/gnome/gitlab/cheywood/Buffer/" id="@APP_ID@" gettext-domain="@GETTEXT_PACKAGE@">
+<schemalist gettext-domain="buffer">
+    <schema path="/org/gnome/gitlab/cheywood/Buffer/" id="@APP_ID@">
         <key type="i" name="font-size">
             <default>14</default>
             <summary>Font size</summary>

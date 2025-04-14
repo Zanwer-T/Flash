@@ -1,96 +1,76 @@
-message('Compiling resources')
-
-about_conf = configuration_data()
-about_conf.set('PACKAGE_URL', package_url)
-about_conf.set('CONTRIBUTORS', contributors)
-about_conf.set('ARTISTS', artists)
-about_conf.set('APPID', application_id)
-about_conf.set('VERSION', buffer_version + version_suffix)
-about_conf.set('COPYRIGHT', copyright)
-
-gnome.compile_resources(
-  'resources',
-  'resources.gresource.xml',
-  gresource_bundle: true,
-  source_dir: meson.current_build_dir(),
-  install_dir: DATA_DIR,
-  install: true,
-  dependencies: configure_file (
-    input: 'ui/about_dialog.ui.in',
-    output: '@BASENAME@',
-    configuration: about_conf
-  )
-)
-
-# Installing the schema file
-gschema_conf = configuration_data()
-gschema_conf.set('APP_ID', application_id)
-gschema_conf.set('GETTEXT_PACKAGE', gettext_package)
-configure_file(
-    input: '@0@.gschema.xml.in'.format(project_id),
-    output: '@0@.gschema.xml'.format(application_id),
-    configuration: gschema_conf,
-    install: true,
-    install_dir: 'share/glib-2.0/schemas'
-)
-
-# Validating schemas
-compile_schemas = find_program('glib-compile-schemas', required: false)
-if compile_schemas.found()
-  test('Validate schema file', compile_schemas,
-    args: ['--strict', '--dry-run', meson.current_source_dir()]
-  )
-endif
+pkgdatadir = get_option('prefix') / get_option('datadir') / meson.project_name()
 
 desktop_conf = configuration_data()
 desktop_conf.set('ICON', application_id)
-desktop = i18n.merge_file(
-  input: configure_file(
-    input: files('org.gnome.gitlab.cheywood.Buffer.desktop.in.in'),
-    output: 'org.gnome.gitlab.cheywood.Buffer.desktop.in',
-    configuration: desktop_conf
-  ),
-  output: '@0@.desktop'.format(application_id),
-  po_dir: join_paths(meson.project_source_root(), 'po'),
-  type: 'desktop',
-  install: true,
-  install_dir: join_paths(get_option('prefix'), get_option('datadir'), 'applications')
+desktop_file = i18n.merge_file(
+        input: configure_file(
+                  input: files(project_id + '.desktop.in.in'),
+                 output: project_id + '.desktop.in',
+          configuration: desktop_conf
+        ),
+       output: '@0@.desktop'.format(application_id),
+       po_dir: join_paths(meson.project_source_root(), 'po'),
+         type: 'desktop',
+      install: true,
+  install_dir: get_option('datadir') / 'applications'
 )
 
-# Validating the desktop file
-desktop_file_validate = find_program('desktop-file-validate', required:false)
-if desktop_file_validate.found()
-  test (
-    'Validate desktop file',
-    desktop_file_validate,
-    args: join_paths(meson.current_build_dir (), application_id + '.desktop')
-  )
+
+desktop_utils = find_program('desktop-file-validate', required: false)
+if desktop_utils.found()
+  test('Validate desktop file', desktop_utils, args: [desktop_file])
 endif
 
 metainfo_conf = configuration_data()
 metainfo_conf.set('APPID', application_id)
-metainfo_conf.set('GETTEXT_PACKAGE', meson.project_name())
-metainfo_conf.set('NAME', project_name)
-metainfo = i18n.merge_file(
-  input: configure_file(
-    input: files('org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in'),
-    output: 'org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in',
-    configuration: metainfo_conf
-  ),
-  output: application_id + '.metainfo.xml',
-  install: true,
-  install_dir: join_paths(join_paths('share'), 'metainfo'),
-  po_dir: join_paths(meson.project_source_root(), 'po')
+metainfo_conf.set('GETTEXT_PACKAGE', 'buffer')
+appstream_file = i18n.merge_file(
+         input: configure_file(
+                     input: files(project_id + '.metainfo.xml.in.in'),
+                    output: project_id + '.metainfo.xml.in',
+             configuration: metainfo_conf
+         ),
+       output: application_id + '.metainfo.xml',
+       po_dir: join_paths(meson.project_source_root(), 'po'),
+      install: true,
+  install_dir: get_option('datadir') / 'metainfo',
 )
-
-
-# Validating the metainfo file
-#
 
 appstreamcli = find_program('appstreamcli', required: false, disabler: true)
 test('Validate appstream file', appstreamcli,
-     args: ['validate', '--no-net', '--explain', join_paths(meson.current_build_dir (), application_id + '.metainfo.xml')])
+     args: ['validate', '--no-net', '--explain', appstream_file])
 
+gschema_conf = configuration_data()
+gschema_conf.set('APP_ID', application_id)
+configure_file(
+            input: '@0@.gschema.xml.in'.format(project_id),
+           output: '@0@.gschema.xml'.format(application_id),
+    configuration: gschema_conf,
+          install: true,
+      install_dir: get_option('datadir') / 'glib-2.0' / 'schemas'
+)
+
+compile_schemas = find_program('glib-compile-schemas', required: false, disabler: true)
+test('Validate schema file',
+     compile_schemas,
+     args: ['--strict', '--dry-run', meson.current_source_dir()])
+
+service_conf = configuration_data()
+service_conf.set('bindir', get_option('prefix') / get_option('bindir'))
+service_conf.set('APP_ID', application_id)
+configure_file(
+          input: '@0@.service.in'.format(project_id),
+         output: '@0@.service'.format(application_id),
+  configuration: service_conf,
+    install_dir: get_option('datadir') / 'dbus-1' / 'services'
+)
+
+gnome.compile_resources('buffer',
+  'buffer.gresource.xml',
+  gresource_bundle: true,
+  install: true,
+  install_dir: pkgdatadir,
+)
 
 # Install sourceview styles
 styles_dir = get_option('datadir') / 'gtksourceview-5' / 'styles'

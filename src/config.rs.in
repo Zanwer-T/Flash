@@ -1,0 +1,10 @@
+pub const APP_ID: &str = @APP_ID@;
+pub static VERSION: &str = @VERSION@;
+pub static GETTEXT_PACKAGE: &str = @GETTEXT_PACKAGE@;
+pub static LOCALEDIR: &str = @LOCALEDIR@;
+pub static PKGDATADIR: &str = @PKGDATADIR@;
+pub static PROFILE: &str = @PROFILE@;
+
+pub fn is_development_build() -> bool {
+    PROFILE == "Devel"
+}

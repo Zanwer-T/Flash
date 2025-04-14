@@ -1,33 +1,44 @@
 {
-    "app-id": "org.gnome.gitlab.cheywood.Buffer",
-    "runtime": "org.gnome.Platform",
-    "runtime-version": "master",
-    "sdk": "org.gnome.Sdk",
+    "id" : "org.gnome.gitlab.cheywood.Buffer.Devel",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "master",
+    "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
     "tags" : [
-        "devel",
-        "development",
         "nightly"
     ],
-    "command": "buffer",
-    "finish-args": [
-        "--device=dri",
+    "command" : "buffer",
+    "finish-args" : [
         "--share=ipc",
         "--socket=fallback-x11",
-        "--socket=wayland"
+        "--device=dri",
+        "--socket=wayland",
+        "--env=RUST_LOG=buffer=debug"
     ],
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/rust-stable/bin",
+        "build-args" : [
+            "--share=network"
+        ],
+        "env" : {
+            "RUST_BACKTRACE" : "1",
+            "RUST_LOG" : "trace"
+        }
+    },
     "cleanup" : [
-        "*.a",
-        "*.la",
         "/include",
-        "/lib/cmake",
         "/lib/pkgconfig",
         "/man",
-        "/share/aclocal",
+        "/share/doc",
         "/share/gtk-doc",
         "/share/man",
-        "/share/pkgconfig"
+        "/share/pkgconfig",
+        "*.la",
+        "*.a"
     ],
-    "modules": [
+    "modules" : [
         {
           "name": "libspelling",
           "buildsystem": "meson",
@@ -36,8 +47,8 @@
             {
                 "type": "git",
                 "url": "https://gitlab.gnome.org/chergert/libspelling.git",
-                "commit": "47f1d5e7a09b5affef343cb4a45c3040b4238e08",
-                "tag": "0.4.6"
+                "commit": "c7c74e8d402ba2e4cf48d1c57414c1c489a2361b",
+                "tag": "0.4.7"
             },
             {
                 "type": "patch",

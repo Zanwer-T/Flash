@@ -1,8 +1,7 @@
-#List of source files containing translatable strings.
-# Please keep this file sorted alphabetically
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
 data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in
 data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in
-data/ui/about_dialog.ui.in
 data/ui/editor_search_entry.ui
 data/ui/editor_search_header_bar.ui
 data/ui/editor_text_view.ui
@@ -11,16 +10,18 @@ data/ui/preferences_dialog.ui
 data/ui/theme_selector.ui
 data/ui/timed_revealer_notification.ui
 data/ui/window.ui
-buffer/application.py
-buffer/config_manager.py
-buffer/editor_search_entry.py
-buffer/editor_search_header_bar.py
-buffer/editor_text_view.py
-buffer/emergency_saves_manager.py
-buffer/font_size_selector.py
-buffer/migration_assistant.py
-buffer/preferences_dialog.py
-buffer/theme_selector.py
-buffer/timed_revealer_notification.py
-buffer/widgets.py
-buffer/window.py
+src/application.rs
+src/emergency_saves.rs
+src/list_formatter.rs
+src/main.rs
+src/util/constants.rs
+src/util/mod.rs
+src/util/time.rs
+src/window/editor_search_header_bar/editor_search_entry.rs
+src/window/editor_search_header_bar/mod.rs
+src/window/editor_text_view.rs
+src/window/font_size_selector.rs
+src/window/mod.rs
+src/window/preferences_dialog.rs
+src/window/theme_selector.rs
+src/window/timed_revealer_notification.rs

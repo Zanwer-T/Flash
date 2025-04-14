@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the buffer package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-24 12:33+1000\n"
+"POT-Creation-Date: 2025-04-14 14:42+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,22 +18,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Translators: Buffer is the app name, do not translate
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:4
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
 msgstr ""
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:6
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:14
-msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
-"buffer;gnome;gtk;"
+#: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
+msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
 msgstr ""
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
@@ -58,28 +56,23 @@ msgstr ""
 msgid "Preferences dialog"
 msgstr ""
 
-#. Add your name to the translator credits list
-#: data/ui/about_dialog.ui.in:13
-msgid "translator-credits"
-msgstr ""
-
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:12
+#: data/ui/editor_search_header_bar.ui:13
 msgid "Back"
 msgstr ""
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:39
+#: data/ui/editor_search_header_bar.ui:40
 msgid "Previous Match"
 msgstr ""
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:47
+#: data/ui/editor_search_header_bar.ui:48
 msgid "Next Match"
 msgstr ""
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:77
+#: data/ui/editor_search_header_bar.ui:78
 msgid "Replace"
 msgstr ""
 
@@ -180,21 +173,42 @@ msgid "Dark Style"
 msgstr ""
 
 #. Translators: Menu item
-#: data/ui/window.ui:17
+#: data/ui/window.ui:113
 msgid "Preferences"
 msgstr ""
 
 #. Translators: Menu item
-#: data/ui/window.ui:24
+#: data/ui/window.ui:120
 msgid "Help Moving The Window"
 msgstr ""
 
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:29
+#: data/ui/window.ui:125
 msgid "About Buffer"
 msgstr ""
 
-#: buffer/application.py:241
+#. Translators: Description, CLI option
+#: src/application.rs:95
+msgid "Create a buffer"
+msgstr ""
+
+#. Translators: Description, CLI option
+#: src/application.rs:105
+msgid "Create a buffer with the contents of the clipboard"
+msgstr ""
+
+#. Translators: Description, CLI option
+#: src/application.rs:115
+msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgstr ""
+
+#. Translators: Replace "translator-credits" with your names, one name per line (ie.
+#. separate multiple translators with "\n")
+#: src/application.rs:302
+msgid "translator-credits"
+msgstr ""
+
+#: src/application.rs:336
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
@@ -207,30 +221,33 @@ msgid ""
 "the area around the menu button."
 msgstr ""
 
-#. Translators: Description, {0} the current position in {1} a number of search results
-#: buffer/editor_search_entry.py:68
-#, python-brace-format
-msgid "{0} of {1}"
+#. Translators: Description, {position} is the current position in {count} number
+#. of search results
+#: src/window/editor_search_header_bar/editor_search_entry.rs:141
+msgid "{position} of {count}"
+msgstr ""
+
+#. Translators: Description of font size, {} is a number
+#: src/window/font_size_selector.rs:173
+msgid "{}pt"
+msgstr ""
+
+#. Translators: Description, notification, {0} is a number
+#: src/window/mod.rs:592
+msgid "Line length now {}px"
+msgstr ""
+
+#. Translators: Description, notification, {} is a number
+#: src/window/mod.rs:599
+msgid "Font size now {}pt"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:230
+#: src/window/mod.rs:610
 msgid "Line length limit already disabled"
 msgstr ""
 
 #. Translators: Description, notification
-#: buffer/window.py:239
+#: src/window/mod.rs:623
 msgid "Line length limit disabled"
-msgstr ""
-
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:500
-#, python-brace-format
-msgid "Line length now {0}px"
-msgstr ""
-
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:506
-#, python-brace-format
-msgid "Font size now {0}pt"
 msgstr ""
