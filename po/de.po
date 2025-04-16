@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-08 07:58+1000\n"
-"PO-Revision-Date: 2025-02-08 09:54+0100\n"
+"POT-Creation-Date: 2025-04-14 14:42+1000\n"
+"PO-Revision-Date: 2025-04-16 13:40+0200\n"
 "Last-Translator: Jürgen Benvenuti <gastornis@posteo.org>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
 "Language: de\n"
@@ -63,28 +63,23 @@ msgstr "Bearbeitungsbildschirm"
 msgid "Preferences dialog"
 msgstr "Einstellungsdialog"
 
-#. Add your name to the translator credits list
-#: data/ui/about_dialog.ui.in:13
-msgid "translator-credits"
-msgstr "Jürgen Benvenuti <gastornis@posteo.org>, 2024, 2025"
-
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:12
+#: data/ui/editor_search_header_bar.ui:13
 msgid "Back"
 msgstr "Zurück"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:39
+#: data/ui/editor_search_header_bar.ui:40
 msgid "Previous Match"
 msgstr "Vorheriger Treffer"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:47
+#: data/ui/editor_search_header_bar.ui:48
 msgid "Next Match"
 msgstr "Nächster Treffer"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:77
+#: data/ui/editor_search_header_bar.ui:78
 msgid "Replace"
 msgstr "Ersetzen"
 
@@ -189,21 +184,43 @@ msgid "Dark Style"
 msgstr "Dunkler Stil"
 
 #. Translators: Menu item
-#: data/ui/window.ui:17
+#: data/ui/window.ui:113
 msgid "Preferences"
 msgstr "Einstellungen"
 
 #. Translators: Menu item
-#: data/ui/window.ui:24
+#: data/ui/window.ui:120
 msgid "Help Moving The Window"
 msgstr "Hilfe fürs Verschieben des Fensters"
 
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:29
+#: data/ui/window.ui:125
 msgid "About Buffer"
 msgstr "Info zu Buffer"
 
-#: buffer/application.py:238
+#. Translators: Description, CLI option
+#: src/application.rs:95
+msgid "Create a buffer"
+msgstr "Einen Puffer erstellen"
+
+#. Translators: Description, CLI option
+#: src/application.rs:105
+msgid "Create a buffer with the contents of the clipboard"
+msgstr "Einen Puffer mit dem Inhalt der Zwischenablage erstellen"
+
+#. Translators: Description, CLI option
+#: src/application.rs:115
+msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgstr ""
+"Fehlerbehebungs-Protokollierung aktivieren (überschrieben von RUST_LOG)"
+
+#. Translators: Replace "translator-credits" with your names, one name per line (ie.
+#. separate multiple translators with "\n")
+#: src/application.rs:302
+msgid "translator-credits"
+msgstr "Jürgen Benvenuti <gastornis@posteo.org>, 2024, 2025"
+
+#: src/application.rs:336
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
@@ -222,33 +239,40 @@ msgstr ""
 "Ziehen des Fensters. Die Super-Taste befindet sich normalerweise zwischen "
 "Strg und Alt und trägt ein Microsoft-Windows-Logo.\n"
 "\n"
-"Es ist zwar weniger bequem, aber ebenfalls möglich, das Fenster durch Ziehen aus "
-"dem Bereich um den Menüknopf zu verschieben."
+"Es ist zwar weniger bequem, aber ebenfalls möglich, das Fenster durch Ziehen "
+"aus dem Bereich um den Menüknopf zu verschieben."
 
-#. Translators: Description, {0} the current position in {1} a number of search results
-#: buffer/editor_search_entry.py:66
-#, python-brace-format
-msgid "{0} of {1}"
-msgstr "{0} von {1}"
+#. Translators: Description, {position} is the current position in {count} number
+#. of search results
+#: src/window/editor_search_header_bar/editor_search_entry.rs:141
+msgid "{position} of {count}"
+msgstr "{position} von {count}"
+
+#. Translators: Description of font size, {} is a number
+#: src/window/font_size_selector.rs:173
+msgid "{}pt"
+msgstr "{} Punkt"
+
+#. Translators: Description, notification, {0} is a number
+#: src/window/mod.rs:592
+msgid "Line length now {}px"
+msgstr "Zeilenlänge ist jetzt {} Pixel"
+
+#. Translators: Description, notification, {} is a number
+#: src/window/mod.rs:599
+msgid "Font size now {}pt"
+msgstr "Schriftgröße ist jetzt {} Punkt"
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: src/window/mod.rs:610
 msgid "Line length limit already disabled"
 msgstr "Zeilenlängenbegrenzung ist bereits deaktiviert"
 
 #. Translators: Description, notification
-#: buffer/window.py:236
+#: src/window/mod.rs:623
 msgid "Line length limit disabled"
 msgstr "Zeilenlängenbegrenzung deaktiviert"
 
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:498
 #, python-brace-format
-msgid "Line length now {0}px"
-msgstr "Zeilenlänge ist jetzt {0} Pixel"
-
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:504
-#, python-brace-format
-msgid "Font size now {0}pt"
-msgstr "Schriftgröße ist jetzt {0} Punkt"
+#~ msgid "{0} of {1}"
+#~ msgstr "{0} von {1}"
