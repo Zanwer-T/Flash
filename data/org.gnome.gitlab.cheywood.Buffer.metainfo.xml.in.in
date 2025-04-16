@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2024 Chris Heywood -->
+<!-- Copyright 2024-2025 Chris Heywood -->
 <component type="desktop-application">
   <id>@APPID@</id>
   <name translate="no">Buffer</name>
@@ -35,7 +35,7 @@
   </kudos>
 
   <custom>
-    <value key="Purism::form_factor">mobile</value>
+    <value key="Purism::form_factor">workstation</value>
   </custom>
 
   <branding>

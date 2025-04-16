@@ -13,5 +13,10 @@
     <style>
       <class name="editor-textview"/>
     </style>
+    <child>
+      <object class="GtkEventControllerKey">
+        <signal name="key-pressed" handler="on_key_pressed" swapped="true"/>
+      </object>
+    </child>
   </template>
 </interface>

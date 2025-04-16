@@ -1,7 +1,4 @@
-/build
+/target/
 /.flatpak-builder
-__pycache__
-*.o
 /**/*.swp
-/*~
-/.*.sw[nop]
+src/config.rs

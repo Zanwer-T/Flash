@@ -12,11 +12,11 @@
       <object class="GtkText" id="text">
         <property name="hexpand">True</property>
         <property name="vexpand">True</property>
-        <signal name="activate" handler="_on_activate"/>
+        <signal name="activate" handler="on_activate" swapped="true"/>
       </object>
     </child>
     <child>
-      <object class="GtkLabel" id="_info">
+      <object class="GtkLabel" id="info">
         <property name="xalign">1</property>
         <attributes>
           <attribute name="foreground-alpha" value="33000"/>

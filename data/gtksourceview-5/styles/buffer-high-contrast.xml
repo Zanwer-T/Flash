@@ -5,7 +5,7 @@
 
   <metadata>
     <property name="variant">light</property>
-    <property name="dark-variant">buffer-high-contast-dark</property>
+    <property name="dark-variant">buffer-high-contrast-dark</property>
   </metadata>
 
   <!-- Named Colors -->

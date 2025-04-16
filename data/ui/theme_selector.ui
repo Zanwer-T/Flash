@@ -12,7 +12,7 @@
         <property name="orientation">horizontal</property>
         <property name="spacing">12</property>
         <child>
-          <object class="GtkCheckButton" id="_follow">
+          <object class="GtkCheckButton" id="follow">
             <style>
               <class name="theme-selector"/>
               <class name="follow"/>
@@ -20,7 +20,7 @@
             <property name="hexpand">True</property>
             <property name="halign">center</property>
             <property name="focus-on-click">False</property>
-            <signal name="toggled" handler="_on_option_selected" />
+            <signal name="toggled" handler="on_option_selected" swapped="true"/>
             <!-- Translators: Description, tooltip -->
             <property name="tooltip-text" translatable="yes">Follow System Style</property>
             <accessibility>
@@ -30,16 +30,16 @@
           </object>
         </child>
         <child>
-          <object class="GtkCheckButton" id="_light">
+          <object class="GtkCheckButton" id="light">
             <style>
               <class name="theme-selector"/>
               <class name="light"/>
             </style>
-            <property name="group">_follow</property>
+            <property name="group">follow</property>
             <property name="hexpand">True</property>
             <property name="halign">center</property>
             <property name="focus-on-click">False</property>
-            <signal name="toggled" handler="_on_option_selected" />
+            <signal name="toggled" handler="on_option_selected" swapped="true"/>
             <!-- Translators: Description, tooltip -->
             <property name="tooltip-text" translatable="yes">Light Style</property>
             <accessibility>
@@ -49,16 +49,16 @@
           </object>
         </child>
         <child>
-          <object class="GtkCheckButton" id="_dark">
+          <object class="GtkCheckButton" id="dark">
             <style>
               <class name="theme-selector"/>
               <class name="dark"/>
             </style>
-            <property name="group">_follow</property>
+            <property name="group">follow</property>
             <property name="hexpand">True</property>
             <property name="halign">center</property>
             <property name="focus-on-click">False</property>
-            <signal name="toggled" handler="_on_option_selected" />
+            <signal name="toggled" handler="on_option_selected" swapped="true"/>
             <!-- Translators: Description, tooltip -->
             <property name="tooltip-text" translatable="yes">Dark Style</property>
             <accessibility>

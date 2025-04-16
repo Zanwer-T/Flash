@@ -14,3 +14,4 @@ Keywords=text;minimal;distraction;editor;focused;write;document;scratchpad;tempo
 StartupNotify=true
 # Translators: Do NOT translate or transliterate this text (these are enum types)!
 X-Purism-FormFactor=Workstation;
+DBusActivatable=true

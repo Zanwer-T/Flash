@@ -1,44 +1,54 @@
 include:
   - project: "GNOME/citemplates"
     file: "flatpak/flatpak_ci_initiative.yml"
-  - component: gitlab.gnome.org/GNOME/citemplates/release-service@master
-    inputs:
-      dist-job-name: "flatpak"
-      tarball-artifact-path: "${TARBALL_ARTIFACT_PATH}"
 
 variables:
+  BUNDLE: "org.gnome.gitlab.cheywood.Buffer.Devel.flatpak"
+  MANIFEST_PATH: "build-aux/flatpak/org.gnome.gitlab.cheywood.Buffer.Devel.json"
   FLATPAK_MODULE: "buffer"
-  TARBALL_ARTIFACT_PATH: ".flatpak-builder/build/${FLATPAK_MODULE}/_flatpak_build/meson-dist/${CI_PROJECT_NAME}-${CI_COMMIT_TAG}.tar.xz"
+  APP_ID: "org.gnome.gitlab.cheywood.Buffer.Devel"
+  RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
+  RUNTIME_IMAGE: "quay.io/gnome_infrastructure/gnome-runtime-images:gnome-master"
 
-flake8:
-    image: python:3.11
-    script:
-        - pip install flake8
-        - flake8
+# x86_64 Flatpak bundle
+flatpak@x86_64:
+  extends: ".flatpak@x86_64"
 
-black:
-    image: python:3.11
-    script:
-        - pip install black
-        - black --check --diff .
+.flatpak-command: &flatpak-command
+  image: '${RUNTIME_IMAGE}'
+  tags:
+    - flatpak
+  script:
+    - flatpak-builder --user --disable-rofiles-fuse --keep-build-dirs --stop-at=${FLATPAK_MODULE} flatpak_app ${MANIFEST_PATH}
+    - flatpak build-finish --share=network flatpak_app
+    - echo "cd .. && ${COMMAND}" | flatpak-builder --user --disable-rofiles-fuse --build-shell=${FLATPAK_MODULE} flatpak_app ${MANIFEST_PATH}
 
-codespell:
-    image: python:3.11
-    script:
-        - pip install codespell tomli
-        - codespell
+cargo-fmt:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "./build-aux/checks.sh cargo_fmt"
 
-mypy:
-    image: python:3.11
-    script:
-        - pip install mypy
-        - mypy
+cargo-typos:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "cargo install typos-cli && ./build-aux/checks.sh cargo_typos"
 
-flatpak:
-    extends: ".flatpak"
-    variables:
-        MANIFEST_PATH: "build-aux/flatpak/org.gnome.gitlab.cheywood.Buffer.Devel.json"
-        MESON_ARGS: "-Dprofile=Devel"
-        RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
-        APP_ID: "org.gnome.gitlab.cheywood.Buffer"
-        BUNDLE: "org.gnome.gitlab.cheywood.Buffer.Devel.flatpak"
+cargo-deny:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "cargo install cargo-deny && ./build-aux/checks.sh cargo_deny"
+
+cargo-sort:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "cargo install cargo-deny && ./build-aux/checks.sh cargo_sort"
+
+cargo-machete:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "cargo install cargo-machete && ./build-aux/checks.sh cargo_machete"
+
+cargo-clippy:
+  <<: *flatpak-command
+  variables:
+    COMMAND: "./build-aux/checks.sh cargo_clippy"
