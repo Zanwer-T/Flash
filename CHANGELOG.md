@@ -7,6 +7,8 @@ All notable changes will be documented in this file, the format for which is bas
 ### Changed
 
 - Switch codebase to Rust
+- German translation update by Jürgen Benvenuti (@gastornis)
+- Norwegian Bokmål translation update by Sunniva Løvstad (@turtlegarden)
 
 
 ## [0.9.10] - 2025-03-20
@@ -44,7 +46,7 @@ All notable changes will be documented in this file, the format for which is bas
 ### Added
 
 - Brazilian Portuguese translation by Filipe Motta (@Tuba2)
-- Norwegian Bokmål translation by sunniva (@turtlegarden)
+- Norwegian Bokmål translation by Sunniva Løvstad (@turtlegarden)
 
 ### Changed
 
