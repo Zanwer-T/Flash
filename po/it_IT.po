@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-08 07:58+1000\n"
+"POT-Creation-Date: 2025-04-25 09:14+1000\n"
 "PO-Revision-Date: 2025-02-08 11:54+0100\n"
 "Last-Translator: Sebastiano D'Angelo <sebastianoda56@gmail.com>\n"
 "Language-Team: \n"
@@ -62,28 +62,23 @@ msgstr "Finestra di modifica"
 msgid "Preferences dialog"
 msgstr "Finestra delle preferenze"
 
-#. Add your name to the translator credits list
-#: data/ui/about_dialog.ui.in:13
-msgid "translator-credits"
-msgstr "Sebastiano D'Angelo (NostalgicKitsune)"
-
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:12
+#: data/ui/editor_search_header_bar.ui:13
 msgid "Back"
 msgstr "Indietro"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:39
+#: data/ui/editor_search_header_bar.ui:40
 msgid "Previous Match"
 msgstr "Precedente correlazione"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:47
+#: data/ui/editor_search_header_bar.ui:48
 msgid "Next Match"
 msgstr "Successiva correlazione"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:77
+#: data/ui/editor_search_header_bar.ui:78
 msgid "Replace"
 msgstr "Sostituisci"
 
@@ -188,21 +183,42 @@ msgid "Dark Style"
 msgstr "Stile scuro"
 
 #. Translators: Menu item
-#: data/ui/window.ui:17
+#: data/ui/window.ui:113
 msgid "Preferences"
 msgstr "Preferenze"
 
 #. Translators: Menu item
-#: data/ui/window.ui:24
+#: data/ui/window.ui:120
 msgid "Help Moving The Window"
 msgstr "Aiuto su come spostare la finestra"
 
 #. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:29
+#: data/ui/window.ui:125
 msgid "About Buffer"
 msgstr "Informazioni su Buffer"
 
-#: buffer/application.py:238
+#. Translators: Description, CLI option
+#: src/application.rs:95
+msgid "Create a buffer"
+msgstr ""
+
+#. Translators: Description, CLI option
+#: src/application.rs:105
+msgid "Create a buffer with the contents of the clipboard"
+msgstr ""
+
+#. Translators: Description, CLI option
+#: src/application.rs:115
+msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgstr ""
+
+#. Translators: Replace "translator-credits" with your names, one name per line (ie.
+#. separate multiple translators with "\n")
+#: src/application.rs:302
+msgid "translator-credits"
+msgstr "Sebastiano D'Angelo (NostalgicKitsune)"
+
+#: src/application.rs:336
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
@@ -224,30 +240,35 @@ msgstr ""
 "Per quanto meno comodo, è anche possibile trascinare la finestra "
 "trascinandola dall'area attorno al pulsante del menù."
 
-#. Translators: Description, {0} the current position in {1} a number of search results
-#: buffer/editor_search_entry.py:66
-#, python-brace-format
-msgid "{0} of {1}"
-msgstr "{0} di {1}"
+#. Translators: Description, {position} is the current position in {count} number
+#. of search results
+#: src/window/editor_search_header_bar/editor_search_entry.rs:141
+msgid "{position} of {count}"
+msgstr "{position} di {count}"
+
+#. Translators: Description of font size, {} is a number
+#: src/window/font_size_selector.rs:173
+msgid "{}pt"
+msgstr "{}pt"
+
+#. Translators: Description, notification, {0} is a number
+#: src/window/mod.rs:592
+#, fuzzy
+msgid "Line length now {}px"
+msgstr "Limite lunghezza linea impostato a {0}px"
+
+#. Translators: Description, notification, {} is a number
+#: src/window/mod.rs:599
+#, fuzzy
+msgid "Font size now {}pt"
+msgstr "Dimensione del carattere impostato a {0}pt"
 
 #. Translators: Description, notification
-#: buffer/window.py:226
+#: src/window/mod.rs:610
 msgid "Line length limit already disabled"
 msgstr "Limite lunghezza linea già disabilitato"
 
 #. Translators: Description, notification
-#: buffer/window.py:236
+#: src/window/mod.rs:623
 msgid "Line length limit disabled"
 msgstr "Limite lunghezza linea disabilitato"
-
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:498
-#, python-brace-format
-msgid "Line length now {0}px"
-msgstr "Limite lunghezza linea impostato a {0}px"
-
-#. Translators: Description, notification, {0} is a number
-#: buffer/window.py:504
-#, python-brace-format
-msgid "Font size now {0}pt"
-msgstr "Dimensione del carattere impostato a {0}pt"
