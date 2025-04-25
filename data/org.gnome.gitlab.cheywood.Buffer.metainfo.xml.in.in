@@ -64,6 +64,16 @@
   </screenshots>
 
   <releases>
+    <release version="0.10.0" date="2025-04-25T00:00:00Z">
+      <description translate="no">
+        <p>Faster launch has been provided via a codebase switch to Rust and translations have been updated for German and Norwegian Bokmål.</p>
+        <p>Contributors</p>
+        <ul>
+          <li>Jürgen Benvenuti</li>
+          <li>Sunniva Løvstad</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.9.10" date="2025-03-20T00:00:00Z">
       <description translate="no">
         <p>Updated to GNOME platform v48.</p>
