@@ -2,7 +2,7 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
-## [Unreleased]
+## [0.10.0 - 2025-04-25]
 
 ### Changed
 
