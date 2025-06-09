@@ -143,7 +143,9 @@ impl Application {
                     app.imp().paste_into_next_window.replace(true);
                 }
             }
-            app.imp().debug_session.replace(options.contains("debug"));
+            app.imp()
+                .debug_session
+                .replace(options.contains("debug-session"));
             -1
         });
 
