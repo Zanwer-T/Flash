@@ -279,15 +279,13 @@ impl EditorTextView {
                 if let (Some(checker), Some(adapter)) =
                     (this.spelling_checker.get(), this.spelling_adapter.get())
                 {
-                    let language = checker
-                        .language()
-                        .expect("Failed to get language from checker");
-                    log::info!("New spelling language '{}'", language);
-
-                    this.settings
-                        .set_string("spelling-language", language.as_str())
-                        .expect("Failed to store language");
-                    adapter.invalidate_all();
+                    if let Some(language) = checker.language() {
+                        log::debug!("Spelling language set to {}", language);
+                        this.settings
+                            .set_string("spelling-language", language.as_str())
+                            .expect("Failed to store language");
+                        adapter.invalidate_all();
+                    }
                 }
             }
         ));
