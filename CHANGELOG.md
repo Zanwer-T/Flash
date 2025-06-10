@@ -2,6 +2,18 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
+## [Unreleased]
+
+### Added 
+
+- Russian translation by David Sultaniiazov (@x1z53)
+
+### Fixed
+
+- Crash resulting from spell checking having no language (#11)
+- `--debug-session` CLI argument not working (#12)
+
+
 ## [0.10.0 - 2025-04-25]
 
 ### Changed
