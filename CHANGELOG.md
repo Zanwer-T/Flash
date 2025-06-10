@@ -11,7 +11,7 @@ All notable changes will be documented in this file, the format for which is bas
 ### Fixed
 
 - Crash resulting from spell checking having no language (#11)
-- `--debug-session` CLI argument not working (#12)
+- `--debug-session` CLI argument (#12)
 
 
 ## [0.10.0 - 2025-04-25]
