@@ -64,6 +64,11 @@
   </screenshots>
 
   <releases>
+    <release version="0.10.1" date="2025-06-18T00:00:00Z">
+      <description translate="no">
+        <p>Fixes a spelling crash and adds a Russian translation by David Sultaniiazov.</p>
+      </description>
+    </release>
     <release version="0.10.0" date="2025-04-25T00:00:00Z">
       <description translate="no">
         <p>Faster launch has been provided via a codebase switch to Rust and translations have been updated for German and Norwegian Bokmål.</p>
