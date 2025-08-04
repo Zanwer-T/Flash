@@ -280,7 +280,7 @@ impl EditorTextView {
                     (this.spelling_checker.get(), this.spelling_adapter.get())
                 {
                     if let Some(language) = checker.language() {
-                        log::debug!("Spelling language set to {}", language);
+                        log::debug!("Spelling language set to {language}");
                         this.settings
                             .set_string("spelling-language", language.as_str())
                             .expect("Failed to store language");
