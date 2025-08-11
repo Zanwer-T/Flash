@@ -269,9 +269,6 @@ impl EditorTextView {
 
         adapter.set_enabled(true);
 
-        if !preference_language.is_empty() {
-            self.verify_preferred_language_in_use(preference_language.to_string());
-        }
         checker.connect_language_notify(clone!(
             #[weak(rename_to = this)]
             imp,
@@ -292,6 +289,10 @@ impl EditorTextView {
 
         imp.spelling_checker.set(checker).unwrap();
         imp.spelling_adapter.set(adapter).unwrap();
+
+        if !preference_language.is_empty() {
+            self.verify_preferred_language_in_use(preference_language.to_string());
+        }
     }
 
     fn verify_preferred_language_in_use(&self, preferred: String) {
@@ -309,12 +310,16 @@ impl EditorTextView {
                     .set_string("spelling-language", "")
                     .expect("Failed to clear language");
 
-                // TODO blocked by https://gitlab.gnome.org/World/Rust/libspelling-rs/-/issues/2
-                //log::info!("Available languages:");
-                //let provider = libspelling::Provider::default();
-                //for language_info in provider.list_languages() {
-                //    log::info!(" - {} {:>5}", language_info.name(), language_info.code());
-                //}
+                log::info!("Available languages:");
+                let provider = libspelling::Provider::default();
+                let language_model = provider.list_languages();
+                for i in 0..language_model.n_items() {
+                    let item = language_model.item(i).unwrap();
+                    let language_info = item.downcast::<libspelling::Language>().unwrap();
+                    let name = language_info.name().unwrap();
+                    let code = language_info.code().unwrap();
+                    log::info!(" - {name} ({code:>5})");
+                }
             }
         }
     }
