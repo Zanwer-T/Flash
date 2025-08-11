@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-14 14:42+1000\n"
+"POT-Creation-Date: 2025-08-11 10:45+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -204,11 +204,11 @@ msgstr ""
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
-#: src/application.rs:302
+#: src/application.rs:303
 msgid "translator-credits"
 msgstr ""
 
-#: src/application.rs:336
+#: src/application.rs:337
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"

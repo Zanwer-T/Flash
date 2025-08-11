@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-14 14:42+1000\n"
-"PO-Revision-Date: 2025-04-14 14:43+1000\n"
+"POT-Creation-Date: 2025-08-11 10:45+1000\n"
+"PO-Revision-Date: 2025-08-11 10:45+1000\n"
 "Last-Translator: Chris Heywood <nospam@nospam.nospam>\n"
 "Language-Team: \n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Poedit 3.6\n"
 
 #. Translators: Buffer is the app name, do not translate
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
@@ -31,21 +31,17 @@ msgstr "Embrace ephemeral text"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
-msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
-"buffer;gnome;gtk;"
-msgstr ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
-"buffer;gnome;gtk;"
+msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
+msgstr "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:48
 msgid ""
-"Celebrating transience, Buffer provides a minimal editing space for all "
-"those things that don't need keeping."
+"Celebrating transience, Buffer provides a minimal editing space for all those things that don't "
+"need keeping."
 msgstr ""
-"Celebrating transience, Buffer provides a minimal editing space for all "
-"those things that don't need keeping."
+"Celebrating transience, Buffer provides a minimal editing space for all those things that don't "
+"need keeping."
 
 #. Translators: Part of metainfo description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:50
@@ -151,10 +147,8 @@ msgstr "Save Emergency Recovery Files"
 
 #. Translators: Description, preference
 #: data/ui/preferences_dialog.ui:79
-msgid ""
-"Each buffer is saved when (and only when) closed. The last ten are kept."
-msgstr ""
-"Each buffer is saved when (and only when) closed. The last ten are kept."
+msgid "Each buffer is saved when (and only when) closed. The last ten are kept."
+msgstr "Each buffer is saved when (and only when) closed. The last ten are kept."
 
 #. Translators: Button
 #: data/ui/preferences_dialog.ui:90
@@ -211,31 +205,29 @@ msgstr "Enable debug logging (overwritten by RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
-#: src/application.rs:302
+#: src/application.rs:303
 msgid "translator-credits"
 msgstr ""
 
-#: src/application.rs:336
+#: src/application.rs:337
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
-"One of the easiest ways to move windows under most Linux desktop "
-"environments is by holding the super key and dragging the window. The super "
-"key is typically found between ctrl and alt with a Microsoft Windows logo on "
-"it.\n"
+"One of the easiest ways to move windows under most Linux desktop environments is by holding the "
+"super key and dragging the window. The super key is typically found between ctrl and alt with a "
+"Microsoft Windows logo on it.\n"
 "\n"
-"While less convenient it's also possible to move the window by dragging from "
-"the area around the menu button."
+"While less convenient it's also possible to move the window by dragging from the area around the "
+"menu button."
 msgstr ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
-"One of the easiest ways to move windows under most Linux desktop "
-"environments is by holding the super key and dragging the window. The super "
-"key is typically found between ctrl and alt with a Microsoft Windows logo on "
-"it.\n"
+"One of the easiest ways to move windows under most Linux desktop environments is by holding the "
+"super key and dragging the window. The super key is typically found between ctrl and alt with a "
+"Microsoft Windows logo on it.\n"
 "\n"
-"While less convenient it's also possible to move the window by dragging from "
-"the area around the menu button."
+"While less convenient it's also possible to move the window by dragging from the area around the "
+"menu button."
 
 #. Translators: Description, {position} is the current position in {count} number
 #. of search results
