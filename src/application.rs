@@ -117,7 +117,6 @@ impl Application {
         );
 
         app.connect_handle_local_options(|app, options| {
-            log::info!("handle local options");
             if options.contains("new") {
                 // Application needs to be registered to send action if remote instance
                 if app.register(gio::Cancellable::NONE).is_err() {
