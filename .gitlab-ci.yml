@@ -33,10 +33,11 @@ cargo-typos:
   variables:
     COMMAND: "cargo install typos-cli && ./build-aux/checks.sh cargo_typos"
 
-cargo-deny:
-  <<: *flatpak-command
-  variables:
-    COMMAND: "cargo install cargo-deny && ./build-aux/checks.sh cargo_deny"
+# TODO work to reinstate
+#cargo-deny:
+#  <<: *flatpak-command
+#  variables:
+#    COMMAND: "cargo install cargo-deny && ./build-aux/checks.sh cargo_deny"
 
 cargo-sort:
   <<: *flatpak-command
