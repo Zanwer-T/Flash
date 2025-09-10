@@ -2,7 +2,14 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
-## [0.10.1 - 2025-06-18]
+## [Unreleased]
+
+### Added
+
+- Log available spelling languages when preferred is not found
+
+
+## [0.10.1] - 2025-06-18
 
 ### Added 
 
@@ -14,7 +21,7 @@ All notable changes will be documented in this file, the format for which is bas
 - `--debug-session` CLI argument (#12)
 
 
-## [0.10.0 - 2025-04-25]
+## [0.10.0] - 2025-04-25
 
 ### Changed
 

@@ -64,6 +64,11 @@
   </screenshots>
 
   <releases>
+    <release version="0.10.2" date="2025-09-13T00:00:00Z">
+      <description translate="no">
+        <p>Adds logging of available spelling languages when preferred is not found.</p>
+      </descrition>
+    </release>
     <release version="0.10.1" date="2025-06-18T00:00:00Z">
       <description translate="no">
         <p>Fixes a spelling crash and adds a Russian translation by David Sultaniiazov.</p>
