@@ -13,6 +13,7 @@
   <translation type="gettext">@GETTEXT_PACKAGE@</translation>
 
   <url type="homepage">https://gitlab.gnome.org/cheywood/buffer</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/cheywood/buffer</url>
   <url type="bugtracker">https://gitlab.gnome.org/cheywood/buffer/-/issues</url>
 
   <developer id="gnome.org">
