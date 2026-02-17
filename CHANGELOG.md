@@ -2,6 +2,13 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
+## [Unreleased]
+
+### Added
+
+- Cornish translation translation by Flynn Peck (@flynn_p)
+
+
 ## [0.10.2] - 2025-09-16
 
 ### Added
