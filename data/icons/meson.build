@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2024 Chris Heywood
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 scalable_dir = 'hicolor' / 'scalable' / 'apps'
 if get_option('profile') == 'development'
 install_data(

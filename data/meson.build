@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2024 Chris Heywood
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 pkgdatadir = get_option('prefix') / get_option('datadir') / meson.project_name()
 
 desktop_conf = configuration_data()

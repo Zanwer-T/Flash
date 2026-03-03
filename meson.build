@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2024 Chris Heywood
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 project('buffer', 'rust',
           version: '2026.1',
     meson_version: '>= 1.0.0',

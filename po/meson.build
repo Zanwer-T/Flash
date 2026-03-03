@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2024 Chris Heywood
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 i18n.gettext(
   'buffer',
   args: [

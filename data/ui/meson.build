@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2024 Chris Heywood
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 glade_conf = configuration_data()
 glade_conf.set('PACKAGE_URL', website)
 glade_conf.set('DATA_DIR', pkgdatadir)
