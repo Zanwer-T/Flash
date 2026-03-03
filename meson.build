@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 project('buffer', 'rust',
-          version: '2026.1',
+          version: '2026.2',
     meson_version: '>= 1.0.0',
   default_options: [ 'warning_level=2', 'werror=false', ],
           license: 'GPL-3.0-or-later',
