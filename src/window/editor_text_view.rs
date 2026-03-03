@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use gtk::{gdk, gio, glib, glib::clone, prelude::*, subclass::prelude::*};
-use sourceview5::{prelude::*, subclass::prelude::*};
+use sourceview::{prelude::*, subclass::prelude::*};
 
 use crate::{list_formatter, util::constants::MAXIMUM_LINE_LENGTH};
 
@@ -43,7 +43,7 @@ mod imp {
     impl ObjectSubclass for EditorTextView {
         const NAME: &'static str = "EditorTextView";
         type Type = super::EditorTextView;
-        type ParentType = sourceview5::View;
+        type ParentType = sourceview::View;
 
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
@@ -65,7 +65,7 @@ mod imp {
             state: gdk::ModifierType,
         ) -> glib::Propagation {
             let widget = self.obj();
-            let buffer = widget.buffer().downcast::<sourceview5::Buffer>().unwrap();
+            let buffer = widget.buffer().downcast::<sourceview::Buffer>().unwrap();
             if [gdk::Key::Return, gdk::Key::KP_Enter, gdk::Key::ISO_Enter].contains(&keyval) {
                 if list_formatter::process_newline(&buffer) {
                     self.obj().track_cursor_in_viewport();
@@ -110,7 +110,7 @@ mod imp {
 
 glib::wrapper! {
     pub struct EditorTextView(ObjectSubclass<imp::EditorTextView>)
-        @extends gtk::Widget, gtk::TextView, sourceview5::View,
+        @extends gtk::Widget, gtk::TextView, sourceview::View,
         @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::Scrollable;
 }
 
@@ -232,7 +232,7 @@ impl EditorTextView {
 
     fn init_spellchecker(&self) {
         let imp = self.imp();
-        let buffer = self.buffer().downcast::<sourceview5::Buffer>().unwrap();
+        let buffer = self.buffer().downcast::<sourceview::Buffer>().unwrap();
 
         if let Some(adapter) = imp.spelling_adapter.get() {
             adapter.set_enabled(true);
@@ -410,7 +410,7 @@ impl EditorTextView {
     }
 
     fn track_cursor_in_viewport(&self) {
-        let buffer = self.buffer().downcast::<sourceview5::Buffer>().unwrap();
+        let buffer = self.buffer().downcast::<sourceview::Buffer>().unwrap();
         let mark = buffer.get_insert();
         let insert_iter = buffer.iter_at_mark(&mark);
         let buffer_coords = self.iter_location(&insert_iter);

@@ -26,7 +26,7 @@ lazy_static! {
 }
 
 /// Extend any list after a newline is inserted
-pub fn process_newline(buffer: &sourceview5::Buffer) -> bool {
+pub fn process_newline(buffer: &sourceview::Buffer) -> bool {
     let mut handled = false;
 
     let mark = buffer.get_insert();
@@ -50,7 +50,7 @@ pub fn process_newline(buffer: &sourceview5::Buffer) -> bool {
 
 /// Modify indentation on a line or selection with `increase` indicating whether we're adding or
 /// removing indentation
-pub fn handle_tab(buffer: &sourceview5::Buffer, increase: bool) {
+pub fn handle_tab(buffer: &sourceview::Buffer, increase: bool) {
     if let Some((mut start, mut end)) = buffer.selection_bounds() {
         start.order(&mut end);
         let multi_line = buffer.text(&start, &end, false).to_string().contains("\n");
@@ -79,7 +79,7 @@ pub fn handle_tab(buffer: &sourceview5::Buffer, increase: bool) {
 }
 
 fn modify_single_line_indent(
-    buffer: &sourceview5::Buffer,
+    buffer: &sourceview::Buffer,
     location: &gtk::TextIter,
     increase: bool,
     multi_line: bool,
@@ -135,7 +135,7 @@ fn check_line_for_ordered_list_item(line: &str) -> Option<(&str, &str, &str)> {
 }
 
 fn extend_bullet_list(
-    buffer: &sourceview5::Buffer,
+    buffer: &sourceview::Buffer,
     found_item: &str,
     insert_iter: &gtk::TextIter,
     line_start: &gtk::TextIter,
@@ -178,7 +178,7 @@ fn extend_bullet_list(
 }
 
 fn extend_ordered_list(
-    buffer: &sourceview5::Buffer,
+    buffer: &sourceview::Buffer,
     spacing: &str,
     index: &str,
     marker: &str,

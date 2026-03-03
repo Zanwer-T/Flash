@@ -6,6 +6,7 @@ use glib::{clone, OptionArg, OptionFlags};
 use gtk::{gio, glib};
 use log::LevelFilter;
 use std::env;
+use std::ops::ControlFlow;
 
 use crate::{config, emergency_saves, util::i18n::i18n, window::Window};
 
@@ -121,11 +122,11 @@ impl Application {
                 // Application needs to be registered to send action if remote instance
                 if app.register(gio::Cancellable::NONE).is_err() {
                     log::error!("Failed to register app for CLI option");
-                    return -1;
+                    return ControlFlow::Break(glib::ExitCode::FAILURE);
                 }
                 if app.is_remote() {
                     app.activate_action("create-window", None);
-                    return 0;
+                    return ControlFlow::Break(glib::ExitCode::SUCCESS);
                 }
             }
 
@@ -133,11 +134,11 @@ impl Application {
                 // Application needs to be registered to send action if remote instance
                 if app.register(gio::Cancellable::NONE).is_err() {
                     log::error!("Failed to register app for CLI option");
-                    return -1;
+                    return ControlFlow::Break(glib::ExitCode::FAILURE);
                 }
                 if app.is_remote() {
                     app.activate_action("create-window-from-clipboard", None);
-                    return 0;
+                    return ControlFlow::Break(glib::ExitCode::SUCCESS);
                 } else {
                     app.imp().paste_into_next_window.replace(true);
                 }
@@ -145,7 +146,7 @@ impl Application {
             app.imp()
                 .debug_session
                 .replace(options.contains("debug-session"));
-            -1
+            ControlFlow::Continue(())
         });
 
         app

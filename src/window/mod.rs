@@ -30,7 +30,7 @@ use gio::prelude::SettingsExtManual;
 use gio::{SimpleAction, SimpleActionGroup};
 use glib::clone;
 use gtk::{gdk, gio, glib, prelude::WidgetExt};
-use sourceview5::prelude::*;
+use sourceview::prelude::*;
 use std::cmp::min;
 
 use crate::config;
@@ -316,7 +316,8 @@ mod imp {
 glib::wrapper! {
     pub struct Window(ObjectSubclass<imp::Window>)
         @extends gtk::Widget, gtk::Window, gtk::ApplicationWindow, adw::ApplicationWindow,
-        @implements gio::ActionGroup, gio::ActionMap;
+        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::Root, gtk::Native,
+                    gtk::ShortcutManager, gio::ActionGroup, gio::ActionMap;
 }
 
 impl Window {
@@ -340,13 +341,13 @@ impl Window {
         } else {
             id_base
         };
-        let scheme = sourceview5::StyleSchemeManager::default().scheme(scheme_id);
+        let scheme = sourceview::StyleSchemeManager::default().scheme(scheme_id);
 
         let buffer = self
             .imp()
             .textview
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         buffer.set_style_scheme(scheme.as_ref());
     }
@@ -470,7 +471,7 @@ impl Window {
             .imp()
             .textview
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
 
         buffer.connect_changed(clone!(
@@ -672,7 +673,7 @@ impl Window {
             .imp()
             .textview
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         let insert = buffer.iter_at_mark(&buffer.get_insert());
 

@@ -4,7 +4,7 @@
 mod editor_search_entry;
 
 use gtk::{glib, glib::clone, prelude::*, subclass::prelude::*};
-use sourceview5::prelude::{BufferExt, SearchSettingsExt};
+use sourceview::prelude::{BufferExt, SearchSettingsExt};
 
 use super::editor_text_view::EditorTextView;
 
@@ -37,8 +37,8 @@ mod imp {
         #[property(get, set)]
         can_replace: Cell<bool>,
         pub sourceview: OnceCell<EditorTextView>,
-        pub context: RefCell<Option<sourceview5::SearchContext>>,
-        pub settings: sourceview5::SearchSettings,
+        pub context: RefCell<Option<sourceview::SearchContext>>,
+        pub settings: sourceview::SearchSettings,
         pub offset_when_entered: Cell<i32>,
         pub restarting_with_nonempty_term: Cell<bool>,
         pub avoid_jumping_during_replace: Cell<bool>,
@@ -151,9 +151,9 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
-        imp.context.replace(Some(sourceview5::SearchContext::new(
+        imp.context.replace(Some(sourceview::SearchContext::new(
             &buffer,
             Some(&self.imp().settings),
         )));
@@ -206,7 +206,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         buffer.disconnect(imp.cursor_signal_handler_id.take().unwrap());
         if let Some(context) = imp.context.borrow().as_ref() {
@@ -330,7 +330,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         if !self.have_search_term_selection() {
             return;
@@ -354,7 +354,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         let table = buffer.tag_table();
 
@@ -382,7 +382,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         if !buffer.has_selection() {
             return false;
@@ -400,7 +400,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
         let start_iter = buffer.iter_at_offset(imp.offset_when_entered.get());
         self.move_forward(Some(start_iter));
@@ -443,7 +443,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
 
         // Clear any tagged matches when deleting the search term
@@ -469,7 +469,7 @@ impl EditorSearchHeaderBar {
                 .get()
                 .unwrap()
                 .buffer()
-                .downcast::<sourceview5::Buffer>()
+                .downcast::<sourceview::Buffer>()
                 .unwrap();
 
             let mut new_position = 0;
@@ -505,7 +505,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
 
         if imp.restarting_with_nonempty_term.get() {
@@ -528,7 +528,7 @@ impl EditorSearchHeaderBar {
             .get()
             .unwrap()
             .buffer()
-            .downcast::<sourceview5::Buffer>()
+            .downcast::<sourceview::Buffer>()
             .unwrap();
 
         log::info!("select_range");
@@ -546,7 +546,7 @@ impl EditorSearchHeaderBar {
                 .get()
                 .unwrap()
                 .buffer()
-                .downcast::<sourceview5::Buffer>()
+                .downcast::<sourceview::Buffer>()
                 .unwrap();
 
             tag.set_priority(buffer.tag_table().size() - 1);
