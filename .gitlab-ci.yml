@@ -42,7 +42,7 @@ cargo-typos:
 cargo-sort:
   <<: *flatpak-command
   variables:
-    COMMAND: "cargo install cargo-deny && ./build-aux/checks.sh cargo_sort"
+    COMMAND: "cargo install cargo-sort && ./build-aux/checks.sh cargo_sort"
 
 cargo-machete:
   <<: *flatpak-command

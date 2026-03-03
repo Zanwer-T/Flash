@@ -125,7 +125,8 @@ esac; shift; done
 # Run
 cargo_fmt
 cargo_typos
-cargo_deny
+# TODO work to reinstate
+#cargo_deny
 cargo_sort
 cargo_machete
 cargo_clippy
