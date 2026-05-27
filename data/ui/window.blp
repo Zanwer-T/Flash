@@ -1,0 +1,116 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $Window: Adw.ApplicationWindow {
+  width-request: 360;
+
+  content: Adw.ToolbarView toolbar_view {
+    reveal-top-bars: false;
+
+    [top]
+    $EditorSearchHeaderBar search_header_bar {
+      resumed => $on_search_resumed() swapped;
+      open-for-replace => $on_search_opened_for_replace() swapped;
+    }
+
+    content: Overlay {
+      vexpand: true;
+
+      ScrolledWindow scrolled_window {
+        styles [
+          "editor",
+        ]
+
+        $EditorTextView textview {
+          EventControllerKey {
+            propagation-phase: capture;
+            key-pressed => $on_key_pressed() swapped;
+          }
+
+          GestureClick {
+            button: 0;
+            pressed => $on_gesture_click() swapped;
+          }
+        }
+      }
+
+      [overlay]
+      Revealer revealer {
+        transition-type: crossfade;
+        valign: start;
+        halign: end;
+
+        child: WindowHandle {
+          Box {
+            MenuButton menu_button {
+              icon-name: "open-menu-symbolic";
+              margin-start: 8;
+              margin-end: 8;
+              margin-top: 8;
+              margin-bottom: 8;
+              has-frame: false;
+              menu-model: menu;
+            }
+
+            Adw.Bin {
+              css-name: "windowcontrols";
+
+              Button close_button {
+                icon-name: "window-close-symbolic";
+                margin-end: 8;
+                has-frame: true;
+                clicked => $on_window_close_clicked() swapped;
+              }
+            }
+          }
+        };
+      }
+
+      [overlay]
+      $TimedRevealerNotification timed_notification {}
+
+      EventControllerMotion {
+        motion => $on_motion() swapped;
+      }
+    };
+  };
+}
+
+menu menu {
+  section {
+    item {
+      custom: "theme";
+    }
+  }
+
+  section {
+    item {
+      custom: "fontsize";
+    }
+  }
+
+  section {
+    item {
+      // Translators: Menu item
+      label: _("Preferences");
+      action: "win.show-preferences";
+    }
+  }
+
+  section {
+    item {
+      // Translators: Menu item
+      label: _("Help Moving The Window");
+      action: "app.window-moving-help";
+    }
+
+    item {
+      // Translators: Menu item, Buffer is the application name and shouldn't be translated
+      label: _("About Buffer");
+      action: "app.about";
+    }
+  }
+}

@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $TimedRevealerNotification: Adw.Bin {
+  valign: start;
+  halign: center;
+
+  Revealer revealer {
+    transition-type: crossfade;
+
+    child: Box {
+      styles [
+        "app-notification",
+      ]
+
+      Label label {
+        wrap: true;
+      }
+    };
+  }
+}

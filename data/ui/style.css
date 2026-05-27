@@ -29,6 +29,11 @@ revealer box windowcontrols button {
   padding-right: 3px;
 }
 
+#EditorSearchEntry > label {
+  /* Transitioned across from foreground-alpha pango property of 33000. Need to sync back up
+   * up with convention. */
+  opacity: 0.58;
+}
 
 window .themeselector {
   margin: 9px;

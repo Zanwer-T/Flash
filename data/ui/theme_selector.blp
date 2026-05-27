@@ -1,0 +1,77 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+
+template $ThemeSelector: Box {
+  hexpand: true;
+
+  styles [
+    "themeselector",
+  ]
+
+  Box {
+    hexpand: true;
+    orientation: horizontal;
+    spacing: 12;
+
+    CheckButton follow {
+      // Translators: Description, tooltip
+      tooltip-text: _("Follow System Style");
+      hexpand: true;
+      halign: center;
+      focus-on-click: false;
+      toggled => $on_option_selected() swapped;
+
+      accessibility {
+        // Translators: Description, accessibility
+        label: _("Follow System Style");
+      }
+
+      styles [
+        "theme-selector",
+        "follow",
+      ]
+    }
+
+    CheckButton light {
+      // Translators: Description, tooltip
+      tooltip-text: _("Light Style");
+      group: follow;
+      hexpand: true;
+      halign: center;
+      focus-on-click: false;
+      toggled => $on_option_selected() swapped;
+
+      accessibility {
+        // Translators: Description, accessibility
+        label: _("Light Style");
+      }
+
+      styles [
+        "theme-selector",
+        "light",
+      ]
+    }
+
+    CheckButton dark {
+      // Translators: Description, tooltip
+      tooltip-text: _("Dark Style");
+      group: follow;
+      hexpand: true;
+      halign: center;
+      focus-on-click: false;
+      toggled => $on_option_selected() swapped;
+
+      accessibility {
+        // Translators: Description, accessibility
+        label: _("Dark Style");
+      }
+
+      styles [
+        "theme-selector",
+        "dark",
+      ]
+    }
+  }
+}

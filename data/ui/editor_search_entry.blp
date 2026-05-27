@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+
+template $EditorSearchEntry: Box {
+  name: "EditorSearchEntry";
+  width-request: 150;
+
+  Image {
+    icon-name: "edit-find-symbolic";
+  }
+
+  Text text {
+    hexpand: true;
+    vexpand: true;
+    activate => $on_activate() swapped;
+  }
+
+  Label info {
+    xalign: 1;
+
+    styles [
+      "numeric",
+    ]
+  }
+}
