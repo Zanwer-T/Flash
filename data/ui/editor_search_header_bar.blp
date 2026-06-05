@@ -1,0 +1,97 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $EditorSearchHeaderBar: Box {
+  orientation: vertical;
+
+  Adw.HeaderBar {
+    show-start-title-buttons: false;
+    show-end-title-buttons: false;
+    hexpand: true;
+
+    [start]
+    Button {
+      // Translators: Button
+      tooltip-text: _("Back");
+      icon-name: "go-previous-symbolic";
+      action-name: "win.go-back-or-cancel";
+      valign: start;
+    }
+
+    [title]
+    Adw.Clamp {
+      hexpand: true;
+
+      Box {
+        orientation: vertical;
+
+        Box {
+          orientation: horizontal;
+          spacing: 12;
+
+          $EditorSearchEntry search_entry {
+            css-name: "entry";
+            hexpand: "True";
+            width-request: "150";
+            activate => $on_search_entry_activate() swapped;
+          }
+
+          Button backward_button {
+            // Translators: Button tooltip
+            tooltip-text: _("Previous Match");
+            icon-name: "up-large-symbolic";
+            action-name: "editor-search.backward";
+          }
+
+          Button forward_button {
+            // Translators: Button tooltip
+            tooltip-text: _("Next Match");
+            icon-name: "down-large-symbolic";
+            action-name: "editor-search.forward";
+          }
+        }
+
+        Revealer revealer {
+          reveal-child: false;
+          hexpand: true;
+
+          Box {
+            hexpand: true;
+            orientation: horizontal;
+            spacing: 6;
+
+            Entry replace_entry {
+              margin-top: 6;
+              hexpand: true;
+              primary-icon-name: "edit-find-replace-symbolic";
+              placeholder-text: "Replace";
+              width-request: 150;
+              activate => $on_replace_entry_activate() swapped;
+            }
+
+            Button {
+              // Translators: Button
+              label: _("Replace");
+              margin-top: 6;
+              action-name: "editor-search.replace-selection";
+
+              styles [
+                "suggested-action",
+              ]
+            }
+          }
+        }
+      }
+    }
+
+    [end]
+    ToggleButton replace_toggle {
+      icon-name: "edit-find-replace-symbolic";
+      action-name: "editor-search.toggle-replace";
+      valign: start;
+    }
+  }
+}

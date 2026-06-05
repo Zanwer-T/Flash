@@ -2,3 +2,5 @@
 /.flatpak-builder
 /**/*.swp
 src/config.rs
+
+/subprojects/blueprint-compiler

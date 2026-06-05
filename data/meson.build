@@ -1,6 +1,21 @@
 # SPDX-FileCopyrightText: 2024 Chris Heywood
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+blueprints = custom_target('blueprints',
+  input: files(
+    'ui/editor_search_entry.blp',
+    'ui/editor_search_header_bar.blp',
+    'ui/editor_text_view.blp',
+    'ui/font_size_selector.blp',
+    'ui/preferences_dialog.blp',
+    'ui/theme_selector.blp',
+    'ui/timed_revealer_notification.blp',
+    'ui/window.blp',
+  ),
+  output: '.',
+  command: [find_program('blueprint-compiler'), 'batch-compile', '--minify', '@OUTPUT@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
+)
+
 pkgdatadir = get_option('prefix') / get_option('datadir') / meson.project_name()
 
 desktop_conf = configuration_data()
@@ -73,6 +88,7 @@ gnome.compile_resources('buffer',
   gresource_bundle: true,
   install: true,
   install_dir: pkgdatadir,
+  dependencies: blueprints,
 )
 
 # Install sourceview styles

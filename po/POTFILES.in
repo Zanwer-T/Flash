@@ -2,14 +2,14 @@
 # Please keep this file sorted alphabetically.
 data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in
 data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in
-data/ui/editor_search_entry.ui
-data/ui/editor_search_header_bar.ui
-data/ui/editor_text_view.ui
-data/ui/font_size_selector.ui
-data/ui/preferences_dialog.ui
-data/ui/theme_selector.ui
-data/ui/timed_revealer_notification.ui
-data/ui/window.ui
+data/ui/editor_search_entry.blp
+data/ui/editor_search_header_bar.blp
+data/ui/editor_text_view.blp
+data/ui/font_size_selector.blp
+data/ui/preferences_dialog.blp
+data/ui/theme_selector.blp
+data/ui/timed_revealer_notification.blp
+data/ui/window.blp
 src/application.rs
 src/emergency_saves.rs
 src/list_formatter.rs

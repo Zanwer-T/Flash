@@ -1,0 +1,85 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+using Adw 1;
+
+template $PreferencesDialog: Adw.PreferencesDialog {
+  Adw.PreferencesPage {
+    icon-name: "settings-symbolic";
+
+    Adw.PreferencesGroup {
+      // Translators: Title
+      title: _("Appearance");
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Use Monospace Font");
+        action-name: "preferences.use-monospace-font";
+      }
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Limit Line Length");
+
+        // Translators: Description, preference
+        subtitle: _("When enabled use Ctrl + ↑ and Ctrl + ↓ to fine tune.");
+
+        action-name: "preferences.line-length";
+      }
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Show Line Numbers");
+        action-name: "preferences.show-line-numbers";
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Behavior");
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Check Spelling");
+        action-name: "preferences.spelling-enabled";
+      }
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Quit Only Closes Current Window");
+
+        // Translators: Description, preference
+        subtitle: _("When disabled Ctrl Q will close all windows (on all workspaces).");
+
+        action-name: "preferences.quit-closes-window";
+      }
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Show Window Close Button");
+        action-name: "preferences.show-close-button";
+      }
+
+      Adw.SwitchRow {
+        // Translators: Title
+        title: _("Save Emergency Recovery Files");
+
+        // Translators: Description, preference
+        subtitle: _("Each buffer is saved when (and only when) closed. The last ten are kept.");
+
+        action-name: "preferences.emergency-recovery-files";
+      }
+
+      Box {
+        margin-top: 20;
+        halign: center;
+
+        Button show_files_button {
+          // Translators: Button
+          label: _("Show Recovery Files");
+          clicked => $on_show_recovery_files() swapped;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+using Gtk 4.0;
+
+template $EditorTextView: $GtkSourceView {
+  name: "EditView";
+  halign: fill;
+  vexpand: true;
+  margin-start: 10;
+  margin-end: 10;
+  wrap-mode: word_char;
+  accepts-tab: false;
+  input-hints: word_completion;
+
+  styles [
+    "editor-textview",
+  ]
+
+  EventControllerKey {
+    key-pressed => $on_key_pressed() swapped;
+  }
+}
