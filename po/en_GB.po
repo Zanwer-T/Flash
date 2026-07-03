@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-27 18:14+1000\n"
-"PO-Revision-Date: 2026-07-03 05:07+0000\n"
+"PO-Revision-Date: 2026-07-03 05:09+0000\n"
 "Last-Translator: Chris Heywood <cheywood@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
 "buffer/buffer/en_GB/>\n"
@@ -201,10 +201,8 @@ msgstr "Create a buffer with the contents of the clipboard"
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-#, fuzzy
-#| msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
 msgid "Enable debug logging (overwritten by RUST_LOG)"
-msgstr "Enable debug logging (overwritten by RUST_LOG) TEST3"
+msgstr "Enable debug logging (overwritten by RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
