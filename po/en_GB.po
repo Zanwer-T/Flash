@@ -199,7 +199,9 @@ msgstr "Create a buffer with the contents of the clipboard"
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-msgid "Enable debug logging (overwritten by RUST_LOG)"
+#, fuzzy
+#| msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
 msgstr "Enable debug logging (overwritten by RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.

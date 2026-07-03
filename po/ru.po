@@ -201,7 +201,9 @@ msgstr "Создать буфер с содержимым из буфера об
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-msgid "Enable debug logging (overwritten by RUST_LOG)"
+#, fuzzy
+#| msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
 msgstr "Включить отладочное логгирование (перезаписано RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.

@@ -201,7 +201,9 @@ msgstr "Lag en buffer med innholdet fra utklippstavlen"
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-msgid "Enable debug logging (overwritten by RUST_LOG)"
+#, fuzzy
+#| msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
 msgstr "Slå på feilsøkingslogging (overstyrt av RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.

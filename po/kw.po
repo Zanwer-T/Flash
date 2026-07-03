@@ -201,7 +201,9 @@ msgstr "Gul bommell gans an dalgh a'n astel glypp"
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-msgid "Enable debug logging (overwritten by RUST_LOG)"
+#, fuzzy
+#| msgid "Enable debug logging (overwritten by RUST_LOG)"
+msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
 msgstr "Gallosegi kovadhow prevessans (asleys gans RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
