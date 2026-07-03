@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-11 10:45+1000\n"
+"POT-Creation-Date: 2026-05-27 18:14+1000\n"
 "PO-Revision-Date: 2026-02-16 19:31+0000\n"
 "Last-Translator: Flynn Peck <cirilla@tuta.io>\n"
 "Language-Team: kw\n"
@@ -37,7 +37,7 @@ msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;tempora
 msgstr "tekst;ispoyntel;chanjyell;fogellys;skrifa;skrif;anbarghus;buffer;gnome;gtk;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:48
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:49
 msgid ""
 "Celebrating transience, Buffer provides a minimal editing space for all "
 "those things that don't need keeping."
@@ -46,174 +46,171 @@ msgstr ""
 "na na res ow gwitha."
 
 #. Translators: Part of metainfo description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:50
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:51
 msgid "Designed for keyboard workflows on desktop."
 msgstr "Desinys rag ober bysowek war desktop."
 
 #. Translators: A screenshot description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:57
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:58
 msgid "Edit screen"
 msgstr "Skrin golegi"
 
 #. Translators: A screenshot description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:62
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:63
 msgid "Preferences dialog"
 msgstr "Fenester settyansow"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:13
+#: data/ui/editor_search_header_bar.blp:18
 msgid "Back"
 msgstr "Dehweles"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:40
+#: data/ui/editor_search_header_bar.blp:44
 msgid "Previous Match"
 msgstr "Par Kyns"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:48
+#: data/ui/editor_search_header_bar.blp:51
 msgid "Next Match"
 msgstr "Par Nessa"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:78
+#: data/ui/editor_search_header_bar.blp:77
 msgid "Replace"
 msgstr "Aslea"
 
-#. Translators: Button tooltip
 #. Translators: Button
-#: data/ui/font_size_selector.ui:15 data/ui/font_size_selector.ui:19
+#: data/ui/font_size_selector.blp:16 data/ui/font_size_selector.blp:22
 msgid "Zoom Out"
 msgstr "Lehe"
 
-#. Translators: Button tooltip
 #. Translators: Button
-#: data/ui/font_size_selector.ui:35 data/ui/font_size_selector.ui:39
+#: data/ui/font_size_selector.blp:36 data/ui/font_size_selector.blp:42
 msgid "Zoom In"
 msgstr "Moghhe"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:11
+#: data/ui/preferences_dialog.blp:13
 msgid "Appearance"
 msgstr "Gis"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:16
+#: data/ui/preferences_dialog.blp:17
 msgid "Use Monospace Font"
 msgstr "Devnydhya Font Unspas"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:24
+#: data/ui/preferences_dialog.blp:23
 msgid "Limit Line Length"
 msgstr "Finwetha Lester Linen"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:27
+#: data/ui/preferences_dialog.blp:26
 msgid "When enabled use Ctrl + ↑ and Ctrl + ↓ to fine tune."
 msgstr "Pan byw devnydhya Ctrl + ↑ ha Ctrl + ↓ rag tonya poran."
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:34
+#: data/ui/preferences_dialog.blp:33
 msgid "Show Line Numbers"
 msgstr "Diskwedhes Niverow Linen"
 
-#. Translators: Title
-#: data/ui/preferences_dialog.ui:45
+#: data/ui/preferences_dialog.blp:39
 msgid "Behavior"
 msgstr "Fara"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:50
+#: data/ui/preferences_dialog.blp:43
 msgid "Check Spelling"
 msgstr "Checkya Lytherennans"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:58
+#: data/ui/preferences_dialog.blp:49
 msgid "Quit Only Closes Current Window"
 msgstr "Kwytya Degea Fenester A-lemmyn Hepken"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:61
+#: data/ui/preferences_dialog.blp:52
 msgid "When disabled Ctrl Q will close all windows (on all workspaces)."
 msgstr "Pan marow Ctrl Q a wra degea oll fenestri (war oll bordhow)."
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:68
+#: data/ui/preferences_dialog.blp:59
 msgid "Show Window Close Button"
 msgstr "Diskwedhes Boton Degea Fenester"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:76
+#: data/ui/preferences_dialog.blp:65
 msgid "Save Emergency Recovery Files"
 msgstr "Sawya Restrennow Yaghheans Goredhom"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:79
+#: data/ui/preferences_dialog.blp:68
 msgid ""
 "Each buffer is saved when (and only when) closed. The last ten are kept."
 msgstr ""
 "Pub bommell yw sawys pan (ha pan hepken) deges. An deg diwettha yw gwithys."
 
 #. Translators: Button
-#: data/ui/preferences_dialog.ui:90
+#: data/ui/preferences_dialog.blp:79
 msgid "Show Recovery Files"
 msgstr "Diskwedhes Restrennow Yaghheans"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
+#: data/ui/theme_selector.blp:20 data/ui/theme_selector.blp:28
 msgid "Follow System Style"
 msgstr "Holya Gis System"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
+#: data/ui/theme_selector.blp:39 data/ui/theme_selector.blp:48
 msgid "Light Style"
 msgstr "Gis Gwynn"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
+#: data/ui/theme_selector.blp:59 data/ui/theme_selector.blp:68
 msgid "Dark Style"
 msgstr "Gis Du"
 
 #. Translators: Menu item
-#: data/ui/window.ui:113
+#: data/ui/window.blp:98
 msgid "Preferences"
 msgstr "Settyansow"
 
 #. Translators: Menu item
-#: data/ui/window.ui:120
+#: data/ui/window.blp:106
 msgid "Help Moving The Window"
 msgstr "Gweres Ow Gwaya An Fenester"
 
-#. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:125
+#. Translators: Menu item
+#: data/ui/window.blp:112
 msgid "About Buffer"
 msgstr "A-dro Buffer"
 
 #. Translators: Description, CLI option
-#: src/application.rs:95
+#: src/application.rs:96
 msgid "Create a buffer"
 msgstr "Gul bommell"
 
 #. Translators: Description, CLI option
-#: src/application.rs:105
+#: src/application.rs:106
 msgid "Create a buffer with the contents of the clipboard"
 msgstr "Gul bommell gans an dalgh a'n astel glypp"
 
 #. Translators: Description, CLI option
-#: src/application.rs:115
+#: src/application.rs:116
 msgid "Enable debug logging (overwritten by RUST_LOG)"
 msgstr "Gallosegi kovadhow prevessans (asleys gans RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
-#: src/application.rs:303
+#: src/application.rs:304
 msgid "translator-credits"
 msgstr "Flynn"
 
-#: src/application.rs:337
+#: src/application.rs:338
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"

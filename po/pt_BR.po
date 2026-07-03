@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-25 09:14+1000\n"
+"POT-Creation-Date: 2026-05-27 18:14+1000\n"
 "PO-Revision-Date: 2025-02-08 03:17-0300\n"
 "Last-Translator: Filipe Motta <luizfilipemotta@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -32,15 +32,11 @@ msgstr "Abrace o texto efêmero"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
-msgid ""
-"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;"
-"buffer;gnome;gtk;"
-msgstr ""
-"texto;minimalista;distração;editor;focado;foco;escrever;escrita;documento;"
-"bloco;notas;nota;temporário;buffer;gnome;gtk;"
+msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
+msgstr "texto;minimalista;distração;editor;focado;foco;escrever;escrita;documento;bloco;notas;nota;temporário;buffer;gnome;gtk;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:48
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:49
 msgid ""
 "Celebrating transience, Buffer provides a minimal editing space for all "
 "those things that don't need keeping."
@@ -49,112 +45,109 @@ msgstr ""
 "para todas aquelas coisas que não precisam ser salvas."
 
 #. Translators: Part of metainfo description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:50
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:51
 msgid "Designed for keyboard workflows on desktop."
 msgstr "Projetado para fluxos de trabalho focados no teclado em desktops."
 
 #. Translators: A screenshot description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:57
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:58
 msgid "Edit screen"
 msgstr "Tela de edição"
 
 #. Translators: A screenshot description.
-#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:62
+#: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:63
 msgid "Preferences dialog"
 msgstr "Diálogo de Preferências"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:13
+#: data/ui/editor_search_header_bar.blp:18
 msgid "Back"
 msgstr "Voltar"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:40
+#: data/ui/editor_search_header_bar.blp:44
 msgid "Previous Match"
 msgstr "Correspondência anterior"
 
 #. Translators: Button tooltip
-#: data/ui/editor_search_header_bar.ui:48
+#: data/ui/editor_search_header_bar.blp:51
 msgid "Next Match"
 msgstr "Próxima correspondência"
 
 #. Translators: Button
-#: data/ui/editor_search_header_bar.ui:78
+#: data/ui/editor_search_header_bar.blp:77
 msgid "Replace"
 msgstr "Substituir"
 
-#. Translators: Button tooltip
 #. Translators: Button
-#: data/ui/font_size_selector.ui:15 data/ui/font_size_selector.ui:19
+#: data/ui/font_size_selector.blp:16 data/ui/font_size_selector.blp:22
 msgid "Zoom Out"
 msgstr "Reduzir"
 
-#. Translators: Button tooltip
 #. Translators: Button
-#: data/ui/font_size_selector.ui:35 data/ui/font_size_selector.ui:39
+#: data/ui/font_size_selector.blp:36 data/ui/font_size_selector.blp:42
 msgid "Zoom In"
 msgstr "Ampliar"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:11
+#: data/ui/preferences_dialog.blp:13
 msgid "Appearance"
 msgstr "Aparência"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:16
+#: data/ui/preferences_dialog.blp:17
 msgid "Use Monospace Font"
 msgstr "Usar fonte monespaçada"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:24
+#: data/ui/preferences_dialog.blp:23
 msgid "Limit Line Length"
 msgstr "Limitar comprimento de linha"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:27
+#: data/ui/preferences_dialog.blp:26
 msgid "When enabled use Ctrl + ↑ and Ctrl + ↓ to fine tune."
 msgstr ""
 "Quando ativado, use Ctrl + ↑ e Ctrl + ↓ no teclado para fazer o ajuste fino."
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:34
+#: data/ui/preferences_dialog.blp:33
 msgid "Show Line Numbers"
 msgstr "Mostrar números de linha"
 
-#. Translators: Title
-#: data/ui/preferences_dialog.ui:45
+#: data/ui/preferences_dialog.blp:39
 msgid "Behavior"
 msgstr "Comportamento"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:50
+#: data/ui/preferences_dialog.blp:43
 msgid "Check Spelling"
 msgstr "Verificar ortografia"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:58
+#: data/ui/preferences_dialog.blp:49
 msgid "Quit Only Closes Current Window"
 msgstr "Sair fecha somente a janela atual"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:61
+#: data/ui/preferences_dialog.blp:52
 msgid "When disabled Ctrl Q will close all windows (on all workspaces)."
 msgstr ""
 "Quando desativado, Ctrl + Q fechará todas as janelas do Buffer (em todos os "
 "espaços de trabalho)."
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:68
+#: data/ui/preferences_dialog.blp:59
 msgid "Show Window Close Button"
 msgstr "Mostrar botão Fechar na janela"
 
 #. Translators: Title
-#: data/ui/preferences_dialog.ui:76
+#: data/ui/preferences_dialog.blp:65
 msgid "Save Emergency Recovery Files"
 msgstr "Salvar arquivos de recuperação de emergência"
 
 #. Translators: Description, preference
-#: data/ui/preferences_dialog.ui:79
+#: data/ui/preferences_dialog.blp:68
 msgid ""
 "Each buffer is saved when (and only when) closed. The last ten are kept."
 msgstr ""
@@ -162,65 +155,65 @@ msgstr ""
 "serão mantidos."
 
 #. Translators: Button
-#: data/ui/preferences_dialog.ui:90
+#: data/ui/preferences_dialog.blp:79
 msgid "Show Recovery Files"
 msgstr "Mostrar arquivos de recuperação"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:25 data/ui/theme_selector.ui:28
+#: data/ui/theme_selector.blp:20 data/ui/theme_selector.blp:28
 msgid "Follow System Style"
 msgstr "Seguir o estilo do sistema"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:44 data/ui/theme_selector.ui:47
+#: data/ui/theme_selector.blp:39 data/ui/theme_selector.blp:48
 msgid "Light Style"
 msgstr "Modo claro"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
-#: data/ui/theme_selector.ui:63 data/ui/theme_selector.ui:66
+#: data/ui/theme_selector.blp:59 data/ui/theme_selector.blp:68
 msgid "Dark Style"
 msgstr "Modo escuro"
 
 #. Translators: Menu item
-#: data/ui/window.ui:113
+#: data/ui/window.blp:98
 msgid "Preferences"
 msgstr "Preferências"
 
 #. Translators: Menu item
-#: data/ui/window.ui:120
+#: data/ui/window.blp:106
 msgid "Help Moving The Window"
 msgstr "Ajuda para mover a janela"
 
-#. Translators: Menu item, Buffer is the application name and shouldn't be translated
-#: data/ui/window.ui:125
+#. Translators: Menu item
+#: data/ui/window.blp:112
 msgid "About Buffer"
 msgstr "Sobre o Buffer"
 
 #. Translators: Description, CLI option
-#: src/application.rs:95
+#: src/application.rs:96
 msgid "Create a buffer"
 msgstr ""
 
 #. Translators: Description, CLI option
-#: src/application.rs:105
+#: src/application.rs:106
 msgid "Create a buffer with the contents of the clipboard"
 msgstr ""
 
 #. Translators: Description, CLI option
-#: src/application.rs:115
+#: src/application.rs:116
 msgid "Enable debug logging (overwritten by RUST_LOG)"
 msgstr ""
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
-#: src/application.rs:302
+#: src/application.rs:304
 msgid "translator-credits"
 msgstr "Filipe Motta <luizfilipemotta@gmail.com>"
 
-#: src/application.rs:336
+#: src/application.rs:338
 msgid ""
 "Buffer is designed for keyboard workflows on the desktop.\n"
 "\n"
