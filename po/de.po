@@ -204,7 +204,7 @@ msgstr "Einen Puffer mit dem Inhalt der Zwischenablage erstellen"
 #: src/application.rs:116
 #, fuzzy
 #| msgid "Enable debug logging (overwritten by RUST_LOG)"
-msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
+msgid "Enable debug logging (overwritten by RUST_LOG)"
 msgstr ""
 "Fehlerbehebungs-Protokollierung aktivieren (überschrieben von RUST_LOG)"
 

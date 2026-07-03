@@ -204,7 +204,7 @@ msgstr ""
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
-msgid "Enable debug logging (overwritten by RUST_LOG) TEST2"
+msgid "Enable debug logging (overwritten by RUST_LOG)"
 msgstr ""
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
