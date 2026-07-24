@@ -21,3 +21,7 @@ The minimum which can be added to a multi-line text widget to make it useful to 
 Naturally no project is finished, Buffer will be maintained and see various types of improvements. However this means as far as contributions go it's best to raise the idea first (via [an issue](https://gitlab.gnome.org/cheywood/buffer/-/issues)) to avoid risking wasted effort.
 
 Buffer follows the [GNOME Code of Conduct](https://conduct.gnome.org) for all communications and contributions.
+
+### Translation
+
+Any help translating is greatly appreciated! Translations are managed via [Weblate](https://hosted.weblate.org/projects/buffer/).
