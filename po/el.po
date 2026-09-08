@@ -8,31 +8,34 @@ msgstr ""
 "Project-Id-Version: buffer\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-27 18:14+1000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-09 14:51+0000\n"
+"Last-Translator: Hazel L <hazeltwink@gmail.com>\n"
+"Language-Team: Greek <https://hosted.weblate.org/projects/buffer/buffer/el/>"
+"\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.9.1\n"
 
 #. Translators: Buffer is the app name, do not translate
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:3
 msgid "Buffer"
-msgstr ""
+msgstr "Buffer"
 
 #. Translators: App description/comment in .desktop file
 #. Translators: The application's summary / tagline
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:5
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:11
 msgid "Embrace ephemeral text"
-msgstr ""
+msgstr "Ασπαστείτε το εφήμερο κείμενο"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.gitlab.cheywood.Buffer.desktop.in.in:13
 msgid "text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;"
 msgstr ""
+"text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;buffer;gnome;gtk;κείμενο;μινιμαλιστικό;περισπασμός;επεξεργαστής;συγκεντρωμένο;συγγραφή;έγγραφο;σημειωματάριο;προσωρινό;"
 
 #. Translators: Part of metainfo description. "Buffer" is the application name; do not translate.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:49
@@ -40,170 +43,179 @@ msgid ""
 "Celebrating transience, Buffer provides a minimal editing space for all "
 "those things that don't need keeping."
 msgstr ""
+"Τιμώντας την παροδικότητα, το Buffer προσφέρει έναν μινιμαλιστικό χώρο "
+"επεξεργασίας για όλα εκείνα τα πράγματα που δε χρειάζονται κράτημα."
 
 #. Translators: Part of metainfo description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:51
 msgid "Designed for keyboard workflows on desktop."
-msgstr ""
+msgstr "Σχεδιασμένο για ροές εργασιών με πληκτρολόγιο σε υπολογιστή."
 
 #. Translators: A screenshot description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:58
 msgid "Edit screen"
-msgstr ""
+msgstr "Οθόνη επεξεργασίας"
 
 #. Translators: A screenshot description.
 #: data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in:63
 msgid "Preferences dialog"
-msgstr ""
+msgstr "Παράθυρο προτιμήσεων"
 
 #. Translators: Button
 #: data/ui/editor_search_header_bar.blp:18
 msgid "Back"
-msgstr ""
+msgstr "Πίσω"
 
 #. Translators: Button tooltip
 #: data/ui/editor_search_header_bar.blp:44
 msgid "Previous Match"
-msgstr ""
+msgstr "Προηγούμενη αντιστοιχία"
 
 #. Translators: Button tooltip
 #: data/ui/editor_search_header_bar.blp:51
 msgid "Next Match"
-msgstr ""
+msgstr "Επόμενη αντιστοιχία"
 
 #. Translators: Button
 #: data/ui/editor_search_header_bar.blp:77
 msgid "Replace"
-msgstr ""
+msgstr "Αντικατάσταση"
 
 #. Translators: Button
 #: data/ui/font_size_selector.blp:16 data/ui/font_size_selector.blp:22
 msgid "Zoom Out"
-msgstr ""
+msgstr "Σμίκρυνση"
 
 #. Translators: Button
 #: data/ui/font_size_selector.blp:36 data/ui/font_size_selector.blp:42
 msgid "Zoom In"
-msgstr ""
+msgstr "Μεγέθυνση"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:13
 msgid "Appearance"
-msgstr ""
+msgstr "Εμφάνιση"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:17
 msgid "Use Monospace Font"
-msgstr ""
+msgstr "Χρήση γραμματοσειράς σταθερού πλάτους"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:23
 msgid "Limit Line Length"
-msgstr ""
+msgstr "Περιορισμός μήκους γραμμής"
 
 #. Translators: Description, preference
 #: data/ui/preferences_dialog.blp:26
 msgid "When enabled use Ctrl + ↑ and Ctrl + ↓ to fine tune."
 msgstr ""
+"Όταν ενεργοποιηθεί, χρησιμοποιήστε τα Ctrl + ↑ και Ctrl + ↓ για ακριβή "
+"ρύθμιση."
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:33
 msgid "Show Line Numbers"
-msgstr ""
+msgstr "Προβολή αρίθμησης γραμμών"
 
 #: data/ui/preferences_dialog.blp:39
 msgid "Behavior"
-msgstr ""
+msgstr "Συμπεριφορά"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:43
 msgid "Check Spelling"
-msgstr ""
+msgstr "Ορθογραφικός έλεγχος"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:49
 msgid "Quit Only Closes Current Window"
-msgstr ""
+msgstr "Η έξοδος κλείνει μόνο το τρέχον παράθυρο"
 
 #. Translators: Description, preference
 #: data/ui/preferences_dialog.blp:52
 msgid "When disabled Ctrl Q will close all windows (on all workspaces)."
 msgstr ""
+"Όταν απενεργοποιημένο, το Ctrl Q θα κλείνει όλα τα παράθυρα (σε όλους τους "
+"χώρους εργασίας)."
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:59
 msgid "Show Window Close Button"
-msgstr ""
+msgstr "Εμφάνιση κουμπιού κλεισίματος παραθύρου"
 
 #. Translators: Title
 #: data/ui/preferences_dialog.blp:65
 msgid "Save Emergency Recovery Files"
-msgstr ""
+msgstr "Αποθήκευση αρχείων ανάκτησης έκτακτης ανάγκης"
 
 #. Translators: Description, preference
 #: data/ui/preferences_dialog.blp:68
 msgid ""
 "Each buffer is saved when (and only when) closed. The last ten are kept."
 msgstr ""
+"Κάθε buffer αποθηκεύεται όταν (και μόνο όταν) κλείσει. Τα δέκα τελευταία "
+"διατηρούνται."
 
 #. Translators: Button
 #: data/ui/preferences_dialog.blp:79
 msgid "Show Recovery Files"
-msgstr ""
+msgstr "Προβολή αρχείων ανάκτησης"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
 #: data/ui/theme_selector.blp:20 data/ui/theme_selector.blp:28
 msgid "Follow System Style"
-msgstr ""
+msgstr "Μίμηση στυλ συστήματος"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
 #: data/ui/theme_selector.blp:39 data/ui/theme_selector.blp:48
 msgid "Light Style"
-msgstr ""
+msgstr "Φωτεινό στυλ"
 
 #. Translators: Description, tooltip
 #. Translators: Description, accessibility
 #: data/ui/theme_selector.blp:59 data/ui/theme_selector.blp:68
 msgid "Dark Style"
-msgstr ""
+msgstr "Σκοτεινό στυλ"
 
 #. Translators: Menu item
 #: data/ui/window.blp:98
 msgid "Preferences"
-msgstr ""
+msgstr "Προτιμήσεις"
 
 #. Translators: Menu item
 #: data/ui/window.blp:106
 msgid "Help Moving The Window"
-msgstr ""
+msgstr "Βοήθεια μετακίνησης παραθύρου"
 
 #. Translators: Menu item
 #: data/ui/window.blp:112
 msgid "About Buffer"
-msgstr ""
+msgstr "Σχετικά με το Buffer"
 
 #. Translators: Description, CLI option
 #: src/application.rs:96
 msgid "Create a buffer"
-msgstr ""
+msgstr "Δημιουργία ενός buffer"
 
 #. Translators: Description, CLI option
 #: src/application.rs:106
 msgid "Create a buffer with the contents of the clipboard"
-msgstr ""
+msgstr "Δημιουργία ενός buffer με τα περιεχόμενα του πρόχειρου"
 
 #. Translators: Description, CLI option
 #: src/application.rs:116
+#, fuzzy
 msgid "Enable debug logging (overwritten by RUST_LOG)"
-msgstr ""
+msgstr "Ενεργοποίηση καταγραφής αποσφαλμάτωσης (αντικαθίσταται από το RUST_LOG)"
 
 #. Translators: Replace "translator-credits" with your names, one name per line (ie.
 #. separate multiple translators with "\n")
 #: src/application.rs:304
 msgid "translator-credits"
-msgstr ""
+msgstr "Φουντουκιά (Hazel) Λεβέντη <hazeltwink@gmail.com>"
 
 #: src/application.rs:338
 msgid ""
@@ -217,34 +229,44 @@ msgid ""
 "While less convenient it's also possible to move the window by dragging from "
 "the area around the menu button."
 msgstr ""
+"Το Buffer είναι σχεδιασμένο για ροές εργασίας με πληκτρολόγιο σε "
+"υπολογιστή.\n"
+"\n"
+"Ένας από τους ευκολότερους τρόπους για την μετακίνηση παραθύρων στα "
+"περισσότερα περιβάλλοντα επιφάνειας εργασίας Linux είναι κρατώντας το "
+"πλήκτρο Super και σύροντας το παράθυρο. Το πλήκτρο Super βρίσκεται συνήθως "
+"ανάμεσα στα πλήκτρα Ctrl και Alt και έχει πάνω του το λογότυπο των Windows.\n"
+"\n"
+"Αν και λιγότερο πρακτικό, είναι επίσης δυνατό να μετακινήσετε το παράθυρο "
+"σύροντάς το από την περιοχή γύρω από το κουμπί του μενού."
 
 #. Translators: Description, {position} is the current position in {count} number
 #. of search results
 #: src/window/editor_search_header_bar/editor_search_entry.rs:141
 msgid "{position} of {count}"
-msgstr ""
+msgstr "{position} από {count}"
 
 #. Translators: Description of font size, {} is a number
 #: src/window/font_size_selector.rs:173
 msgid "{}pt"
-msgstr ""
+msgstr "{}στ"
 
 #. Translators: Description, notification, {0} is a number
 #: src/window/mod.rs:592
 msgid "Line length now {}px"
-msgstr ""
+msgstr "Μήκος γραμμής: {}px"
 
 #. Translators: Description, notification, {} is a number
 #: src/window/mod.rs:599
 msgid "Font size now {}pt"
-msgstr ""
+msgstr "Μέγεθος γραμματοσειράς: {}στ"
 
 #. Translators: Description, notification
 #: src/window/mod.rs:610
 msgid "Line length limit already disabled"
-msgstr ""
+msgstr "Το όριο μήκους γραμμής είναι ήδη απενεργοποιημένο"
 
 #. Translators: Description, notification
 #: src/window/mod.rs:623
 msgid "Line length limit disabled"
-msgstr ""
+msgstr "Όριο μήκους γραμμής απενεργοποιημένο"
