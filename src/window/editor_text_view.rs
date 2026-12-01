@@ -373,22 +373,21 @@ impl EditorTextView {
     }
 
     fn update_margins(&self, width: i32) {
-        let y_margin: i32;
         let line_length = self.imp().line_length.get();
 
         // Update top and bottom margin
         let min_width_for_y_margin = 400;
         let max_width_for_y_margin = if line_length > 500 { line_length } else { 800 };
-        if width <= min_width_for_y_margin {
-            y_margin = MINIMUM_MARGIN;
+        let y_margin: i32 = if width <= min_width_for_y_margin {
+            MINIMUM_MARGIN
         } else if width < max_width_for_y_margin {
             let value_range = (max_width_for_y_margin - min_width_for_y_margin) as f32;
             let y_range = (BASE_MARGIN - MINIMUM_MARGIN) as f32;
             let in_range = (width - min_width_for_y_margin) as f32;
-            y_margin = MINIMUM_MARGIN + (in_range / value_range * y_range) as i32;
+            MINIMUM_MARGIN + (in_range / value_range * y_range) as i32
         } else {
-            y_margin = BASE_MARGIN;
-        }
+            BASE_MARGIN
+        };
         if self.top_margin() != y_margin {
             self.set_top_margin(y_margin);
             self.set_bottom_margin(y_margin);
