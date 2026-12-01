@@ -8,7 +8,7 @@ index e77ce13..4ed2772 100644
          self->extra_word_chars = g_strndup (extra_word_chars, end_pos - extra_word_chars);
 +
 +      /* Hack workaround for https://gitlab.gnome.org/GNOME/gnome-build-meta/-/issues/387 */
-+      if (g_str_has_prefix(code, "en_") && g_strrstr(self->extra_word_chars, "'") == NULL)
++      if (g_str_has_prefix(code, "en") && g_strrstr(self->extra_word_chars, "'") == NULL)
 +        self->extra_word_chars = g_strconcat(self->extra_word_chars, "'", NULL);
      }
  }
