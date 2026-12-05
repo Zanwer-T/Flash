@@ -65,6 +65,17 @@
   </screenshots>
 
   <releases>
+    <release version="2026.2" date="2026-12-06T00:00:00Z">
+      <description translate="no">
+        <p>Added Greek translation, updated Cornish translation and minor fixes.</p>
+        <p>Contributors</p>
+        <ul>
+          <li>Flynn Peck</li>
+          <li>Hazel L</li>
+        </ul>
+      </description>
+      <url type="details">https://gitlab.gnome.org/cheywood/Buffer/-/blob/main/CHANGELOG.md?ref_type=heads#20262---2026-12-06</url>
+    </release>
     <release version="2026.1" date="2026-03-03T00:00:00Z">
       <description translate="no">
         <p>Added Cornish translation.</p>

@@ -2,6 +2,24 @@
 
 All notable changes will be documented in this file, the format for which is based on [Keep a Changelog](https://keepachangelog.com/). Higher level changes are tracked in the [AppStream](https://gitlab.gnome.org/cheywood/buffer/-/blob/main/data/org.gnome.gitlab.cheywood.Buffer.metainfo.xml.in.in).
 
+## [2026.2] - 2026-12-06
+
+### Added
+
+- Greek translation by Hazel L (@hazelcore)
+
+### Changed
+
+- Cornish translation translation update by Flynn Peck (@flynn_p)
+- Switch to blueprint UI files
+- Switch to v51 SDK
+- Translations to Hosted Weblate
+
+### Fixed
+
+- Invalid spelling mistakes for contractions on some systems due to bug in libspelling patch (#18)
+
+
 ## [2026.1] - 2026-03-03
 
 ### Added
