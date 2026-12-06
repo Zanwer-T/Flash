@@ -208,7 +208,7 @@ msgstr "Enable debug logging (overwritten by RUST_LOG)"
 #. separate multiple translators with "\n")
 #: src/application.rs:304
 msgid "translator-credits"
-msgstr "Andi Chandler (andi@gowling.com)"
+msgstr ""
 
 #: src/application.rs:338
 msgid ""
