@@ -1,6 +1,8 @@
 /target/
+/build/
+/dist/
 /.flatpak-builder
-/**/*.swp
-src/config.rs
-
+/__pycache__/
+*.pyc
+**/*.swp
 /subprojects/blueprint-compiler

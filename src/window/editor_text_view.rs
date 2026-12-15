@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use gtk::{gdk, gio, glib, glib::clone, prelude::*, subclass::prelude::*};
@@ -16,7 +17,7 @@ mod imp {
     use std::cell::{Cell, OnceCell, RefCell};
 
     #[derive(Debug, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/editor_text_view.ui")]
+    #[template(resource = "/org/flash/Editor/ui/editor_text_view.ui")]
     pub struct EditorTextView {
         pub settings: gio::Settings,
         pub font_family: RefCell<String>,
@@ -24,6 +25,9 @@ mod imp {
         pub line_length: Cell<i32>,
         pub spelling_checker: OnceCell<libspelling::Checker>,
         pub spelling_adapter: OnceCell<libspelling::TextBufferAdapter>,
+        pub vim_im: OnceCell<sourceview::VimIMContext>,
+        pub vim_key_controller: OnceCell<gtk::EventControllerKey>,
+        pub vim_enabled: Cell<bool>,
     }
 
     impl Default for EditorTextView {
@@ -35,6 +39,9 @@ mod imp {
                 line_length: Cell::new(-1),
                 spelling_checker: OnceCell::default(),
                 spelling_adapter: OnceCell::default(),
+                vim_im: OnceCell::default(),
+                vim_key_controller: OnceCell::default(),
+                vim_enabled: Cell::new(false),
             }
         }
     }
@@ -64,6 +71,18 @@ mod imp {
             _keycode: u32,
             state: gdk::ModifierType,
         ) -> glib::Propagation {
+            // When Vim mode is active, only run smart list formatting while in Insert mode
+            if self.vim_enabled.get() {
+                let in_insert = self
+                    .vim_im
+                    .get()
+                    .map(|im| im.command_bar_text().contains("INSERT"))
+                    .unwrap_or(false);
+                if !in_insert {
+                    return glib::Propagation::Proceed;
+                }
+            }
+
             let widget = self.obj();
             let buffer = widget.buffer().downcast::<sourceview::Buffer>().unwrap();
             if [gdk::Key::Return, gdk::Key::KP_Enter, gdk::Key::ISO_Enter].contains(&keyval) {
@@ -90,9 +109,19 @@ mod imp {
                 gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
             );
 
+            self.obj().setup_vim();
             self.obj().setup_settings();
             if self.settings.boolean("spelling-enabled") {
                 self.obj().init_spellchecker();
+            }
+        }
+
+        fn dispose(&self) {
+            if let Some(ctrl) = self.vim_key_controller.get() {
+                ctrl.set_im_context(gtk::IMContext::NONE);
+            }
+            if let Some(im) = self.vim_im.get() {
+                im.set_client_widget(gtk::Widget::NONE);
             }
         }
     }
@@ -115,6 +144,43 @@ glib::wrapper! {
 }
 
 impl EditorTextView {
+    /// Access the underlying GtkSourceVimIMContext for status & command bindings
+    pub fn vim_im(&self) -> Option<&sourceview::VimIMContext> {
+        self.imp().vim_im.get()
+    }
+
+    /// Enable or disable modal Vim editing instantly
+    pub fn set_vim_mode(&self, enabled: bool) {
+        let imp = self.imp();
+        let was_enabled = imp.vim_enabled.replace(enabled);
+        if let (Some(im), Some(ctrl)) = (imp.vim_im.get(), imp.vim_key_controller.get()) {
+            if enabled {
+                im.set_client_widget(Some(self));
+                ctrl.set_im_context(Some(im));
+            } else {
+                ctrl.set_im_context(gtk::IMContext::NONE);
+                if was_enabled {
+                    im.set_client_widget(gtk::Widget::NONE);
+                }
+                self.set_overwrite(false);
+            }
+        }
+    }
+
+    fn setup_vim(&self) {
+        let imp = self.imp();
+        let vim_im = sourceview::VimIMContext::new();
+
+        let key_ctrl = gtk::EventControllerKey::new();
+        key_ctrl.set_propagation_phase(gtk::PropagationPhase::Capture);
+        self.add_controller(key_ctrl.clone());
+
+        let _ = imp.vim_im.set(vim_im);
+        let _ = imp.vim_key_controller.set(key_ctrl);
+
+        self.set_vim_mode(imp.settings.boolean("vim-mode"));
+    }
+
     /// Move the cursor to window coordinates `x` and `y`
     pub fn move_cursor(&self, x: f64, y: f64) {
         let (buffer_x, buffer_y) =
@@ -126,8 +192,6 @@ impl EditorTextView {
 
     /// Move scroll window to the insertion point
     pub fn jump_to_insertion_point(&self) {
-        // This jump is used to avoid issues with height allocation in `scroll_to_mark` when the
-        // buffer contains lines of varying height.
         let buffer = self.buffer();
         let insert_iter = buffer.iter_at_mark(&buffer.get_insert());
         let location = self.iter_location(&insert_iter);
@@ -207,6 +271,16 @@ impl EditorTextView {
                 }
             ),
         );
+        imp.settings.connect_changed(
+            Some("vim-mode"),
+            clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |settings, _| {
+                    this.set_vim_mode(settings.boolean("vim-mode"));
+                }
+            ),
+        );
 
         adw::StyleManager::default().connect_monospace_font_name_notify(clone!(
             #[weak(rename_to = this)]
@@ -243,17 +317,10 @@ impl EditorTextView {
         let preference_language = imp.settings.string("spelling-language");
         if !preference_language.is_empty() {
             language_code = preference_language.to_string();
-            log::debug!(
-                "Attempting to use spelling language from preference '{preference_language}'",
-            );
         } else {
             language_code = if let Some(locale_default) = sys_locale::get_locale() {
-                log::debug!(
-                    "Attempting to use locale default spelling language '{locale_default}'"
-                );
                 locale_default
             } else {
-                log::warn!("Failed to determine default locale, dropping back to en-US");
                 "en-US".to_string()
             };
         }
@@ -277,10 +344,7 @@ impl EditorTextView {
                     (this.spelling_checker.get(), this.spelling_adapter.get())
                 {
                     if let Some(language) = checker.language() {
-                        log::debug!("Spelling language set to {language}");
-                        this.settings
-                            .set_string("spelling-language", language.as_str())
-                            .expect("Failed to store language");
+                        let _ = this.settings.set_string("spelling-language", language.as_str());
                         adapter.invalidate_all();
                     }
                 }
@@ -305,21 +369,7 @@ impl EditorTextView {
                 }
             }
             if !preferred_language_in_use {
-                log::warn!("Spelling language from preference '{preferred}' not found, clearing preference");
-                imp.settings
-                    .set_string("spelling-language", "")
-                    .expect("Failed to clear language");
-
-                log::info!("Available languages:");
-                let provider = libspelling::Provider::default();
-                let language_model = provider.list_languages();
-                for i in 0..language_model.n_items() {
-                    let item = language_model.item(i).unwrap();
-                    let language_info = item.downcast::<libspelling::Language>().unwrap();
-                    let name = language_info.name().unwrap();
-                    let code = language_info.code().unwrap();
-                    log::info!(" - {name} ({code:>5})");
-                }
+                let _ = imp.settings.set_string("spelling-language", "");
             }
         }
     }
@@ -343,14 +393,16 @@ impl EditorTextView {
     fn update_font_family_from_setting(&self) {
         let imp = self.imp();
         let style_manager = adw::StyleManager::default();
-        let font_name: String;
-        let fallback_family: String;
-        if imp.settings.boolean("use-monospace-font") {
-            font_name = style_manager.monospace_font_name().to_string();
-            fallback_family = String::from("monospace");
+        let (font_name, fallback_family) = if imp.settings.boolean("use-monospace-font") {
+            (
+                style_manager.monospace_font_name().to_string(),
+                String::from("monospace"),
+            )
         } else {
-            font_name = style_manager.document_font_name().to_string();
-            fallback_family = String::from("sans-serif");
+            (
+                style_manager.document_font_name().to_string(),
+                String::from("sans-serif"),
+            )
         };
         let font_description = gtk::pango::FontDescription::from_string(font_name.as_str());
         if let Some(family) = font_description.family() {
@@ -375,7 +427,6 @@ impl EditorTextView {
     fn update_margins(&self, width: i32) {
         let line_length = self.imp().line_length.get();
 
-        // Update top and bottom margin
         let min_width_for_y_margin = 400;
         let max_width_for_y_margin = if line_length > 500 { line_length } else { 800 };
         let y_margin: i32 = if width <= min_width_for_y_margin {
@@ -388,12 +439,12 @@ impl EditorTextView {
         } else {
             BASE_MARGIN
         };
-        if self.top_margin() != y_margin {
-            self.set_top_margin(y_margin);
+        let top_pad = (y_margin / 3).max(8);
+        if self.top_margin() != top_pad || self.bottom_margin() != y_margin {
+            self.set_top_margin(top_pad);
             self.set_bottom_margin(y_margin);
         }
 
-        // Update side margins
         if width < 1 {
             return;
         }

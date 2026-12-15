@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="tokyo-night" name="Tokyo Night" version="1.0">
+  <author>Flash</author>
+  <description>Tokyo Night theme for Flash</description>
+  <metadata>
+    <property name="variant">dark</property>
+    <property name="accent_bg_color">#7AA2F7</property>
+    <property name="accent_fg_color">#15161E</property>
+    <property name="accent_color">#7AA2F7</property>
+    <property name="window_bg_color">#1A1B26</property>
+    <property name="window_fg_color">#C0CAF5</property>
+    <property name="headerbar_bg_color">#16161E</property>
+    <property name="headerbar_fg_color">#C0CAF5</property>
+  </metadata>
+
+  <style name="text" foreground="#C0CAF5" background="#1A1B26"/>
+  <style name="selection" foreground="#E0E8FF" background="#33467C"/>
+  <style name="cursor" foreground="#7AA2F7"/>
+  <style name="current-line" background="#24283B"/>
+  <style name="line-numbers" foreground="#565F89" background="#16161E"/>
+  <style name="current-line-number" foreground="#7AA2F7" background="#24283B" bold="true"/>
+  <style name="right-margin" foreground="#292E42" background="#292E42"/>
+  <style name="bracket-match" foreground="#15161E" background="#7AA2F7" bold="true"/>
+  <style name="bracket-mismatch" foreground="#FFFFFF" background="#F7768E" bold="true"/>
+  <style name="search-match" foreground="#FFFFFF" background="#3D59A1"/>
+  <style name="current-search-match" foreground="#15161E" background="#E0AF68"/>
+
+  <style name="def:comment" foreground="#565F89" italic="true"/>
+  <style name="def:doc-comment-element" foreground="#7AA2F7" italic="true"/>
+  <style name="def:shebang" foreground="#565F89" bold="true"/>
+  <style name="def:keyword" foreground="#BB9AF7" bold="true"/>
+  <style name="def:statement" foreground="#BB9AF7" bold="true"/>
+  <style name="def:operator" foreground="#BB9AF7"/>
+  <style name="def:preprocessor" foreground="#BB9AF7"/>
+  <style name="def:string" foreground="#9ECE6A"/>
+  <style name="def:inline-code" foreground="#9ECE6A"/>
+  <style name="def:preformatted-section" foreground="#9ECE6A"/>
+  <style name="def:function" foreground="#7AA2F7" bold="true"/>
+  <style name="def:builtin" foreground="#7AA2F7"/>
+  <style name="def:type" foreground="#2AC3DE"/>
+  <style name="def:constant" foreground="#FF9E64"/>
+  <style name="def:decimal" foreground="#FF9E64"/>
+  <style name="def:floating-point" foreground="#FF9E64"/>
+  <style name="def:base-n-integer" foreground="#FF9E64"/>
+  <style name="def:boolean" foreground="#FF9E64" bold="true"/>
+  <style name="def:special-constant" foreground="#FF9E64" bold="true"/>
+  <style name="def:special-char" foreground="#7DCFFF"/>
+  <style name="def:identifier" foreground="#F7768E"/>
+  <style name="def:variable" foreground="#F7768E"/>
+  <style name="def:heading" foreground="#7AA2F7" bold="true"/>
+  <style name="def:list-marker" foreground="#BB9AF7" bold="true"/>
+  <style name="def:emphasis" foreground="#2AC3DE" italic="true"/>
+  <style name="def:strong-emphasis" foreground="#FF9E64" bold="true"/>
+  <style name="def:link-text" foreground="#7AA2F7"/>
+  <style name="def:link-symbol" foreground="#BB9AF7" bold="true"/>
+  <style name="def:link-destination" foreground="#7DCFFF" italic="true" underline="single"/>
+  <style name="def:net-address" foreground="#7DCFFF" underline="single"/>
+  <style name="def:thematic-break" foreground="#565F89" bold="true"/>
+  <style name="def:error" foreground="#FFFFFF" background="#F7768E"/>
+  <style name="def:warning" foreground="#1A1B26" background="#FF9E64"/>
+  <style name="def:note" foreground="#15161E" background="#7AA2F7" bold="true"/>
+</style-scheme>

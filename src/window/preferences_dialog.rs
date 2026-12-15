@@ -1,30 +1,54 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::cell::RefCell;
+
+use adw::prelude::*;
 use adw::subclass::prelude::{AdwDialogImpl, PreferencesDialogImpl};
 use gio::prelude::{ActionMapExt, SettingsExt};
 use glib::variant::{FromVariant, ToVariant};
-use gtk::{gio, glib, glib::clone, prelude::*, subclass::prelude::*};
+use gtk::{gio, glib, glib::clone, subclass::prelude::*};
+use sourceview::prelude::*;
 
+use crate::themes;
 use crate::util::constants::{DEFAULT_EMERGENCY_FILES, DEFAULT_LINE_LENGTH, MAXIMUM_LINE_LENGTH};
+
+const PREVIEW_MARKDOWN: &str = "# Markdown\n\
+ 1. Numbered Lists\n\
+ * Unnumbered and [Links](https://flash.editor)\n\
+ * `Preformatted Text`\n\
+ * _Emphasis_ or *Emphasis* **Combined**\n\
+> Block quotes too!";
 
 mod imp {
     use super::*;
     use crate::{emergency_saves, Application};
 
     #[derive(Debug, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/preferences_dialog.ui")]
+    #[template(resource = "/org/flash/Editor/ui/preferences_dialog.ui")]
     pub struct PreferencesDialog {
+        #[template_child]
+        pub source_view: TemplateChild<sourceview::View>,
+        #[template_child]
+        pub buffer: TemplateChild<sourceview::Buffer>,
+        #[template_child]
+        pub scheme_group: TemplateChild<gtk::FlowBox>,
         #[template_child]
         pub show_files_button: TemplateChild<gtk::Button>,
         pub settings: gio::Settings,
+        pub dark_handler: RefCell<Option<glib::SignalHandlerId>>,
     }
 
     impl Default for PreferencesDialog {
         fn default() -> Self {
             Self {
+                source_view: Default::default(),
+                buffer: Default::default(),
+                scheme_group: Default::default(),
                 show_files_button: Default::default(),
                 settings: Application::default().settings(),
+                dark_handler: RefCell::new(None),
             }
         }
     }
@@ -36,6 +60,10 @@ mod imp {
         type ParentType = adw::PreferencesDialog;
 
         fn class_init(klass: &mut Self::Class) {
+            sourceview::View::ensure_type();
+            sourceview::Buffer::ensure_type();
+            sourceview::StyleSchemePreview::ensure_type();
+
             klass.bind_template();
             klass.bind_template_callbacks();
         }
@@ -48,6 +76,17 @@ mod imp {
     #[gtk::template_callbacks]
     impl PreferencesDialog {
         #[template_callback]
+        fn style_scheme_activated_cb(
+            &self,
+            child: &gtk::FlowBoxChild,
+            _flow_box: &gtk::FlowBox,
+        ) {
+            if let Some(preview) = child.child() {
+                preview.activate();
+            }
+        }
+
+        #[template_callback]
         fn on_show_recovery_files(&self) {
             emergency_saves::show_directory();
         }
@@ -56,8 +95,18 @@ mod imp {
     impl ObjectImpl for PreferencesDialog {
         fn constructed(&self) {
             self.parent_constructed();
-            self.obj().setup_actions();
-            self.obj().setup_settings();
+            let obj = self.obj();
+            obj.setup_preview();
+            obj.setup_themes();
+            obj.setup_actions();
+            obj.setup_settings();
+        }
+
+        fn dispose(&self) {
+            if let Some(h) = self.dark_handler.borrow_mut().take() {
+                adw::StyleManager::default().disconnect(h);
+            }
+            self.dispose_template();
         }
     }
 
@@ -83,10 +132,96 @@ impl PreferencesDialog {
         glib::Object::builder().build()
     }
 
+    fn setup_preview(&self) {
+        let imp = self.imp();
+        let lm = sourceview::LanguageManager::default();
+        let md_lang = lm.language("markdown");
+
+        imp.buffer.set_text(PREVIEW_MARKDOWN);
+        imp.buffer.set_language(md_lang.as_ref());
+        imp.buffer.set_highlight_syntax(md_lang.is_some());
+        if let Some(iter) = imp.buffer.iter_at_line(3) {
+            imp.buffer.select_range(&iter, &iter);
+        }
+
+        imp.settings
+            .bind("show-line-numbers", &*imp.source_view, "show-line-numbers")
+            .flags(gio::SettingsBindFlags::GET)
+            .build();
+        imp.settings
+            .bind("use-monospace-font", &*imp.source_view, "monospace")
+            .flags(gio::SettingsBindFlags::GET)
+            .build();
+    }
+
+    fn setup_themes(&self) {
+        let imp = self.imp();
+        let sm = sourceview::StyleSchemeManager::default();
+
+        while let Some(child) = imp.scheme_group.first_child() {
+            imp.scheme_group.remove(&child);
+        }
+
+        // Populate Text Sword-style GtkSourceStyleSchemePreview cards for Flash Grenade + Top 10
+        for theme in themes::THEMES {
+            let Some(scheme) = sm.scheme(theme.id) else {
+                continue;
+            };
+            let preview = sourceview::StyleSchemePreview::new(&scheme);
+            preview.set_action_name(Some("app.select-theme"));
+            preview.set_action_target_value(Some(&theme.id.to_variant()));
+            imp.scheme_group.insert(&preview, -1);
+        }
+
+        for key in ["color-theme", "style-variant"] {
+            imp.settings.connect_changed(
+                Some(key),
+                clone!(
+                    #[weak(rename_to = this)]
+                    self,
+                    move |_, _| this.update_style_scheme_selection()
+                ),
+            );
+        }
+
+        let dark_handler = adw::StyleManager::default().connect_dark_notify(clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| this.update_style_scheme_selection()
+        ));
+        *imp.dark_handler.borrow_mut() = Some(dark_handler);
+
+        self.update_style_scheme_selection();
+    }
+
+    fn update_style_scheme_selection(&self) {
+        let imp = self.imp();
+        let active_id = crate::Application::default().active_theme().id;
+
+        let mut child = imp.scheme_group.first_child();
+        while let Some(w) = child {
+            if let Ok(fb_child) = w.clone().downcast::<gtk::FlowBoxChild>() {
+                if let Some(preview) = fb_child
+                    .child()
+                    .and_then(|c| c.downcast::<sourceview::StyleSchemePreview>().ok())
+                {
+                    let scheme = preview.scheme();
+                    let selected = scheme.id().as_str() == active_id;
+                    preview.set_selected(selected);
+                    if selected {
+                        imp.buffer.set_style_scheme(Some(&scheme));
+                    }
+                }
+            }
+            child = w.next_sibling();
+        }
+    }
+
     fn setup_actions(&self) {
         let imp = self.imp();
         let action_group = gio::SimpleActionGroup::new();
         action_group.add_action(&imp.settings.create_action("use-monospace-font"));
+        action_group.add_action(&imp.settings.create_action("vim-mode"));
         action_group.add_action(&imp.settings.create_action("spelling-enabled"));
         action_group.add_action(&imp.settings.create_action("quit-closes-window"));
         action_group.add_action(&imp.settings.create_action("show-close-button"));

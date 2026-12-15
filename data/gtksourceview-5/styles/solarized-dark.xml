@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="solarized-dark" name="Solarized Dark" version="1.0">
+  <author>Flash</author>
+  <description>Solarized Dark theme for Flash</description>
+  <metadata>
+    <property name="variant">dark</property>
+    <property name="accent_bg_color">#268BD2</property>
+    <property name="accent_fg_color">#FDF6E3</property>
+    <property name="accent_color">#268BD2</property>
+    <property name="window_bg_color">#002B36</property>
+    <property name="window_fg_color">#93A1A1</property>
+    <property name="headerbar_bg_color">#073642</property>
+    <property name="headerbar_fg_color">#93A1A1</property>
+  </metadata>
+
+  <style name="text" foreground="#93A1A1" background="#002B36"/>
+  <style name="selection" foreground="#EEE8D5" background="#0B4654"/>
+  <style name="cursor" foreground="#268BD2"/>
+  <style name="current-line" background="#073642"/>
+  <style name="line-numbers" foreground="#657B83" background="#073642"/>
+  <style name="current-line-number" foreground="#268BD2" background="#073642" bold="true"/>
+  <style name="right-margin" foreground="#154652" background="#154652"/>
+  <style name="bracket-match" foreground="#FDF6E3" background="#268BD2" bold="true"/>
+  <style name="bracket-mismatch" foreground="#FFFFFF" background="#DC322F" bold="true"/>
+  <style name="search-match" foreground="#FDF6E3" background="#0B4654"/>
+  <style name="current-search-match" foreground="#002B36" background="#B58900"/>
+
+  <style name="def:comment" foreground="#586E75" italic="true"/>
+  <style name="def:doc-comment-element" foreground="#268BD2" italic="true"/>
+  <style name="def:shebang" foreground="#586E75" bold="true"/>
+  <style name="def:keyword" foreground="#859900" bold="true"/>
+  <style name="def:statement" foreground="#859900" bold="true"/>
+  <style name="def:operator" foreground="#859900"/>
+  <style name="def:preprocessor" foreground="#859900"/>
+  <style name="def:string" foreground="#2AA198"/>
+  <style name="def:inline-code" foreground="#2AA198"/>
+  <style name="def:preformatted-section" foreground="#2AA198"/>
+  <style name="def:function" foreground="#268BD2" bold="true"/>
+  <style name="def:builtin" foreground="#268BD2"/>
+  <style name="def:type" foreground="#B58900"/>
+  <style name="def:constant" foreground="#CB4B16"/>
+  <style name="def:decimal" foreground="#CB4B16"/>
+  <style name="def:floating-point" foreground="#CB4B16"/>
+  <style name="def:base-n-integer" foreground="#CB4B16"/>
+  <style name="def:boolean" foreground="#CB4B16" bold="true"/>
+  <style name="def:special-constant" foreground="#CB4B16" bold="true"/>
+  <style name="def:special-char" foreground="#268BD2"/>
+  <style name="def:identifier" foreground="#6C71C4"/>
+  <style name="def:variable" foreground="#6C71C4"/>
+  <style name="def:heading" foreground="#268BD2" bold="true"/>
+  <style name="def:list-marker" foreground="#859900" bold="true"/>
+  <style name="def:emphasis" foreground="#B58900" italic="true"/>
+  <style name="def:strong-emphasis" foreground="#CB4B16" bold="true"/>
+  <style name="def:link-text" foreground="#268BD2"/>
+  <style name="def:link-symbol" foreground="#859900" bold="true"/>
+  <style name="def:link-destination" foreground="#268BD2" italic="true" underline="single"/>
+  <style name="def:net-address" foreground="#268BD2" underline="single"/>
+  <style name="def:thematic-break" foreground="#657B83" bold="true"/>
+  <style name="def:error" foreground="#FFFFFF" background="#DC322F"/>
+  <style name="def:warning" foreground="#002B36" background="#CB4B16"/>
+  <style name="def:note" foreground="#FDF6E3" background="#268BD2" bold="true"/>
+</style-scheme>

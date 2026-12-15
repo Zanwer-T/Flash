@@ -1,18 +1,19 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use adw::{prelude::*, subclass::prelude::*};
 use glib::{clone, OptionArg, OptionFlags};
-use gtk::{gio, glib};
+use gtk::{gdk, gio, glib};
 use log::LevelFilter;
 use std::env;
 use std::ops::ControlFlow;
 
-use crate::{config, emergency_saves, util::i18n::i18n, window::Window};
+use crate::{config, emergency_saves, themes, util::i18n::i18n, window::Window};
 
 mod imp {
     use super::*;
-    use std::cell::{Cell, RefCell};
+    use std::cell::{Cell, OnceCell, RefCell};
 
     #[derive(Debug)]
     pub struct Application {
@@ -20,6 +21,7 @@ mod imp {
         pub windows: RefCell<Vec<Window>>,
         pub paste_into_next_window: Cell<bool>,
         pub debug_session: Cell<bool>,
+        pub theme_css_provider: OnceCell<gtk::CssProvider>,
     }
 
     impl Default for Application {
@@ -29,6 +31,7 @@ mod imp {
                 windows: RefCell::new(Vec::new()),
                 paste_into_next_window: Cell::new(false),
                 debug_session: Cell::new(false),
+                theme_css_provider: OnceCell::new(),
             }
         }
     }
@@ -45,10 +48,20 @@ mod imp {
             self.parent_startup();
             let widget = self.obj();
             widget.init_logging();
+            themes::ensure_style_schemes_registered();
+            let css_provider = self.theme_css_provider.get_or_init(gtk::CssProvider::new);
+            if let Some(display) = gdk::Display::default() {
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    css_provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
             widget.setup_settings();
             widget.setup_gactions();
+            widget.apply_style();
 
-            log::debug!("Buffer v{}", config::VERSION);
+            log::debug!("Flash v{}", config::VERSION);
         }
 
         fn activate(&self) {
@@ -84,7 +97,7 @@ impl Application {
         let app: Self = glib::Object::builder()
             .property("application-id", config::APP_ID)
             .property("flags", gio::ApplicationFlags::empty())
-            .property("resource-base-path", "/org/gnome/gitlab/cheywood/Buffer")
+            .property("resource-base-path", "/org/flash/Editor")
             .build();
 
         app.add_main_option(
@@ -92,8 +105,7 @@ impl Application {
             b'n'.into(),
             OptionFlags::NONE,
             OptionArg::None,
-            // Translators: Description, CLI option
-            &i18n("Create a buffer"),
+            &i18n("Create a new Flash window"),
             None,
         );
 
@@ -102,8 +114,7 @@ impl Application {
             b'c'.into(),
             OptionFlags::NONE,
             OptionArg::None,
-            // Translators: Description, CLI option
-            &i18n("Create a buffer with the contents of the clipboard"),
+            &i18n("Create a Flash window with the contents of the clipboard"),
             None,
         );
 
@@ -112,14 +123,12 @@ impl Application {
             b'd'.into(),
             OptionFlags::NONE,
             OptionArg::None,
-            // Translators: Description, CLI option
             &i18n("Enable debug logging (overwritten by RUST_LOG)"),
             None,
         );
 
         app.connect_handle_local_options(|app, options| {
             if options.contains("new") {
-                // Application needs to be registered to send action if remote instance
                 if app.register(gio::Cancellable::NONE).is_err() {
                     log::error!("Failed to register app for CLI option");
                     return ControlFlow::Break(glib::ExitCode::FAILURE);
@@ -131,7 +140,6 @@ impl Application {
             }
 
             if options.contains("new-from-clipboard") {
-                // Application needs to be registered to send action if remote instance
                 if app.register(gio::Cancellable::NONE).is_err() {
                     log::error!("Failed to register app for CLI option");
                     return ControlFlow::Break(glib::ExitCode::FAILURE);
@@ -152,23 +160,55 @@ impl Application {
         app
     }
 
-    /// Fetch the `gio::Settings` object
     pub fn settings(&self) -> gio::Settings {
         self.imp().settings.clone()
     }
 
-    /// Apply the colour scheme on libadwaita style manager's based on configuration
+    /// Resolve the active FlashTheme (taking `style-variant == "follow"` into account)
+    pub fn active_theme(&self) -> &'static themes::FlashTheme {
+        let imp = self.imp();
+        let style_variant = imp.settings.string("style-variant");
+        let theme_id = imp.settings.string("color-theme");
+        let style_mgr = adw::StyleManager::default();
+        let chosen = themes::by_id(theme_id.as_str());
+
+        if style_variant == "follow" {
+            if style_mgr.is_dark() && !chosen.is_dark {
+                themes::by_id("one-dark-pro")
+            } else if !style_mgr.is_dark() && chosen.is_dark {
+                themes::by_id("flash-grenade")
+            } else {
+                chosen
+            }
+        } else {
+            chosen
+        }
+    }
+
+    /// Apply active Flash color theme (Flash Grenade or Top 10) across Libadwaita + all windows
     pub fn apply_style(&self) {
         let imp = self.imp();
-        let style = imp.settings.string("style-variant");
-        let scheme = if style == "dark" {
-            adw::ColorScheme::ForceDark
-        } else if style == "light" {
-            adw::ColorScheme::ForceLight
+        let style_variant = imp.settings.string("style-variant");
+        let style_mgr = adw::StyleManager::default();
+
+        if style_variant == "follow" {
+            style_mgr.set_color_scheme(adw::ColorScheme::Default);
         } else {
-            adw::ColorScheme::Default
-        };
-        adw::StyleManager::default().set_color_scheme(scheme);
+            let chosen = themes::by_id(imp.settings.string("color-theme").as_str());
+            let scheme = if chosen.is_dark {
+                adw::ColorScheme::ForceDark
+            } else {
+                adw::ColorScheme::ForceLight
+            };
+            style_mgr.set_color_scheme(scheme);
+        }
+
+        let effective_theme = self.active_theme();
+        let css = themes::build_css(effective_theme);
+        if let Some(provider) = imp.theme_css_provider.get() {
+            provider.load_from_string(&css);
+        }
+        self.style_windows();
     }
 
     fn init_logging(&self) {
@@ -183,7 +223,7 @@ impl Application {
             } else {
                 LevelFilter::Info
             };
-            builder.filter(Some("buffer"), level);
+            builder.filter(Some("flash"), level);
             builder.init();
         }
     }
@@ -192,13 +232,27 @@ impl Application {
         adw::StyleManager::default().connect_dark_notify(clone!(
             #[weak(rename_to = this)]
             self,
-            move |_| this.style_windows()
+            move |_| {
+                if this.imp().settings.string("style-variant") == "follow" {
+                    this.apply_style();
+                } else {
+                    this.style_windows();
+                }
+            }
         ));
         adw::StyleManager::default().connect_high_contrast_notify(clone!(
             #[weak(rename_to = this)]
             self,
             move |_| this.style_windows()
         ));
+        self.imp().settings.connect_changed(
+            Some("color-theme"),
+            clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |_, _| this.apply_style()
+            ),
+        );
     }
 
     fn setup_gactions(&self) {
@@ -225,12 +279,26 @@ impl Application {
         let about_action = gio::ActionEntry::builder("about")
             .activate(move |app: &Self, _, _| app.show_about())
             .build();
+        let select_theme_action = gio::ActionEntry::builder("select-theme")
+            .parameter_type(Some(glib::VariantTy::STRING))
+            .activate(move |app: &Self, _, param| {
+                if let Some(theme_id) = param.and_then(|v| v.get::<String>()) {
+                    let theme = themes::by_id(&theme_id);
+                    let settings = &app.imp().settings;
+                    let variant = if theme.is_dark { "dark" } else { "light" };
+                    let _ = settings.set_string("style-variant", variant);
+                    let _ = settings.set_string("color-theme", theme.id);
+                    app.apply_style();
+                }
+            })
+            .build();
         self.add_action_entries([
             create_action,
             create_from_clipboard_action,
             quit_action,
             about_action,
             window_moving_help_action,
+            select_theme_action,
         ]);
 
         self.set_accels_for_action("app.create-window", &["<ctrl>n"]);
@@ -238,6 +306,7 @@ impl Application {
         self.set_accels_for_action("app.quit", &["<ctrl>q"]);
 
         self.set_accels_for_action("win.show-preferences", &["<ctrl>comma"]);
+        self.set_accels_for_action("win.toggle-vim-mode", &["<ctrl><alt>v"]);
         self.set_accels_for_action("win.close", &["<ctrl>w"]);
         self.set_accels_for_action("win.toggle-fullscreen", &["F11"]);
         self.set_accels_for_action("win.increase-font-size", &["<ctrl>plus", "<ctrl>equal"]);
@@ -295,16 +364,12 @@ impl Application {
     fn show_about(&self) {
         let window = self.active_window().unwrap();
         let about = adw::AboutDialog::builder()
-            .application_name("Buffer")
+            .application_name("Flash")
             .application_icon(config::APP_ID)
-            .developer_name("Chris Heywood")
+            .developer_name("Flash Contributors (based on GNOME Buffer by Chris Heywood)")
             .version(config::VERSION)
-            // Translators: Replace "translator-credits" with your names, one name per line (ie.
-            // separate multiple translators with "\n")
-            .translator_credits(i18n("translator-credits"))
-            .copyright("© 2024-2025 Chris Heywood")
-            .issue_url("https://gitlab.gnome.org/cheywood/buffer/-/issues")
-            .website("https://gitlab.gnome.org/cheywood/buffer/")
+            .comments("Minimal ephemeral text editor featuring the Flash Grenade theme, top 10 editor themes, and toggleable Vim mode.")
+            .copyright("© 2024-2026 Flash & GNOME Buffer Contributors")
             .license_type(gtk::License::Gpl30)
             .build();
 
@@ -333,14 +398,10 @@ impl Application {
     fn show_window_moving_help(&self) {
         self.create_window();
 
-        // Translators: Help
         let text = i18n(
-            "Buffer is designed for keyboard workflows on the desktop.\n\n\
-One of the easiest ways to move windows under most Linux desktop environments is by \
-holding the super key and dragging the window. The super key is typically found \
-between ctrl and alt with a Microsoft Windows logo on it.\n\n\
-While less convenient it's also possible to move the window by dragging from the \
-area around the menu button.",
+            "Flash is designed for fast, distraction-free keyboard workflows.\n\n\
+Drag anywhere along the top bar to move the window, or double-click the top bar to maximize/restore.\n\
+Toggle Vim mode anytime with Ctrl+Alt+V, open Preferences with Ctrl+,, or search with Ctrl+F.",
         );
 
         if let Some(window) = self.imp().windows.borrow().last() {

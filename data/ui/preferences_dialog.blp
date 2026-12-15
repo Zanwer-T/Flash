@@ -1,81 +1,112 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Gtk 4.0;
 using Adw 1;
+using GtkSource 5;
 
 template $PreferencesDialog: Adw.PreferencesDialog {
+  content-width: 620;
+  content-height: 680;
+
+  styles [
+    "preferences",
+  ]
+
   Adw.PreferencesPage {
     icon-name: "settings-symbolic";
 
     Adw.PreferencesGroup {
-      // Translators: Title
       title: _("Appearance");
 
+      GtkSource.View source_view {
+        editable: false;
+        cursor-visible: false;
+        top-margin: 8;
+        bottom-margin: 8;
+        left-margin: 12;
+        right-margin: 12;
+        right-margin-position: 30;
+        monospace: true;
+        show-line-numbers: true;
+        highlight-current-line: true;
+        margin-bottom: 24;
+
+        buffer: GtkSource.Buffer buffer {};
+
+        styles [
+          "preview",
+          "card",
+        ]
+      }
+
+      FlowBox scheme_group {
+        hexpand: true;
+        column-spacing: 12;
+        row-spacing: 12;
+        max-children-per-line: 4;
+        selection-mode: none;
+        child-activated => $style_scheme_activated_cb() swapped;
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Typography & Display");
+
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Use Monospace Font");
         action-name: "preferences.use-monospace-font";
       }
 
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Limit Line Length");
-
-        // Translators: Description, preference
         subtitle: _("When enabled use Ctrl + ↑ and Ctrl + ↓ to fine tune.");
-
         action-name: "preferences.line-length";
       }
 
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Show Line Numbers");
         action-name: "preferences.show-line-numbers";
       }
     }
 
     Adw.PreferencesGroup {
-      title: _("Behavior");
+      title: _("Editing & Behavior");
 
       Adw.SwitchRow {
-        // Translators: Title
+        title: _("Vim Mode");
+        subtitle: _("Modal editing (Normal, Insert, Visual, :commands). Toggle anytime with Ctrl+Alt+V.");
+        action-name: "preferences.vim-mode";
+      }
+
+      Adw.SwitchRow {
         title: _("Check Spelling");
         action-name: "preferences.spelling-enabled";
       }
 
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Quit Only Closes Current Window");
-
-        // Translators: Description, preference
         subtitle: _("When disabled Ctrl Q will close all windows (on all workspaces).");
-
         action-name: "preferences.quit-closes-window";
       }
 
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Show Window Close Button");
         action-name: "preferences.show-close-button";
       }
 
       Adw.SwitchRow {
-        // Translators: Title
         title: _("Save Emergency Recovery Files");
-
-        // Translators: Description, preference
-        subtitle: _("Each buffer is saved when (and only when) closed. The last ten are kept.");
-
+        subtitle: _("Each Flash buffer is saved when closed. The last ten are kept.");
         action-name: "preferences.emergency-recovery-files";
       }
 
       Box {
-        margin-top: 20;
+        margin-top: 16;
         halign: center;
 
         Button show_files_button {
-          // Translators: Button
           label: _("Show Recovery Files");
           clicked => $on_show_recovery_files() swapped;
         }

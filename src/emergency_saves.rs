@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use chrono::Local;
-use gtk::{gio, glib};
+use gtk::{gio, glib, prelude::FileExt};
 use std::fs::{create_dir_all, metadata, read_dir, remove_file, DirEntry, File};
 use std::io::Write;
 use std::path::PathBuf;
@@ -22,8 +22,7 @@ pub fn save(limit: i32, contents: String) {
 pub fn show_directory() {
     let dir = directory();
     if dir.exists() {
-        let dir_str = dir.to_str().expect("Failed to get directory as string");
-        let uri = format!("file://{dir_str}");
+        let uri = gio::File::for_path(&dir).uri();
         if let Err(error) =
             gio::AppInfo::launch_default_for_uri(uri.as_str(), gio::AppLaunchContext::NONE)
         {
@@ -47,7 +46,7 @@ fn init_export_dir() -> bool {
 }
 
 fn directory() -> PathBuf {
-    glib::user_data_dir().join("buffer").join("recovery")
+    glib::user_data_dir().join("flash").join("recovery")
 }
 
 fn unique_filename() -> Option<PathBuf> {

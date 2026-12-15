@@ -9,7 +9,7 @@ mod imp {
     use std::cell::RefCell;
 
     #[derive(Debug, Default, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/timed_revealer_notification.ui")]
+    #[template(resource = "/org/flash/Editor/ui/timed_revealer_notification.ui")]
     pub struct TimedRevealerNotification {
         #[template_child]
         pub revealer: TemplateChild<gtk::Revealer>,

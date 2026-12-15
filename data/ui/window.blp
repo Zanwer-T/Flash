@@ -1,19 +1,68 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Gtk 4.0;
 using Adw 1;
 
 template $Window: Adw.ApplicationWindow {
+  title: "Flash";
   width-request: 360;
 
   content: Adw.ToolbarView toolbar_view {
-    reveal-top-bars: false;
+    top-bar-style: flat;
+    reveal-top-bars: true;
 
     [top]
-    $EditorSearchHeaderBar search_header_bar {
-      resumed => $on_search_resumed() swapped;
-      open-for-replace => $on_search_opened_for_replace() swapped;
+    Box {
+      orientation: vertical;
+
+      WindowHandle top_drag_bar {
+        hexpand: true;
+
+        styles [
+          "flash-topbar",
+        ]
+
+        Box {
+          orientation: horizontal;
+          hexpand: true;
+          height-request: 38;
+          valign: center;
+
+          Box {
+            hexpand: true;
+            halign: fill;
+            valign: fill;
+          }
+
+          MenuButton menu_button {
+            icon-name: "open-menu-symbolic";
+            tooltip-text: _("Main Menu (F10)");
+            margin-start: 4;
+            margin-end: 4;
+            margin-top: 4;
+            margin-bottom: 4;
+            has-frame: false;
+            menu-model: menu;
+          }
+
+          WindowControls window_controls {
+            side: end;
+            margin-end: 8;
+          }
+        }
+      }
+
+      Revealer search_revealer {
+        transition-type: slide_down;
+        reveal-child: false;
+
+        child: $EditorSearchHeaderBar search_header_bar {
+          resumed => $on_search_resumed() swapped;
+          open-for-replace => $on_search_opened_for_replace() swapped;
+        };
+      }
     }
 
     content: Overlay {
@@ -25,11 +74,6 @@ template $Window: Adw.ApplicationWindow {
         ]
 
         $EditorTextView textview {
-          EventControllerKey {
-            propagation-phase: capture;
-            key-pressed => $on_key_pressed() swapped;
-          }
-
           GestureClick {
             button: 0;
             pressed => $on_gesture_click() swapped;
@@ -38,43 +82,64 @@ template $Window: Adw.ApplicationWindow {
       }
 
       [overlay]
-      Revealer revealer {
-        transition-type: crossfade;
-        valign: start;
-        halign: end;
+      Revealer vim_revealer {
+        transition-type: slide_up;
+        reveal-child: false;
+        valign: end;
+        halign: fill;
 
-        child: WindowHandle {
-          Box {
-            MenuButton menu_button {
-              icon-name: "open-menu-symbolic";
-              margin-start: 8;
-              margin-end: 8;
-              margin-top: 8;
-              margin-bottom: 8;
-              has-frame: false;
-              menu-model: menu;
-            }
+        child: Box {
+          orientation: horizontal;
+          spacing: 10;
+          valign: center;
 
-            Adw.Bin {
-              css-name: "windowcontrols";
+          styles [
+            "vim-status-pill",
+          ]
 
-              Button close_button {
-                icon-name: "window-close-symbolic";
-                margin-end: 8;
-                has-frame: true;
-                clicked => $on_window_close_clicked() swapped;
-              }
-            }
+          Label vim_mode_label {
+            label: "NORMAL";
+
+            styles [
+              "vim-mode-badge",
+            ]
+          }
+
+          Label vim_command_bar_label {
+            label: "";
+            xalign: 0;
+            hexpand: true;
+            ellipsize: end;
+
+            styles [
+              "vim-command-label",
+            ]
+          }
+
+          Label vim_command_label {
+            label: "";
+
+            styles [
+              "vim-command-label",
+            ]
+          }
+
+          Button vim_off_button {
+            label: _("Exit Vim");
+            tooltip-text: _("Turn Vim Mode Off (Ctrl+Alt+V)");
+            focus-on-click: false;
+            clicked => $on_vim_off_clicked() swapped;
+
+            styles [
+              "flat",
+              "vim-off-button",
+            ]
           }
         };
       }
 
       [overlay]
       $TimedRevealerNotification timed_notification {}
-
-      EventControllerMotion {
-        motion => $on_motion() swapped;
-      }
     };
   };
 }
@@ -94,7 +159,11 @@ menu menu {
 
   section {
     item {
-      // Translators: Menu item
+      label: _("Vim Mode");
+      action: "win.vim-mode";
+    }
+
+    item {
       label: _("Preferences");
       action: "win.show-preferences";
     }
@@ -102,14 +171,12 @@ menu menu {
 
   section {
     item {
-      // Translators: Menu item
       label: _("Help Moving The Window");
       action: "app.window-moving-help";
     }
 
     item {
-      // Translators: Menu item, Buffer is the application name and shouldn't be translated
-      label: _("About Buffer");
+      label: _("About Flash");
       action: "app.about";
     }
   }

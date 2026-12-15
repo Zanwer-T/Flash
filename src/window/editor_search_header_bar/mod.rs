@@ -17,7 +17,7 @@ mod imp {
     use editor_search_entry::EditorSearchEntry;
 
     #[derive(Debug, Default, gtk::CompositeTemplate, Properties)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/editor_search_header_bar.ui")]
+    #[template(resource = "/org/flash/Editor/ui/editor_search_header_bar.ui")]
     #[properties(wrapper_type = super::EditorSearchHeaderBar)]
     pub struct EditorSearchHeaderBar {
         #[template_child]

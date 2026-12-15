@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Milky-white shredded paper sheet gradient -->
+    <linearGradient id="paperMilk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#ECEEF1"/>
+    </linearGradient>
+
+    <!-- Tactical grey metallic shroud (CS2 M84 prototype body) -->
+    <linearGradient id="m84Body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3E434A"/>
+      <stop offset="28%" stop-color="#767D86"/>
+      <stop offset="56%" stop-color="#5B616A"/>
+      <stop offset="86%" stop-color="#454A52"/>
+      <stop offset="100%" stop-color="#31353B"/>
+    </linearGradient>
+
+    <!-- Brushed metallic grey hex flange caps -->
+    <linearGradient id="m84Hex" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#585E67"/>
+      <stop offset="24%" stop-color="#9FA6B0"/>
+      <stop offset="52%" stop-color="#7D838D"/>
+      <stop offset="80%" stop-color="#60666F"/>
+      <stop offset="100%" stop-color="#3F444C"/>
+    </linearGradient>
+
+    <!-- Signature CS2 M84 center band -->
+    <linearGradient id="m84Band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5AA2A9"/>
+      <stop offset="30%" stop-color="#A6E0E4"/>
+      <stop offset="62%" stop-color="#78C3C9"/>
+      <stop offset="100%" stop-color="#4B8B92"/>
+    </linearGradient>
+
+    <!-- Angled tactical spoon lever -->
+    <linearGradient id="m84Spoon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BBC6BF"/>
+      <stop offset="45%" stop-color="#8A9991"/>
+      <stop offset="100%" stop-color="#5B6962"/>
+    </linearGradient>
+
+    <!-- Fuse striker top cap -->
+    <linearGradient id="m84Head" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AAB7AF"/>
+      <stop offset="50%" stop-color="#7B8A82"/>
+      <stop offset="100%" stop-color="#515F58"/>
+    </linearGradient>
+
+    <!-- Glowing milky-white inner charge visible through M84 vent holes -->
+    <radialGradient id="innerCharge" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F1EFE4"/>
+      <stop offset="100%" stop-color="#CBC8B9"/>
+    </radialGradient>
+
+    <!-- Soft drop shadow behind shredded paper so white paper pops on light & dark surfaces -->
+    <filter id="paperDrop" x="-10%" y="-10%" width="120%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#282E38" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Drop shadow for M84 grenade resting over the shredded paper -->
+    <filter id="grenadeShadow" x="-22%" y="-22%" width="150%" height="150%">
+      <feDropShadow dx="1.5" dy="3.5" stdDeviation="3" flood-color="#1E2228" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- =====================================================================
+       BACKGROUND: Prominent Shredded / Pixel-Dissolving Milky-White Paper
+       Clearly visible on both white installer pedestals & dark Windows taskbars
+       ===================================================================== -->
+  <g filter="url(#paperDrop)">
+    <!-- Cool grey 3D shredded bottom depth edge -->
+    <path d="M 14 78 V 102 H 23 V 109 H 32 V 99 H 41 V 107 H 50 V 113 H 59 V 104 H 68 V 112 H 77 V 103 H 86 V 111 H 95 V 101 H 104 V 108 H 114 V 78 Z"
+          fill="#9FA5B0"/>
+
+    <!-- Detached falling shredded paper chips (depth layer) -->
+    <rect x="23" y="114" width="9" height="8" rx="1" fill="#989FA9"/>
+    <rect x="41" y="113" width="9" height="9" rx="1" fill="#989FA9"/>
+    <rect x="68" y="116" width="9" height="7" rx="1" fill="#989FA9"/>
+    <rect x="86" y="115" width="9" height="8" rx="1" fill="#989FA9"/>
+    <rect x="104" y="112" width="10" height="7" rx="1" fill="#989FA9"/>
+
+    <!-- Main milky-white shredded paper body -->
+    <path d="M 24 7 C 18.5 7 14 11.2 14 16.5 V 96 H 23 V 103 H 32 V 93 H 41 V 101 H 50 V 107 H 59 V 98 H 68 V 106 H 77 V 97 H 86 V 105 H 95 V 95 H 104 V 102 H 114 V 16.5 C 114 11.2 109.5 7 104 7 Z"
+          fill="url(#paperMilk)" stroke="#AEB4BF" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Pixel cutouts / shred gaps punched into the lower edge of the paper -->
+    <rect x="23" y="86" width="9" height="6" fill="#C7CCD4"/>
+    <rect x="41" y="88" width="9" height="6" fill="#C7CCD4"/>
+    <rect x="77" y="86" width="9" height="6" fill="#C7CCD4"/>
+    <rect x="95" y="87" width="9" height="6" fill="#C7CCD4"/>
+
+    <!-- Crisp milky-white falling shredded paper bits (top faces) -->
+    <rect x="23" y="111" width="9" height="6" rx="0.8" fill="#FFFFFF" stroke="#AEB4BF" stroke-width="1.1"/>
+    <rect x="41" y="110" width="9" height="6.5" rx="0.8" fill="#FAF9F6" stroke="#AEB4BF" stroke-width="1.1"/>
+    <rect x="68" y="113" width="9" height="5.5" rx="0.8" fill="#FFFFFF" stroke="#AEB4BF" stroke-width="1.1"/>
+    <rect x="86" y="112" width="9" height="6" rx="0.8" fill="#FAF9F6" stroke="#AEB4BF" stroke-width="1.1"/>
+    <rect x="104" y="109" width="10" height="5.5" rx="0.8" fill="#FFFFFF" stroke="#AEB4BF" stroke-width="1.1"/>
+  </g>
+
+  <!-- Clearly visible grey document text lines on the shredded paper -->
+  <g fill="#C6CBD4">
+    <rect x="23" y="17" width="48" height="5.5" rx="2.5"/>
+    <rect x="23" y="27" width="80" height="5" rx="2.2"/>
+    <rect x="23" y="37" width="68" height="5" rx="2.2"/>
+    <rect x="23" y="47" width="78" height="5" rx="2.2"/>
+    <rect x="23" y="57" width="52" height="5" rx="2.2"/>
+    <rect x="23" y="67" width="76" height="5" rx="2.2"/>
+    <rect x="23" y="77" width="44" height="5" rx="2.2"/>
+  </g>
+
+  <!-- =====================================================================
+       FOREGROUND: CS2 M84 Flashbang Prototype (sized to let the shredded
+       paper, grey text lines & torn bottom strips shine prominently around it!)
+       ===================================================================== -->
+  <g transform="translate(65, 57) rotate(-34) scale(0.75) translate(-64, -64)" filter="url(#grenadeShadow)">
+
+    <!-- 1. RIGHT-SIDE ANGLED SPOON LEVER -->
+    <path d="M 62 15 L 78 19 C 82.5 20.2 85.2 23.5 85.6 28.5 L 88.2 76.5 L 84.2 82.5 L 81.2 80 L 82.6 75.5 L 79.6 31.5 C 79.3 28.2 77.6 26.5 74.2 25.8 L 62 23.5 Z"
+          fill="url(#m84Spoon)" stroke="#23272D" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 65 18 L 77 21.2 C 80.5 22.2 82.5 24.5 82.8 28.5 L 85.2 74"
+          fill="none" stroke="#DCE5DF" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- 2. FUSE STRIKER TOP HEAD -->
+    <path d="M 52 15 H 66 C 69 15 71 17 71 20 V 29 H 49 V 20 C 49 17 50.5 15 52 15 Z"
+          fill="url(#m84Head)" stroke="#23272D" stroke-width="2.6" stroke-linejoin="round"/>
+    <rect x="52" y="29" width="16" height="5.5" rx="1.2" fill="#636973" stroke="#23272D" stroke-width="2.3"/>
+
+    <!-- 3. TOP WIDE HEXAGONAL END-CAP -->
+    <path d="M 42 34.5 H 78 L 81.5 39.5 V 47.5 L 78 50.5 H 42 L 38.5 47.5 V 39.5 Z"
+          fill="url(#m84Hex)" stroke="#23272D" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="49" y1="35" x2="49" y2="50" stroke="#363B42" stroke-width="1.7"/>
+    <line x1="71" y1="35" x2="71" y2="50" stroke="#363B42" stroke-width="1.7"/>
+    <line x1="51" y1="37" x2="69" y2="37" stroke="#EBEDF0" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- 4. CENTRAL PERFORATED M84 STEEL SHROUD -->
+    <rect x="43" y="50.5" width="34" height="45" fill="url(#m84Body)" stroke="#23272D" stroke-width="2.6"/>
+
+    <!-- Signature CS2 M84 middle band -->
+    <rect x="44.2" y="65.5" width="31.6" height="15" fill="url(#m84Band)"/>
+    <line x1="44.2" y1="65.5" x2="75.8" y2="65.5" stroke="#2D3238" stroke-width="1.3"/>
+    <line x1="44.2" y1="80.5" x2="75.8" y2="80.5" stroke="#2D3238" stroke-width="1.3"/>
+
+    <!-- 5. THREE TIERS OF CIRCULAR FLASH PORTS -->
+    <ellipse cx="48.5" cy="58" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="49.1" cy="58" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+    <circle  cx="60"   cy="58" r="4.9"  fill="#1E2228"/>
+    <circle  cx="60"   cy="58" r="3.5"  fill="url(#innerCharge)"/>
+    <ellipse cx="71.5" cy="58" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="70.9" cy="58" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+
+    <ellipse cx="48.5" cy="73" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="49.1" cy="73" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+    <circle  cx="60"   cy="73" r="4.9"  fill="#1E2228"/>
+    <circle  cx="60"   cy="73" r="3.5"  fill="url(#innerCharge)"/>
+    <ellipse cx="71.5" cy="73" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="70.9" cy="73" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+
+    <ellipse cx="48.5" cy="88" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="49.1" cy="88" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+    <circle  cx="60"   cy="88" r="4.9"  fill="#1E2228"/>
+    <circle  cx="60"   cy="88" r="3.5"  fill="url(#innerCharge)"/>
+    <ellipse cx="71.5" cy="88" rx="3.4" ry="4.4" fill="#1E2228"/>
+    <ellipse cx="70.9" cy="88" rx="2.2" ry="3.2" fill="url(#innerCharge)"/>
+
+    <!-- 6. BOTTOM WIDE HEXAGONAL END-CAP -->
+    <path d="M 42 95.5 H 78 L 81.5 98.5 V 107.5 L 78 112.5 H 42 L 38.5 107.5 V 98.5 Z"
+          fill="url(#m84Hex)" stroke="#23272D" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="49" y1="96" x2="49" y2="112" stroke="#363B42" stroke-width="1.7"/>
+    <line x1="71" y1="96" x2="71" y2="112" stroke="#363B42" stroke-width="1.7"/>
+    <line x1="51" y1="98" x2="69" y2="98" stroke="#EBEDF0" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- 7. LEFT-SIDE LARGE METALLIC PULL-PIN RING -->
+    <ellipse cx="46" cy="34" rx="11.5" ry="13.5" transform="rotate(-12 46 34)"
+             fill="none" stroke="#23272D" stroke-width="4.8"/>
+    <ellipse cx="46" cy="34" rx="11.5" ry="13.5" transform="rotate(-12 46 34)"
+             fill="none" stroke="#C2C7D0" stroke-width="2.3"/>
+    <circle cx="53.5" cy="22.5" r="2.8" fill="#EBEDF0" stroke="#23272D" stroke-width="1.8"/>
+  </g>
+</svg>

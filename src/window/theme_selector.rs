@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use gtk::{gio, glib, glib::clone, prelude::*, subclass::prelude::*};
@@ -8,7 +9,7 @@ mod imp {
     use crate::Application;
 
     #[derive(Debug, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/theme_selector.ui")]
+    #[template(resource = "/org/flash/Editor/ui/theme_selector.ui")]
     pub struct ThemeSelector {
         #[template_child]
         pub follow: TemplateChild<gtk::CheckButton>,
@@ -70,7 +71,13 @@ mod imp {
                 return;
             }
             if self.settings.string("style-variant") != name {
-                self.settings.set_string("style-variant", name).unwrap();
+                let _ = self.settings.set_string("style-variant", name);
+                let current_theme = crate::themes::by_id(&self.settings.string("color-theme"));
+                if name == "light" && current_theme.is_dark {
+                    let _ = self.settings.set_string("color-theme", "flash-grenade");
+                } else if name == "dark" && !current_theme.is_dark {
+                    let _ = self.settings.set_string("color-theme", "one-dark-pro");
+                }
             }
             Application::default().apply_style();
         }

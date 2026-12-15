@@ -1,25 +1,35 @@
 /*
  * SPDX-FileCopyrightText: 2024 Chris Heywood
+ * SPDX-FileCopyrightText: 2026 Flash Contributors
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+
+.flash-topbar {
+  background-color: var(--view-bg-color);
+  color: var(--view-fg-color);
+  min-height: 38px;
+}
+
+.flash-topbar windowcontrols button {
+  padding-left: 4px;
+  padding-right: 4px;
+}
 
 .editor {
   background-color: var(--view-bg-color);
 }
 
 .editor-textview {
-  line-height: 1.4;
+  line-height: 1.45;
   background-color: inherit;
 }
 
 overlay revealer windowhandle > box {
   background-color: color-mix(in srgb, var(--view-bg-color) 90%, transparent);
+  border-radius: 12px;
 }
 
-/* Tweaks for piggybacking on libadwaita's window controls styling for close button; brittle
- * rubbish that will need maintaining.
- */
 revealer box windowcontrols image {
   min-width: 20px;
   min-height: 20px;
@@ -30,8 +40,6 @@ revealer box windowcontrols button {
 }
 
 #EditorSearchEntry > label {
-  /* Transitioned across from foreground-alpha pango property of 33000. Need to sync back up
-   * up with convention. */
   opacity: 0.58;
 }
 
@@ -53,13 +61,13 @@ window .themeselector checkbutton.dark:checked {
   box-shadow: inset 0 0 0 2px var(--accent-bg-color);
 }
 window .themeselector checkbutton.follow {
-  background-image: linear-gradient(to bottom right, #fff 49.99%, #202020 50.01%);
+  background-image: linear-gradient(to bottom right, #FAF8F3 49.99%, #282C34 50.01%);
 }
 window .themeselector checkbutton.light {
-  background-color: #fff;
+  background-color: #FAF8F3;
 }
 window .themeselector checkbutton.dark {
-  background-color: #202020;
+  background-color: #282C34;
 }
 window .themeselector checkbutton radio {
   -gtk-icon-source: none;
@@ -75,4 +83,33 @@ window .themeselector checkbutton radio:checked {
   -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
   background-color: var(--accent-bg-color);
   color: var(--accent-fg-color);
+}
+
+/* Preferences Theme Preview Grid (matching Text Sword / GNOME Text Editor) */
+dialog.preferences preferencesgroup flowboxchild {
+  outline-offset: 2px;
+  border-radius: 12px;
+  padding: 0;
+}
+
+dialog.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview {
+  margin: 0;
+}
+
+dialog.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview:not(.selected) {
+  box-shadow: 0 0 0 1px alpha(black, 0.05),
+              0 1px 3px 1px alpha(black, 0.08),
+              0 2px 6px 2px alpha(black, 0.04);
+}
+
+@media (prefers-contrast: more) {
+  dialog.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview:not(.selected) {
+    box-shadow: 0 0 0 1px var(--border-color),
+                0 1px 3px 1px alpha(black, 0.08),
+                0 2px 6px 2px alpha(black, 0.04);
+  }
+}
+
+dialog.preferences textview.preview {
+  border-radius: 12px;
 }

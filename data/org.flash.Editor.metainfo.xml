@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.flash.Editor</id>
+  <name translate="no">Flash</name>
+  <launchable type="desktop-id">org.flash.Editor.desktop</launchable>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <content_rating type="oars-1.1" />
+  <summary>Fast ephemeral text editor with 11 themes and Vim mode</summary>
+  <developer id="org.flash">
+    <name translate="no">Flash Contributors</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#FAF9F6</color>
+    <color type="primary" scheme_preference="dark">#525864</color>
+  </branding>
+  <description>
+    <p>Flash is a fast, distraction-free ephemeral text editor built in Rust with GTK4, Libadwaita, and GtkSourceView 5.</p>
+    <p>Features the signature milky-white Flash Grenade theme, the top 10 most-used developer themes, toggleable Vim modal editing, smart list formatting, spellcheck, and optional emergency recovery saves.</p>
+  </description>
+  <releases>
+    <release version="1.0.0" date="2026-12-15T00:00:00Z">
+      <description translate="no">
+        <p>Initial release of Flash with the milky-white Flash Grenade logo and theme, top 10 editor themes, toggleable Vim mode, and multi-platform installers for Windows, Linux, and macOS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

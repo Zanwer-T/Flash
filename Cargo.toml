@@ -1,13 +1,13 @@
 [package]
-name = "buffer"
-version = "0.0.0"
+name = "flash"
+version = "1.0.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Flash - Fast, minimalist ephemeral text editor with 11 themes and toggleable Vim mode"
 
-[package.metadata.cargo-machete]
-ignored = ["gettext-rs"]
-
-[package.metadata.typos]
-files.extend-exclude = ["po/*"]
+[[bin]]
+name = "flash"
+path = "src/main.rs"
 
 [dependencies]
 chrono = "0.4"
@@ -21,4 +21,10 @@ sys-locale = "0.3"
 
 adw = { version = "0.9", features = ["v1_8"], package = "libadwaita" }
 gtk = { version = "0.11", package = "gtk4", features = ["gnome_49"] }
-sourceview = { version = "0.11", package = "sourceview5" }
+sourceview = { version = "0.11", package = "sourceview5", features = ["v5_4", "v5_16"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

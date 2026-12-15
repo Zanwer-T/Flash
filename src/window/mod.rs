@@ -1,21 +1,6 @@
-/* mod.rs
- *
- * SPDX-FileCopyrightText: 2024 Chris Heywood
- * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
- */
+// SPDX-FileCopyrightText: 2024 Chris Heywood
+// SPDX-FileCopyrightText: 2026 Flash Contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 mod editor_search_header_bar;
 mod editor_text_view;
@@ -29,14 +14,16 @@ use adw::subclass::prelude::*;
 use gio::prelude::SettingsExtManual;
 use gio::{SimpleAction, SimpleActionGroup};
 use glib::clone;
-use gtk::{gdk, gio, glib, prelude::WidgetExt};
+use gtk::{gio, glib, prelude::WidgetExt};
 use sourceview::prelude::*;
 use std::cmp::min;
 
 use crate::config;
+use crate::emergency_saves;
+use crate::themes;
 use crate::util::constants::{DEFAULT_LINE_LENGTH, MAXIMUM_LINE_LENGTH};
 use crate::util::i18n::{i18n, i18n_f};
-use crate::{util::time::epoch_seconds, Application};
+use crate::Application;
 use editor_search_header_bar::EditorSearchHeaderBar;
 use editor_text_view::{EditorTextView, BASE_MARGIN};
 use font_size_selector::FontSizeSelector;
@@ -44,26 +31,23 @@ use preferences_dialog::PreferencesDialog;
 use theme_selector::ThemeSelector;
 use timed_revealer_notification::TimedRevealerNotification;
 
-const MENU_BUTTON_SHOWN_DURATION: u64 = 4;
-const MENU_BUTTON_SHOWN_INIT_DURATION: u64 = 2;
 const SETTING_CHANGE_NOTIFICATION_DURATION: f32 = 3.0;
 const LINE_LENGTH_STEP: i32 = 50;
 const MARGIN_BELOW_CURSOR: f64 = 22.0;
-const BUTTONS_REVEAL_ABOVE_PX: f64 = 60.0;
-
-// TODO doc
-// Application window
 
 mod imp {
     use super::*;
-    use std::cell::{Cell, RefCell};
+    use std::cell::Cell;
 
     #[derive(Debug, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/window.ui")]
+    #[template(resource = "/org/flash/Editor/ui/window.ui")]
     pub struct Window {
-        // Template widgets
         #[template_child]
         pub toolbar_view: TemplateChild<adw::ToolbarView>,
+        #[template_child]
+        pub top_drag_bar: TemplateChild<gtk::WindowHandle>,
+        #[template_child]
+        pub search_revealer: TemplateChild<gtk::Revealer>,
         #[template_child]
         pub search_header_bar: TemplateChild<EditorSearchHeaderBar>,
         #[template_child]
@@ -71,41 +55,51 @@ mod imp {
         #[template_child]
         pub textview: TemplateChild<EditorTextView>,
         #[template_child]
-        pub revealer: TemplateChild<gtk::Revealer>,
-        #[template_child]
         pub menu_button: TemplateChild<gtk::MenuButton>,
         #[template_child]
-        pub close_button: TemplateChild<gtk::Button>,
+        pub window_controls: TemplateChild<gtk::WindowControls>,
         #[template_child]
         pub timed_notification: TemplateChild<TimedRevealerNotification>,
+        #[template_child]
+        pub vim_revealer: TemplateChild<gtk::Revealer>,
+        #[template_child]
+        pub vim_mode_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub vim_command_bar_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub vim_command_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub vim_off_button: TemplateChild<gtk::Button>,
 
         pub font_size_selector: FontSizeSelector,
         pub theme_selector: ThemeSelector,
         pub paste_during_init: Cell<bool>,
         pub initialised: Cell<bool>,
         pub settings: gio::Settings,
-        pub timeout_source_id: RefCell<Option<glib::SourceId>>,
-        pub motion_during_menu_hide_timeout: RefCell<Option<f64>>,
     }
 
     impl Default for Window {
         fn default() -> Self {
             Self {
                 toolbar_view: Default::default(),
+                top_drag_bar: Default::default(),
+                search_revealer: Default::default(),
                 search_header_bar: Default::default(),
                 scrolled_window: Default::default(),
                 textview: Default::default(),
-                revealer: Default::default(),
                 menu_button: Default::default(),
-                close_button: Default::default(),
+                window_controls: Default::default(),
                 timed_notification: Default::default(),
+                vim_revealer: Default::default(),
+                vim_mode_label: Default::default(),
+                vim_command_bar_label: Default::default(),
+                vim_command_label: Default::default(),
+                vim_off_button: Default::default(),
                 font_size_selector: FontSizeSelector::new(),
                 theme_selector: ThemeSelector::new(),
                 paste_during_init: Cell::new(false),
                 initialised: Cell::new(false),
                 settings: Application::default().settings(),
-                timeout_source_id: RefCell::default(),
-                motion_during_menu_hide_timeout: RefCell::default(),
             }
         }
     }
@@ -140,6 +134,15 @@ mod imp {
                     win.fullscreen();
                 }
             });
+            klass.install_action("win.toggle-vim-mode", None, move |win, _, _| {
+                let enabled = !win.imp().settings.boolean("vim-mode");
+                let _ = win.imp().settings.set_boolean("vim-mode", enabled);
+                if enabled {
+                    win.notify_setting_change(&i18n("Vim mode enabled (Ctrl+Alt+V to toggle)"));
+                } else {
+                    win.notify_setting_change(&i18n("Vim mode disabled"));
+                }
+            });
 
             klass.install_action("win.increase-line-length", None, move |win, _, _| {
                 win.increase_line_length();
@@ -166,26 +169,18 @@ mod imp {
             });
             klass.install_action("win.enter-search", None, move |win, _, _| {
                 if win.imp().search_header_bar.active() {
-                    log::debug!("Refocusing and selecting search");
                     win.imp().search_header_bar.refocus_search_and_select();
                 } else {
-                    log::debug!("Entering search");
-                    let resuming = false;
-                    let for_replace = false;
-                    win.enter_search(resuming, for_replace);
+                    win.enter_search(false, false);
                 }
             });
             klass.install_action("win.go-back-or-cancel", None, move |win, _, _| {
-                if win.imp().toolbar_view.reveals_top_bars() {
+                if win.imp().search_revealer.reveals_child() {
                     win.exit_search();
                 }
             });
             klass.install_action("win.menu", None, move |win, _, _| {
-                let imp = win.imp();
-                if !imp.revealer.reveals_child() {
-                    imp.revealer.set_reveal_child(true);
-                }
-                imp.menu_button.popup();
+                win.imp().menu_button.popup();
             });
 
             klass.install_action("editor-search.forward", None, move |win, _, _| {
@@ -207,86 +202,27 @@ mod imp {
     #[gtk::template_callbacks]
     impl Window {
         #[template_callback]
-        fn on_motion(&self, _x: f64, y: f64) {
-            let widget = self.obj();
-            if self.toolbar_view.reveals_top_bars() {
-                return;
-            }
-
-            if y < BUTTONS_REVEAL_ABOVE_PX {
-                widget.reveal_buttons();
-            }
-        }
-
-        #[template_callback]
-        fn on_window_close_clicked(&self) {
-            self.obj().close();
+        fn on_vim_off_clicked(&self) {
+            let _ = self.settings.set_boolean("vim-mode", false);
+            self.obj().notify_setting_change(&i18n("Vim mode disabled"));
+            self.textview.grab_focus();
         }
 
         #[template_callback]
         fn on_gesture_click(&self, _n_press: i32, x: f64, y: f64, gesture: &gtk::GestureClick) {
-            if gesture.current_button() == 1 {
-                if self.revealer.reveals_child() && !self.menu_button.is_active() {
-                    self.obj().hide_buttons();
-                }
-            } else if gesture.current_button() == 3 {
-                // For libspelling we need to move the cursor manually before showing the popup, but we
-                // avoid doing that when there's a selection.
-                if !self.textview.buffer().has_selection() {
-                    self.textview.move_cursor(x, y);
-                }
+            if gesture.current_button() == 3 && !self.textview.buffer().has_selection() {
+                self.textview.move_cursor(x, y);
             }
         }
 
         #[template_callback]
         fn on_search_resumed(&self) {
-            let resuming = true;
-            let for_replace = false;
-            self.obj().enter_search(resuming, for_replace);
+            self.obj().enter_search(true, false);
         }
 
         #[template_callback]
         fn on_search_opened_for_replace(&self) {
-            let resuming = false;
-            let for_replace = true;
-            self.obj().enter_search(resuming, for_replace);
-        }
-
-        #[template_callback]
-        fn on_key_pressed(
-            &self,
-            keyval: gdk::Key,
-            _keycode: u32,
-            _state: gdk::ModifierType,
-        ) -> glib::Propagation {
-            let widget = self.obj();
-
-            if !self.revealer.reveals_child() {
-                return glib::Propagation::Proceed;
-            }
-
-            if [
-                gdk::Key::Tab,
-                gdk::Key::ISO_Left_Tab,
-                gdk::Key::Alt_L,
-                gdk::Key::Alt_R,
-                gdk::Key::Meta_L,
-                gdk::Key::Meta_R,
-                gdk::Key::Control_L,
-                gdk::Key::Control_R,
-                gdk::Key::Shift_L,
-                gdk::Key::Shift_R,
-            ]
-            .contains(&keyval)
-            {
-                return glib::Propagation::Proceed;
-            }
-
-            if !self.menu_button.is_active() {
-                widget.hide_buttons();
-            }
-
-            glib::Propagation::Proceed
+            self.obj().enter_search(false, true);
         }
     }
 
@@ -302,8 +238,12 @@ mod imp {
             widget.populate_menu();
             widget.setup_actions();
             widget.setup_settings();
+            widget.setup_vim_ui();
             self.search_header_bar.setup(self.textview.get());
             widget.connect_signals();
+
+            // Disable Escape search-cancel accel while search bar is hidden so Vim receives Escape
+            widget.action_set_enabled("win.go-back-or-cancel", false);
         }
     }
 
@@ -327,21 +267,10 @@ impl Window {
             .build()
     }
 
-    /// Update textview style for dark mode and high contrast
+    /// Update textview style scheme to match the active Flash theme
     pub fn apply_style(&self) {
-        let manager = adw::StyleManager::default();
-        let id_base = if manager.is_high_contrast() {
-            "buffer-high-contrast"
-        } else {
-            "buffer"
-        };
-        let dark_id = format!("{id_base}-dark");
-        let scheme_id = if manager.is_dark() {
-            dark_id.as_str()
-        } else {
-            id_base
-        };
-        let scheme = sourceview::StyleSchemeManager::default().scheme(scheme_id);
+        let theme = crate::Application::default().active_theme();
+        let scheme = sourceview::StyleSchemeManager::default().scheme(theme.id);
 
         let buffer = self
             .imp()
@@ -352,17 +281,14 @@ impl Window {
         buffer.set_style_scheme(scheme.as_ref());
     }
 
-    /// Fetch the buffer contents
     pub fn text(&self) -> String {
         self.imp().textview.text()
     }
 
-    /// Set the buffer's contents
     pub fn set_text(&self, new_text: String) {
         self.imp().textview.buffer().set_property("text", new_text);
     }
 
-    /// Set the buffer to paste from the clipboard upon initialisation
     pub fn set_to_paste_during_init(&self) {
         self.imp().paste_during_init.replace(true);
     }
@@ -377,14 +303,15 @@ impl Window {
 
     fn setup_actions(&self) {
         let imp = self.imp();
-        let action = SimpleAction::new("replace-selection", None);
 
+        self.add_action(&imp.settings.create_action("vim-mode"));
+
+        let action = SimpleAction::new("replace-selection", None);
         action.connect_activate(clone!(
             #[weak(rename_to = this)]
             imp,
             #[upgrade_or_panic]
             move |_, _| {
-                log::debug!("Replace selection");
                 this.search_header_bar.replace_selection();
             }
         ));
@@ -399,11 +326,161 @@ impl Window {
             .build();
     }
 
+    fn setup_vim_ui(&self) {
+        let imp = self.imp();
+        let enabled = imp.settings.boolean("vim-mode");
+        imp.vim_revealer.set_reveal_child(enabled);
+
+        imp.settings.connect_changed(
+            Some("vim-mode"),
+            clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |settings, _| {
+                    let on = settings.boolean("vim-mode");
+                    this.imp().vim_revealer.set_reveal_child(on);
+                    this.refresh_vim_status();
+                }
+            ),
+        );
+
+        if let Some(vim_im) = imp.textview.vim_im() {
+            vim_im.connect_command_bar_text_notify(clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |_| {
+                    this.refresh_vim_status();
+                }
+            ));
+            vim_im.connect_command_text_notify(clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |_| {
+                    this.refresh_vim_status();
+                }
+            ));
+            vim_im.connect_write(clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |_, _, _| {
+                    let text = this.text();
+                    let keep = this.imp().settings.int("emergency-recovery-files").max(10);
+                    emergency_saves::save(keep, text);
+                    this.notify_setting_change(&i18n("Saved snapshot to recovery folder"));
+                }
+            ));
+            vim_im.connect_execute_command(clone!(
+                #[weak(rename_to = this)]
+                self,
+                #[upgrade_or]
+                false,
+                move |_, cmd| this.handle_vim_command(cmd)
+            ));
+        }
+        self.refresh_vim_status();
+    }
+
+    fn refresh_vim_status(&self) {
+        let imp = self.imp();
+        if !imp.settings.boolean("vim-mode") {
+            imp.vim_mode_label.set_label("NORMAL");
+            imp.vim_command_bar_label.set_label("");
+            imp.vim_command_label.set_label("");
+            return;
+        }
+        let Some(vim_im) = imp.textview.vim_im() else {
+            return;
+        };
+        let bar = vim_im.command_bar_text().to_string();
+        let pending = vim_im.command_text().to_string();
+
+        let (badge, bar_display) = if bar.contains("INSERT") {
+            ("INSERT", String::new())
+        } else if bar.contains("REPLACE") {
+            ("REPLACE", String::new())
+        } else if bar.contains("VISUAL LINE") {
+            ("V-LINE", String::new())
+        } else if bar.contains("VISUAL BLOCK") {
+            ("V-BLOCK", String::new())
+        } else if bar.contains("VISUAL") {
+            ("VISUAL", String::new())
+        } else if bar.starts_with(':') {
+            ("COMMAND", bar)
+        } else if bar.starts_with('/') || bar.starts_with('?') {
+            ("SEARCH", bar)
+        } else {
+            ("NORMAL", bar)
+        };
+
+        imp.vim_mode_label.set_label(badge);
+        imp.vim_command_bar_label.set_label(&bar_display);
+        imp.vim_command_label.set_label(&pending);
+    }
+
+    fn handle_vim_command(&self, raw_cmd: &str) -> bool {
+        let cmd = raw_cmd.trim().trim_start_matches(':');
+        match cmd {
+            "q" | "q!" | "qa" | "qa!" => {
+                self.close();
+                true
+            }
+            "wq" | "wq!" | "x" => {
+                let text = self.text();
+                if !text.trim().is_empty() {
+                    let keep = self.imp().settings.int("emergency-recovery-files").max(10);
+                    emergency_saves::save(keep, text);
+                }
+                self.close();
+                true
+            }
+            "w" => {
+                let text = self.text();
+                let keep = self.imp().settings.int("emergency-recovery-files").max(10);
+                emergency_saves::save(keep, text);
+                self.notify_setting_change(&i18n("Saved snapshot to recovery folder"));
+                true
+            }
+            "new" | "enew" => {
+                if let Some(app) = self.application() {
+                    app.activate_action("create-window", None);
+                }
+                true
+            }
+            "set number" | "set nu" => {
+                let _ = self.imp().settings.set_boolean("show-line-numbers", true);
+                true
+            }
+            "set nonumber" | "set nonu" => {
+                let _ = self.imp().settings.set_boolean("show-line-numbers", false);
+                true
+            }
+            "vimoff" => {
+                let _ = self.imp().settings.set_boolean("vim-mode", false);
+                self.notify_setting_change(&i18n("Vim mode disabled"));
+                true
+            }
+            _ => {
+                if let Some(rest) = cmd
+                    .strip_prefix("colorscheme ")
+                    .or_else(|| cmd.strip_prefix("colo "))
+                    .or_else(|| cmd.strip_prefix("theme "))
+                {
+                    let theme = themes::by_id(rest.trim());
+                    let _ = self.imp().settings.set_string("color-theme", theme.id);
+                    let variant = if theme.is_dark { "dark" } else { "light" };
+                    let _ = self.imp().settings.set_string("style-variant", variant);
+                    Application::default().apply_style();
+                    self.notify_setting_change(&format!("Theme: {}", theme.name));
+                    return true;
+                }
+                false
+            }
+        }
+    }
+
     fn setup_settings(&self) {
         let imp = self.imp();
 
-        // Using an "ai" schema variant for window size, reflecting Buffer's earlier days in Python
-        // where unwrapping the array is a little cleaner.
         let variant = imp.settings.value("window-size");
         let parts: Vec<i32> = variant
             .iter()
@@ -414,13 +491,20 @@ impl Window {
         }
 
         imp.settings
-            .bind("show-close-button", &imp.close_button.get(), "visible")
+            .bind("show-close-button", &imp.window_controls.get(), "visible")
             .build();
         self.apply_style();
     }
 
     fn connect_signals(&self) {
         let imp = self.imp();
+
+        self.connect_realize(|win| {
+            if let Some(surface) = win.surface() {
+                crate::win32::apply_window_icon(&surface);
+            }
+        });
+
         self.connect_close_request(clone!(
             #[weak(rename_to = this)]
             imp,
@@ -449,22 +533,24 @@ impl Window {
                 if !widget.is_active() {
                     return;
                 }
-                widget.reveal_buttons();
                 widget.check_and_paste();
                 this.initialised.replace(true);
             }
         ));
 
         self.connect_visible_dialog_notify(clone!(move |window| {
-            window.action_set_enabled("win.go-back-or-cancel", window.visible_dialog().is_none());
+            let search_open = window.imp().search_revealer.reveals_child();
+            window.action_set_enabled(
+                "win.go-back-or-cancel",
+                search_open && window.visible_dialog().is_none(),
+            );
         }));
 
         self.connect_fullscreened_notify(clone!(move |window| {
-            if window.is_fullscreen() {
-                window.hide_buttons();
-            } else {
-                window.reveal_buttons();
-            }
+            window
+                .imp()
+                .top_drag_bar
+                .set_visible(!window.is_fullscreen());
         }));
 
         let buffer = self
@@ -491,16 +577,8 @@ impl Window {
             imp,
             #[upgrade_or_panic]
             move |button| {
-                let widget = this.obj();
-                if button.is_active() {
-                    if let Some(source_id) = this.timeout_source_id.take() {
-                        source_id.remove();
-                        this.timeout_source_id.replace(None);
-                    }
-                    this.motion_during_menu_hide_timeout.replace(None);
-                } else {
+                if !button.is_active() {
                     this.textview.grab_focus();
-                    widget.hide_buttons();
                 }
             }
         ));
@@ -508,105 +586,40 @@ impl Window {
 
     fn enter_search(&self, resuming: bool, for_replace: bool) {
         self.imp().search_header_bar.enter(resuming, for_replace);
-        self.imp().toolbar_view.set_reveal_top_bars(true);
-        if self.imp().revealer.reveals_child() {
-            self.hide_buttons();
-        }
+        self.imp().search_revealer.set_reveal_child(true);
+        self.action_set_enabled("win.go-back-or-cancel", true);
     }
 
     fn exit_search(&self) {
         let imp = self.imp();
         imp.textview.grab_focus();
-        imp.toolbar_view.set_reveal_top_bars(false);
+        imp.search_revealer.set_reveal_child(false);
         imp.search_header_bar.exit();
+        self.action_set_enabled("win.go-back-or-cancel", false);
     }
 
-    fn reveal_buttons(&self) {
-        let imp = self.imp();
-        if !imp.revealer.reveals_child() {
-            imp.revealer.set_reveal_child(true);
-        }
-        if imp.timeout_source_id.borrow().is_some() {
-            imp.motion_during_menu_hide_timeout
-                .replace(Some(epoch_seconds()));
-        } else if !imp.menu_button.is_active() {
-            let duration = if imp.initialised.get() {
-                MENU_BUTTON_SHOWN_DURATION
-            } else {
-                MENU_BUTTON_SHOWN_INIT_DURATION
-            };
-
-            let source_id = glib::timeout_add_local_once(
-                std::time::Duration::from_millis(duration * 1000),
-                clone!(
-                    #[weak(rename_to = window)]
-                    self,
-                    move || window.hide_buttons_if_no_motion()
-                ),
-            );
-            imp.timeout_source_id.replace(Some(source_id));
-        }
-    }
-
-    fn hide_buttons(&self) {
-        let imp = self.imp();
-        if let Some(source_id) = imp.timeout_source_id.take() {
-            source_id.remove();
-            imp.timeout_source_id.replace(None);
-        }
-        imp.motion_during_menu_hide_timeout.replace(None);
-        imp.revealer.set_reveal_child(false);
-    }
-
-    fn hide_buttons_if_no_motion(&self) {
-        let imp = self.imp();
-        if let Some(timestamp) = imp.motion_during_menu_hide_timeout.borrow().as_ref() {
-            let elapsed = epoch_seconds() - timestamp;
-            let remainder = MENU_BUTTON_SHOWN_DURATION as f64 - elapsed;
-            if remainder > 0.0 {
-                let duration_ms = (remainder * 1000.0) as u64;
-                let source_id = glib::timeout_add_local_once(
-                    std::time::Duration::from_millis(duration_ms),
-                    clone!(
-                        #[weak(rename_to = window)]
-                        self,
-                        move || window.hide_buttons_if_no_motion()
-                    ),
-                );
-                imp.timeout_source_id.replace(Some(source_id));
-                return;
-            }
-        }
-
-        self.hide_buttons();
-    }
-
-    fn notify_setting_change(&self, msg: &str) {
+    pub fn notify_setting_change(&self, msg: &str) {
         self.imp()
             .timed_notification
             .show(msg, SETTING_CHANGE_NOTIFICATION_DURATION);
     }
 
     fn notify_line_length_change(&self, length: i32) {
-        // Translators: Description, notification, {0} is a number
         let msg = i18n_f("Line length now {}px", &[&length.to_string()]);
         self.notify_setting_change(msg.as_str());
     }
 
     fn notify_font_size(&self) {
         let size = self.imp().settings.int("font-size");
-        // Translators: Description, notification, {} is a number
         let msg = i18n_f("Font size now {}pt", &[&size.to_string()]);
         self.notify_setting_change(msg.as_str())
     }
 
     fn increase_line_length(&self) {
-        log::debug!("Increase line length");
         let imp = self.imp();
         let current_length = imp.settings.int("line-length");
 
         if current_length == MAXIMUM_LINE_LENGTH {
-            // Translators: Description, notification
             self.notify_setting_change(&i18n("Line length limit already disabled"));
             return;
         }
@@ -619,13 +632,11 @@ impl Window {
             imp.settings
                 .set_int("line-length", MAXIMUM_LINE_LENGTH)
                 .unwrap();
-            // Translators: Description, notification
             self.notify_setting_change(&i18n("Line length limit disabled"));
         }
     }
 
     fn decrease_line_length(&self) {
-        log::debug!("Decrease line length");
         let imp = self.imp();
         let current_length = imp.settings.int("line-length");
 
@@ -641,7 +652,6 @@ impl Window {
     }
 
     fn toggle_line_length_limit(&self) {
-        log::debug!("Toggle line length limit");
         let imp = self.imp();
         let new_length = if imp.settings.int("line-length") == MAXIMUM_LINE_LENGTH {
             DEFAULT_LINE_LENGTH
@@ -658,6 +668,9 @@ impl Window {
                 #[weak(rename_to = this)]
                 imp,
                 async move {
+                    #[cfg(windows)]
+                    let clipboard = this.textview.clipboard();
+                    #[cfg(not(windows))]
                     let clipboard = this.textview.primary_clipboard();
                     if let Ok(Some(text)) = clipboard.read_text_future().await {
                         this.textview.buffer().set_text(text.as_str());

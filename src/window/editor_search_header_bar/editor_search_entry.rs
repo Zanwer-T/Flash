@@ -12,7 +12,7 @@ mod imp {
     use std::sync::LazyLock;
 
     #[derive(Debug, Default, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/editor_search_entry.ui")]
+    #[template(resource = "/org/flash/Editor/ui/editor_search_entry.ui")]
     pub struct EditorSearchEntry {
         #[template_child]
         pub text: TemplateChild<gtk::Text>,

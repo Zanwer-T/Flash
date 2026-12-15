@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/flash/Editor">
+    <file preprocess="xml-stripblanks">ui/editor_text_view.ui</file>
+    <file preprocess="xml-stripblanks">ui/editor_search_entry.ui</file>
+    <file preprocess="xml-stripblanks">ui/editor_search_header_bar.ui</file>
+    <file preprocess="xml-stripblanks">ui/font_size_selector.ui</file>
+    <file preprocess="xml-stripblanks">ui/preferences_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/theme_selector.ui</file>
+    <file preprocess="xml-stripblanks">ui/timed_revealer_notification.ui</file>
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+
+    <file alias="style.css">ui/style.css</file>
+
+    <file preprocess="xml-stripblanks">icons/scalable/status/down-large-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/up-large-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/org.flash.Editor.svg">icons/hicolor/scalable/apps/org.flash.Editor.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/org.flash.Editor-symbolic.svg">icons/hicolor/symbolic/apps/org.flash.Editor-symbolic.svg</file>
+  </gresource>
+</gresources>

@@ -13,7 +13,7 @@ mod imp {
     use super::*;
 
     #[derive(Debug, gtk::CompositeTemplate)]
-    #[template(resource = "/org/gnome/gitlab/cheywood/Buffer/ui/font_size_selector.ui")]
+    #[template(resource = "/org/flash/Editor/ui/font_size_selector.ui")]
     pub struct FontSizeSelector {
         #[template_child]
         pub increase_button: TemplateChild<gtk::Button>,

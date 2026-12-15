@@ -1,0 +1,95 @@
+name: Build Flash Multi-Platform Installers (Windows .exe, Linux .deb/.rpm/.run, macOS .pkg/.dmg/.command)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-linux:
+    name: Linux (.deb, .rpm & Self-Extracting .run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install GTK4 / Libadwaita / GtkSourceView5 / libspelling build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config gettext blueprint-compiler \
+            libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libspelling-1-dev \
+            librsvg2-bin libglib2.0-dev-bin dpkg-dev rpm
+      - name: Build native .deb, .rpm & .run installers
+        run: |
+          chmod +x installer/linux/build-linux-packages.sh
+          ./installer/linux/build-linux-packages.sh
+          python3 installer/pack_cross_installers.py
+      - name: Upload Linux Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flash-Linux-Installers
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/Flash-Linux-Installer.run
+
+  build-macos:
+    name: macOS (.app, .pkg Wizard, .dmg & .command)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Homebrew GTK4 / Libadwaita / GtkSourceView5 / libspelling deps
+        run: |
+          brew install pkg-config gettext blueprint-compiler gtk4 libadwaita gtksourceview5 libspelling librsvg adwaita-icon-theme dylibbundler
+      - name: Build native macOS .pkg, .dmg & .command
+        run: |
+          chmod +x installer/macos/build-macos-packages.sh
+          ./installer/macos/build-macos-packages.sh
+          python3 installer/pack_cross_installers.py
+      - name: Upload macOS Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flash-macOS-Installers
+          path: |
+            dist/*.pkg
+            dist/*.dmg
+            dist/Flash-macOS-Installer.command
+
+  build-windows:
+    name: Windows x64 (Glassy WPF Flash-Setup.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-gettext
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-gtksourceview5
+            mingw-w64-ucrt-x86_64-libspelling
+            mingw-w64-ucrt-x86_64-blueprint-compiler
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-hunspell-en
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+      - name: Build Flash release binary & Glassy WPF Flash-Setup.exe
+        shell: pwsh
+        run: |
+          $env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+          $env:PKG_CONFIG_PATH = "C:\msys64\ucrt64\lib\pkgconfig"
+          $env:GETTEXT_DIR = "C:\msys64\ucrt64"
+          cargo build --release --target x86_64-pc-windows-gnu
+          powershell -NoProfile -ExecutionPolicy Bypass -File installer/build-installer.ps1 -Restage
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flash-Windows-Installer
+          path: dist/Flash-Setup.exe

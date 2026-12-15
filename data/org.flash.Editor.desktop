@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Flash
+Comment=Fast ephemeral text editor with 11 themes and Vim mode
+Icon=org.flash.Editor
+Exec=flash %U
+Terminal=false
+Type=Application
+Categories=Utility;GTK;GNOME;TextEditor;TextTools;
+Keywords=text;minimal;distraction;editor;focused;write;document;scratchpad;temporary;flash;vim;gtk;
+StartupNotify=true
+X-Purism-FormFactor=Workstation;
