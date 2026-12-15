@@ -25,7 +25,7 @@
 - **Signature Grey & Milky-White Flash Grenade Identity**: Custom scalable M84 flashbang over shredded milky-white paper icon (`org.flash.Editor.svg`, multi-size Windows `.ico`, Retina macOS `.icns`) paired with the default `#FAF9F6` / `#EDEEF0` **Flash Grenade** workspace theme.
 - **11 Built-In Themes with Visual Theme Studio in Preferences (`Ctrl+,`)**: Features a live syntax-highlighted `GtkSourceView` Markdown preview card directly above a 4-column `GtkSourceStyleSchemePreview` grid — **Flash Grenade** plus all **Top 10 Developer Themes** (*One Dark Pro*, *Dracula*, *Tokyo Night*, *Catppuccin Mocha*, *GitHub Light*, *GitHub Dark*, *Gruvbox Dark*, *Nord*, *Monokai Pro*, *Solarized Dark*).
 - **Full-Width Draggable Top Bar & Minimalist Canvas**: Grab anywhere across the uncluttered top bar to reposition or double-click maximize the window, keeping your writing space open and distraction-free.
-- **Smart Lists, Inline Spellcheck & Typography Controls**: Automatic continuation for bullet and numbered lists, live inline Hunspell spellchecking, customizable monospace/proportional typography, instant font zoom (`Ctrl++` / `Ctrl+-` / `Ctrl+0`), and tunable line length (`Ctrl+↑` / `Ctrl+↓`).
+- **Smart Lists, Inline Spellcheck & Typography Controls**: Automatic continuation for bullet and numbered lists, live inline Hunspell spellchecking, customizable monospace/proportional typography, smooth persistent font zoom (`Ctrl+Scroll` / `Ctrl++` / `Ctrl+-` / `Ctrl+0`, 6–52pt), and tunable line length (`Ctrl+↑` / `Ctrl+↓`).
 - **Ephemeral Zero-Friction Flow with Emergency Snapshots**: Capture thoughts immediately without save-dialog interruptions while optional automatic recovery snapshots safely keep your last 10 closed buffers.
 - **Standalone Multi-Platform Installers**: Single-file Windows 11 DWM Desktop Acrylic `.exe` wizard (zero missing DLLs), Linux `.run` GUI & `.deb`/`.rpm` packager, and macOS `.command` wizard with `.app`/`.pkg`/`.dmg` support.
 
@@ -121,7 +121,7 @@ chmod +x Flash-macOS-Installer.command
 | **Toggle Vim Mode (ON / OFF)** | `Ctrl + Alt + V` | **Preferences & Theme Studio** | `Ctrl + ,` |
 | **New Flash Window** | `Ctrl + N` | **New From Clipboard** | `Ctrl + Shift + V` |
 | **Find / Replace** | `Ctrl + F` / `Ctrl + H` | **Next / Previous Match** | `Ctrl + G` / `Ctrl + Shift + G` |
-| **Zoom In / Out** | `Ctrl + +` / `Ctrl + -` | **Reset Zoom** | `Ctrl + 0` |
+| **Zoom In / Out** | `Ctrl + Scroll` / `Ctrl + +` / `-` | **Reset Zoom** | `Ctrl + 0` |
 | **Tune Line Length** | `Ctrl + ↑` / `Ctrl + ↓` | **Toggle Line Length Limit** | `Ctrl + Shift + L` |
 | **Open Menu** | `F10` | **Fullscreen / Close / Quit** | `F11` / `Ctrl + W` / `Ctrl + Q` |
 

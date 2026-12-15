@@ -14,7 +14,7 @@ use adw::subclass::prelude::*;
 use gio::prelude::SettingsExtManual;
 use gio::{SimpleAction, SimpleActionGroup};
 use glib::clone;
-use gtk::{gio, glib, prelude::WidgetExt};
+use gtk::{gdk, gio, glib, prelude::WidgetExt};
 use sourceview::prelude::*;
 use std::cmp::min;
 
@@ -75,6 +75,7 @@ mod imp {
         pub theme_selector: ThemeSelector,
         pub paste_during_init: Cell<bool>,
         pub initialised: Cell<bool>,
+        pub scroll_zoom_accum: Cell<f64>,
         pub settings: gio::Settings,
     }
 
@@ -99,6 +100,7 @@ mod imp {
                 theme_selector: ThemeSelector::new(),
                 paste_during_init: Cell::new(false),
                 initialised: Cell::new(false),
+                scroll_zoom_accum: Cell::new(0.0),
                 settings: Application::default().settings(),
             }
         }
@@ -155,12 +157,14 @@ mod imp {
             });
 
             klass.install_action("win.increase-font-size", None, move |win, _, _| {
-                win.imp().font_size_selector.increase();
-                win.notify_font_size();
+                if win.imp().font_size_selector.increase() {
+                    win.notify_font_size();
+                }
             });
             klass.install_action("win.decrease-font-size", None, move |win, _, _| {
-                win.imp().font_size_selector.decrease();
-                win.notify_font_size();
+                if win.imp().font_size_selector.decrease() {
+                    win.notify_font_size();
+                }
             });
             klass.install_action("win.reset-font-size", None, move |win, _, _| {
                 if win.imp().font_size_selector.reset() {
@@ -582,6 +586,95 @@ impl Window {
                 }
             }
         ));
+
+        self.setup_ctrl_scroll_zoom();
+    }
+
+    /// Intercept Ctrl + Mouse Wheel / Touchpad Scroll in Capture phase to zoom editor font size
+    fn setup_ctrl_scroll_zoom(&self) {
+        let scroll_ctrl =
+            gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
+        scroll_ctrl.set_propagation_phase(gtk::PropagationPhase::Capture);
+
+        scroll_ctrl.connect_scroll(clone!(
+            #[weak(rename_to = win)]
+            self,
+            #[upgrade_or]
+            glib::Propagation::Proceed,
+            move |ctrl, _dx, dy| {
+                if win.visible_dialog().is_some() {
+                    return glib::Propagation::Proceed;
+                }
+
+                let state = ctrl.current_event_state();
+                #[cfg(target_os = "macos")]
+                let zoom_mod = state.intersects(
+                    gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::META_MASK,
+                );
+                #[cfg(not(target_os = "macos"))]
+                let zoom_mod = state.contains(gdk::ModifierType::CONTROL_MASK);
+
+                if !zoom_mod {
+                    win.imp().scroll_zoom_accum.set(0.0);
+                    return glib::Propagation::Proceed;
+                }
+
+                if dy == 0.0 {
+                    return glib::Propagation::Stop;
+                }
+
+                let threshold = match ctrl.unit() {
+                    gdk::ScrollUnit::Surface => 28.0,
+                    _ => 0.95,
+                };
+
+                let mut accum = win.imp().scroll_zoom_accum.get();
+                // Reset accumulator immediately when scroll direction reverses
+                if (accum > 0.0 && dy < 0.0) || (accum < 0.0 && dy > 0.0) {
+                    accum = 0.0;
+                }
+                accum += dy;
+
+                let mut changed = false;
+                while accum <= -threshold {
+                    if win.imp().font_size_selector.increase() {
+                        changed = true;
+                    }
+                    accum = if dy.abs() >= threshold {
+                        0.0
+                    } else {
+                        accum + threshold
+                    };
+                }
+                while accum >= threshold {
+                    if win.imp().font_size_selector.decrease() {
+                        changed = true;
+                    }
+                    accum = if dy.abs() >= threshold {
+                        0.0
+                    } else {
+                        accum - threshold
+                    };
+                }
+
+                win.imp().scroll_zoom_accum.set(accum);
+                if changed {
+                    win.notify_font_size();
+                }
+
+                glib::Propagation::Stop
+            }
+        ));
+
+        scroll_ctrl.connect_scroll_end(clone!(
+            #[weak(rename_to = win)]
+            self,
+            move |_| {
+                win.imp().scroll_zoom_accum.set(0.0);
+            }
+        ));
+
+        self.add_controller(scroll_ctrl);
     }
 
     fn enter_search(&self, resuming: bool, for_replace: bool) {

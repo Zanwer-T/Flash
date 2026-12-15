@@ -6,8 +6,17 @@ use gtk::{gio, glib, glib::clone, prelude::*, subclass::prelude::*};
 use crate::{util::i18n::i18n_f, Application};
 
 const VALID_SIZES: &[i32] = &[
-    6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 34, 38,
+    6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 34, 38, 44, 52,
 ];
+
+fn nearest_size_index(size: i32) -> usize {
+    VALID_SIZES
+        .iter()
+        .enumerate()
+        .min_by_key(|(_, &s)| (s - size).abs())
+        .map(|(idx, _)| idx)
+        .unwrap_or(0)
+}
 
 mod imp {
     use super::*;
@@ -84,22 +93,22 @@ impl FontSizeSelector {
         glib::Object::builder().build()
     }
 
-    /// Increase font size
-    pub fn increase(&self) {
+    /// Increase font size; returns true if the font size changed
+    pub fn increase(&self) -> bool {
         if !self.imp().increase_action.is_enabled() {
-            return;
+            return false;
         }
 
-        self.move_one_slot(true);
+        self.move_one_slot(true)
     }
 
-    /// Decrease font size
-    pub fn decrease(&self) {
+    /// Decrease font size; returns true if the font size changed
+    pub fn decrease(&self) -> bool {
         if !self.imp().decrease_action.is_enabled() {
-            return;
+            return false;
         }
 
-        self.move_one_slot(false);
+        self.move_one_slot(false)
     }
 
     /// Reset to default font size
@@ -156,14 +165,27 @@ impl FontSizeSelector {
         self.refresh_from_setting();
     }
 
-    fn move_one_slot(&self, up: bool) {
+    fn move_one_slot(&self, up: bool) -> bool {
         let settings = Application::default().settings();
         let size = settings.int("font-size");
-        let index = VALID_SIZES.iter().position(|&r| r == size).unwrap();
-        let new_index = if up { index + 1 } else { index - 1 };
-        settings
-            .set_int("font-size", VALID_SIZES[new_index])
-            .unwrap();
+        let index = nearest_size_index(size);
+        let new_index = if up {
+            if index + 1 >= VALID_SIZES.len() {
+                return false;
+            }
+            index + 1
+        } else {
+            if index == 0 {
+                return false;
+            }
+            index - 1
+        };
+        let target = VALID_SIZES[new_index];
+        if target == size {
+            return false;
+        }
+        let _ = settings.set_int("font-size", target);
+        true
     }
 
     fn refresh_from_setting(&self) {
@@ -173,9 +195,9 @@ impl FontSizeSelector {
         let msg = i18n_f("{}pt", &[&size.to_string()]);
         imp.label.set_label(msg.as_str());
 
-        let index = VALID_SIZES.iter().position(|&r| r == size).unwrap();
+        let index = nearest_size_index(size);
         imp.increase_action
             .set_enabled(index + 1 < VALID_SIZES.len());
-        imp.decrease_action.set_enabled(index as i32 > 0);
+        imp.decrease_action.set_enabled(index > 0);
     }
 }

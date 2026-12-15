@@ -309,12 +309,15 @@ impl Application {
         self.set_accels_for_action("win.toggle-vim-mode", &["<ctrl><alt>v"]);
         self.set_accels_for_action("win.close", &["<ctrl>w"]);
         self.set_accels_for_action("win.toggle-fullscreen", &["F11"]);
-        self.set_accels_for_action("win.increase-font-size", &["<ctrl>plus", "<ctrl>equal"]);
+        self.set_accels_for_action(
+            "win.increase-font-size",
+            &["<ctrl>plus", "<ctrl>equal", "<ctrl>KP_Add"],
+        );
         self.set_accels_for_action(
             "win.decrease-font-size",
-            &["<ctrl>minus", "<ctrl>underscore"],
+            &["<ctrl>minus", "<ctrl>underscore", "<ctrl>KP_Subtract"],
         );
-        self.set_accels_for_action("win.reset-font-size", &["<ctrl>0"]);
+        self.set_accels_for_action("win.reset-font-size", &["<ctrl>0", "<ctrl>KP_0"]);
         self.set_accels_for_action("win.increase-line-length", &["<ctrl>Up"]);
         self.set_accels_for_action("win.decrease-line-length", &["<ctrl>Down"]);
         self.set_accels_for_action("win.toggle-line-length-limit", &["<shift><ctrl>l"]);
