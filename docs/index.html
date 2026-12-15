@@ -3,47 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
   <title>Flash — Minimalist Rust GTK4 Ephemeral Editor with Flash Grenade Theme &amp; Vim Mode</title>
   <meta name="description" content="Fast, distraction-free ephemeral text editor built in Rust with GTK4, Libadwaita, and GtkSourceView 5. Features the grey &amp; milky-white Flash Grenade identity, 11 curated themes with live visual preview cards, toggleable Vim Mode (Ctrl+Alt+V), and native Windows, Linux &amp; macOS installers." />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
-      --bg-page: #f5f5f2;
-      --bg-surface: #ffffff;
-      --bg-soft: #edeef0;
-      --glass-bg: rgba(250, 249, 246, 0.84);
-      --glass-strong: rgba(255, 255, 255, 0.94);
-      --border-soft: rgba(82, 88, 100, 0.16);
-      --border-strong: rgba(82, 88, 100, 0.34);
-      --slate-900: #1e222a;
-      --slate-800: #2b313c;
-      --slate-700: #434b59;
-      --slate-600: #525864;
-      --slate-500: #6e7684;
-      --cyan-accent: #2d7d86;
-      --cyan-soft: rgba(45, 125, 134, 0.12);
-      --shadow-sm: 0 4px 16px rgba(30, 34, 42, 0.06);
-      --shadow-md: 0 14px 36px rgba(30, 34, 42, 0.09);
-      --shadow-lg: 0 24px 60px rgba(30, 34, 42, 0.12);
+      --bg-deep: #090b0e;
+      --bg-mid: #11151b;
+      --glass-bg: rgba(20, 24, 31, 0.78);
+      --glass-strong: rgba(26, 31, 40, 0.90);
+      --glass-border: rgba(232, 236, 242, 0.19);
+      --glass-border-bright: rgba(250, 249, 246, 0.48);
+      --milk-50: #faf9f6;
+      --milk-100: #eeede8;
+      --silver-200: #dde2ea;
+      --silver-300: #c7cfd9;
+      --silver-400: #9da6b5;
+      --steel-500: #6c7585;
+      --cyan-accent: #6ec8d0;
+      --text-main: #faf9f6;
+      --text-soft: #e6e9ef;
+      --text-muted: #a4adb9;
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.64);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-page);
-      color: var(--slate-900);
+      background-color: var(--bg-deep);
+      color: var(--text-main);
       font-family: "Inter", "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(105, 180, 188, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(82, 88, 100, 0.10), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(203, 210, 220, 0.28), transparent 52%),
-        linear-gradient(180deg, #faf9f6 0%, #f1f2f4 50%, #f8f7f3 100%);
+        radial-gradient(circle at 14% 12%, rgba(250, 249, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(110, 200, 208, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(148, 163, 184, 0.14), transparent 52%),
+        linear-gradient(180deg, #090b0e 0%, #10141b 48%, #080a0d 100%);
       background-attachment: fixed;
       line-height: 1.6;
       overflow-x: hidden;
@@ -55,27 +56,27 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(82, 88, 100, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(82, 88, 100, 0.045) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(rgba(250, 249, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 249, 246, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
       z-index: 0;
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Sticky Frosted Milky-White Navbar */
+    /* Sticky Frosted Obsidian & Milky-White Glass Navbar */
     .navbar-wrap {
       position: sticky;
-      top: 14px;
+      top: 16px;
       z-index: 100;
-      padding: 14px 24px 0;
-      max-width: 1180px;
+      padding: 16px 24px 0;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -84,39 +85,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 11px 20px;
-      background: rgba(250, 249, 246, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      background: rgba(15, 19, 25, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
       border-radius: 18px;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
-      color: var(--slate-900);
-      font-weight: 850;
+      color: var(--text-main);
+      font-weight: 800;
       font-size: 1.12rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     .brand img {
       width: 36px;
       height: 36px;
-      filter: drop-shadow(0 4px 10px rgba(30, 34, 42, 0.16));
+      border-radius: 9px;
+      filter: drop-shadow(0 0 12px rgba(250, 249, 246, 0.35));
     }
 
     .ver-pill {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--slate-700);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      padding: 2px 10px;
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.14);
+      border: 1px solid var(--glass-border-bright);
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
@@ -128,32 +130,32 @@
     }
 
     .nav-links a {
-      color: var(--slate-700);
+      color: var(--text-soft);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 600;
       transition: color 0.16s ease;
     }
 
-    .nav-links a:hover { color: var(--slate-900); }
+    .nav-links a:hover { color: #ffffff; }
 
     .nav-cta {
-      background: linear-gradient(135deg, #47505e, #2b313c);
-      color: #faf9f6 !important;
+      background: linear-gradient(135deg, #faf9f6, #d4dbe4);
+      color: #111419 !important;
       padding: 8px 16px;
       border-radius: 11px;
-      border: 1px solid rgba(30, 34, 42, 0.2);
-      font-weight: 700 !important;
-      box-shadow: 0 8px 20px rgba(43, 49, 60, 0.22);
+      border: 1px solid var(--glass-border-bright);
+      font-weight: 800 !important;
+      box-shadow: 0 8px 20px rgba(250, 249, 246, 0.18);
     }
 
     .nav-cta:hover {
-      background: linear-gradient(135deg, #525c6c, #1e222a);
+      background: linear-gradient(135deg, #ffffff, #e4e9f0);
     }
 
     /* Hero Stage */
     .hero {
-      padding: 44px 0 28px;
+      padding: 46px 0 32px;
     }
 
     .hero-card {
@@ -161,61 +163,60 @@
       grid-template-columns: 1.35fr 0.65fr;
       gap: 32px;
       align-items: center;
-      padding: 46px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(242, 243, 246, 0.90));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-soft);
+      padding: 44px;
+      background: linear-gradient(145deg, rgba(28, 33, 42, 0.88), rgba(13, 16, 22, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
       border-radius: 28px;
       box-shadow: var(--shadow-lg);
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cyan-accent);
-      background: var(--cyan-soft);
-      border: 1px solid rgba(45, 125, 134, 0.24);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.12);
+      border: 1px solid var(--glass-border-bright);
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-size: clamp(2.15rem, 4.2vw, 3.4rem);
       font-weight: 900;
-      line-height: 1.11;
-      letter-spacing: -0.03em;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       margin-bottom: 16px;
-      color: var(--slate-900);
+      color: #ffffff;
     }
 
     .hero h1 .accent {
-      background: linear-gradient(135deg, #4a5565 0%, #2d7d86 100%);
+      background: linear-gradient(135deg, #ffffff 10%, #faf9f6 52%, #aeb8c6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-sub {
-      color: var(--slate-700);
-      font-size: 1.04rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
       margin-bottom: 26px;
       max-width: 650px;
     }
 
-    .hero-sub strong { color: var(--slate-900); }
+    .hero-sub strong { color: var(--text-main); }
 
     .hero-sub code {
-      color: var(--slate-900);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.14);
       padding: 1px 6px;
       border-radius: 6px;
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.9em;
+      font-size: 0.92em;
     }
 
     .hero-actions {
@@ -232,34 +233,33 @@
       padding: 13px 24px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       text-decoration: none;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #4b5463, #2b313c);
-      color: #faf9f6;
-      border: 1px solid rgba(30, 34, 42, 0.25);
-      box-shadow: 0 12px 28px rgba(43, 49, 60, 0.26);
+      background: linear-gradient(135deg, #faf9f6, #d4dbe4);
+      color: #111419;
+      border: 1px solid var(--glass-border-bright);
+      box-shadow: 0 12px 28px rgba(250, 249, 246, 0.20);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(43, 49, 60, 0.34);
+      box-shadow: 0 16px 34px rgba(250, 249, 246, 0.28);
     }
 
     .btn-secondary {
-      background: #ffffff;
-      color: var(--slate-800);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      background: rgba(26, 31, 40, 0.78);
+      color: var(--text-soft);
+      border: 1px solid var(--glass-border);
     }
 
     .btn-secondary:hover {
       transform: translateY(-2px);
-      border-color: var(--slate-700);
-      color: var(--slate-900);
+      border-color: var(--glass-border-bright);
+      color: #ffffff;
     }
 
     .hero-badges {
@@ -270,10 +270,10 @@
 
     .badge {
       font-size: 0.81rem;
-      font-weight: 650;
-      color: var(--slate-700);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border-soft);
+      font-weight: 600;
+      color: var(--text-soft);
+      background: rgba(250, 249, 246, 0.08);
+      border: 1px solid rgba(232, 236, 242, 0.20);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -286,22 +286,22 @@
     }
 
     .logo-pedestal {
-      width: 228px;
-      height: 228px;
-      border-radius: 42px;
+      width: 224px;
+      height: 224px;
+      border-radius: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(145deg, #ffffff, #e9ecf0);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 52px rgba(43, 49, 60, 0.14), inset 0 1px 0 #ffffff;
+      background: radial-gradient(circle at 30% 25%, rgba(250, 249, 246, 0.22), rgba(16, 20, 27, 0.88));
+      border: 1px solid var(--glass-border-bright);
+      box-shadow: 0 24px 64px rgba(250, 249, 246, 0.14), inset 0 1px 0 rgba(250, 249, 246, 0.26);
       animation: floatLogo 4.6s ease-in-out infinite;
     }
 
     .logo-pedestal img {
-      width: 174px;
-      height: 174px;
-      filter: drop-shadow(0 14px 22px rgba(30, 34, 42, 0.22));
+      width: 172px;
+      height: 172px;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
     }
 
     @keyframes floatLogo {
@@ -311,7 +311,7 @@
 
     .platform-mini {
       font-size: 0.82rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
       font-weight: 600;
       text-align: center;
     }
@@ -321,49 +321,52 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
-      margin: 20px 0 8px;
+      margin: 22px 0 8px;
     }
 
     .metric-card {
-      background: var(--glass-strong);
-      border: 1px solid var(--border-soft);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
       border-radius: 18px;
       padding: 18px 20px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
     }
 
     .metric-val {
-      font-size: 1.62rem;
+      font-size: 1.65rem;
       font-weight: 900;
-      color: var(--slate-900);
-      letter-spacing: -0.025em;
+      color: var(--milk-50);
+      letter-spacing: -0.02em;
     }
 
     .metric-lbl {
       font-size: 0.84rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
       font-weight: 600;
       margin-top: 2px;
     }
 
     /* Sections */
-    section { padding: 46px 0 14px; }
+    section {
+      padding: 46px 0 16px;
+    }
 
-    .section-head { margin-bottom: 24px; }
+    .section-head {
+      margin-bottom: 24px;
+    }
 
     .section-head h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
       font-weight: 850;
-      letter-spacing: -0.025em;
-      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      color: #ffffff;
       margin-bottom: 8px;
     }
 
     .section-head p {
-      color: var(--slate-600);
+      color: var(--text-muted);
       max-width: 780px;
-      font-size: 0.98rem;
+      font-size: 0.99rem;
     }
 
     /* Download Cards */
@@ -379,18 +382,18 @@
       justify-content: space-between;
       gap: 20px;
       padding: 28px;
-      background: var(--glass-strong);
+      background: var(--glass-bg);
       backdrop-filter: blur(18px);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--glass-border);
       border-radius: 22px;
-      box-shadow: var(--shadow-md);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-lg);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .dl-card.recommended {
-      border-color: var(--slate-600);
-      background: linear-gradient(155deg, #ffffff, #eef0f4);
-      box-shadow: 0 22px 54px rgba(43, 49, 60, 0.14);
+      border-color: var(--glass-border-bright);
+      background: linear-gradient(155deg, rgba(38, 44, 56, 0.88), rgba(16, 20, 27, 0.94));
+      box-shadow: 0 24px 64px rgba(250, 249, 246, 0.12);
     }
 
     .dl-card:hover { transform: translateY(-3px); }
@@ -401,9 +404,9 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cyan-accent);
-      background: var(--cyan-soft);
-      border: 1px solid rgba(45, 125, 134, 0.24);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.12);
+      border: 1px solid rgba(250, 249, 246, 0.28);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -411,25 +414,24 @@
 
     .dl-card h3 {
       font-size: 1.28rem;
-      font-weight: 850;
+      font-weight: 800;
       margin-bottom: 8px;
-      color: var(--slate-900);
+      color: #ffffff;
     }
 
     .dl-card p {
-      color: var(--slate-600);
+      color: var(--text-muted);
       font-size: 0.93rem;
       margin-bottom: 14px;
     }
 
     .dl-card code {
-      color: var(--slate-900);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.13);
       padding: 1px 5px;
       border-radius: 5px;
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.87em;
+      font-size: 0.88em;
     }
 
     .dl-list {
@@ -437,12 +439,12 @@
       display: grid;
       gap: 7px;
       font-size: 0.89rem;
-      color: var(--slate-700);
+      color: var(--text-soft);
     }
 
     .dl-list li::before {
-      content: "▸ ";
-      color: var(--cyan-accent);
+      content: "✦ ";
+      color: var(--silver-300);
       font-weight: 800;
     }
 
@@ -452,56 +454,87 @@
       padding: 13px 18px;
       border-radius: 13px;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       text-decoration: none;
-      color: #faf9f6;
-      background: linear-gradient(135deg, #4b5463, #2b313c);
-      border: 1px solid rgba(30, 34, 42, 0.2);
-      box-shadow: 0 10px 24px rgba(43, 49, 60, 0.22);
+      color: #111419;
+      background: linear-gradient(135deg, #faf9f6, #d4dbe4);
+      border: 1px solid var(--glass-border-bright);
+      box-shadow: 0 10px 24px rgba(250, 249, 246, 0.16);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
-    .dl-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .dl-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     .dl-btn-alt {
-      color: var(--slate-800);
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      background: rgba(28, 33, 42, 0.84);
+      border: 1px solid var(--glass-border);
       box-shadow: none;
     }
 
-    .dl-btn-alt:hover { border-color: var(--slate-800); color: var(--slate-900); }
+    .dl-btn-alt:hover { border-color: var(--glass-border-bright); color: #ffffff; }
 
     .code-mini {
       margin-top: 10px;
       padding: 9px 12px;
       border-radius: 10px;
-      background: #1e222a;
-      border: 1px solid rgba(82, 88, 100, 0.22);
+      background: rgba(9, 11, 15, 0.86);
+      border: 1px solid rgba(232, 236, 242, 0.16);
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.79rem;
-      color: #e6ecf5;
+      font-size: 0.8rem;
+      color: var(--silver-200);
       overflow-x: auto;
       white-space: nowrap;
     }
 
-    /* Interactive 11-Theme Studio (Matching Flash Preferences StyleSchemePreview Grid) */
+    /* Interactive Theme Studio */
     .studio-wrap {
-      background: var(--glass-strong);
+      background: var(--glass-bg);
       backdrop-filter: blur(18px);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--glass-border);
       border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .theme-btn {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(16, 20, 27, 0.78);
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--glass-border-bright);
+      color: #ffffff;
+    }
+
+    .theme-btn.active {
+      background: linear-gradient(135deg, #faf9f6, #d4dbe4);
+      color: #111419;
+      border-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(250, 249, 246, 0.20);
     }
 
     .mock-window {
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 18px 44px rgba(30, 34, 42, 0.16);
+      border: 1px solid var(--glass-border-bright);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
       transition: all 0.22s ease;
-      margin-bottom: 22px;
     }
 
     .mock-titlebar {
@@ -509,7 +542,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       transition: all 0.22s ease;
     }
@@ -520,16 +553,17 @@
       gap: 10px;
     }
 
-    .mock-title-left img { width: 18px; height: 18px; }
+    .mock-title-left img { width: 18px; height: 18px; border-radius: 4px; }
 
     .mock-dots { display: flex; gap: 7px; }
-    .mock-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; opacity: 0.75; }
+    .mock-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
 
     .mock-editor {
       padding: 16px 18px;
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       line-height: 1.68;
+      min-height: 235px;
       transition: all 0.22s ease;
     }
 
@@ -540,7 +574,7 @@
       border-radius: 5px;
     }
 
-    .ln { opacity: 0.48; user-select: none; }
+    .ln { opacity: 0.45; user-select: none; }
 
     .mock-statusbar {
       display: flex;
@@ -550,7 +584,7 @@
       padding: 8px 14px;
       font-size: 0.79rem;
       font-family: "Cascadia Code", "Consolas", monospace;
-      border-top: 1px solid rgba(128, 136, 150, 0.22);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
       flex-wrap: wrap;
     }
 
@@ -563,130 +597,66 @@
     .mock-vim-btn {
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 7px;
+      padding: 2px 10px;
+      border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
       color: inherit;
       transition: all 0.15s ease;
     }
 
-    /* Visual Theme Preview Cards (4-column grid matching Preferences) */
-    .scheme-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 12px;
-    }
-
-    .scheme-card {
-      cursor: pointer;
-      position: relative;
-      border-radius: 13px;
-      padding: 11px 12px 10px;
-      border: 2px solid transparent;
-      text-align: left;
-      font-family: inherit;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(82, 88, 100, 0.18);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .scheme-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(30, 34, 42, 0.14), 0 0 0 1px rgba(82, 88, 100, 0.30);
-    }
-
-    .scheme-card.active {
-      border-color: var(--cyan-accent);
-      box-shadow: 0 0 0 2px rgba(45, 125, 134, 0.24), 0 8px 20px rgba(30, 34, 42, 0.14);
-    }
-
-    .scheme-check {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: var(--cyan-accent);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .scheme-card.active .scheme-check { display: flex; }
-
-    .scheme-bars {
+    .preset-strip {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-      padding-right: 16px;
-    }
-
-    .scheme-bar-row {
-      display: flex;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-    }
-
-    .scheme-seg {
-      height: 5px;
-      border-radius: 999px;
-    }
-
-    .scheme-name {
+      margin-top: 16px;
       font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      color: var(--text-muted);
     }
 
-    /* Showcase Card */
-    .showcase-single {
-      background: var(--glass-strong);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
+    .preset-strip span:not(:first-child) {
+      background: rgba(250, 249, 246, 0.08);
+      border: 1px solid rgba(232, 236, 242, 0.18);
+      color: var(--text-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Showcase Cards */
+    .cards-2 {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 22px;
     }
 
-    .showcase-single img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-lg);
-      display: block;
     }
 
-    .showcase-single h3 {
-      font-size: 1.35rem;
-      font-weight: 850;
-      margin-bottom: 10px;
-      color: var(--slate-900);
-    }
-
-    .showcase-single p {
-      color: var(--slate-600);
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-
-    .showcase-single code {
-      color: var(--slate-900);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      padding: 1px 6px;
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #ffffff; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
+    .card code {
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.14);
+      padding: 1px 5px;
       border-radius: 5px;
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.88em;
+    }
+    .shot img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      margin-top: 14px;
+      display: block;
     }
 
     /* Feature Grid */
@@ -697,23 +667,22 @@
     }
 
     .feat-card {
-      background: var(--glass-strong);
-      border: 1px solid var(--border-soft);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: var(--shadow-sm);
     }
 
-    .feat-icon { font-size: 1.45rem; margin-bottom: 10px; }
-    .feat-card h3 { font-size: 1.08rem; color: var(--slate-900); margin-bottom: 8px; font-weight: 800; }
-    .feat-card p { color: var(--slate-600); font-size: 0.92rem; }
+    .feat-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 1.1rem; color: #ffffff; margin-bottom: 8px; }
+    .feat-card p { color: var(--text-muted); font-size: 0.92rem; }
     .feat-card code {
-      color: var(--slate-900);
-      background: var(--bg-soft);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.14);
       padding: 1px 5px;
       border-radius: 5px;
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.88em;
     }
 
     /* Shortcuts Grid */
@@ -728,22 +697,21 @@
       align-items: center;
       justify-content: space-between;
       padding: 13px 16px;
-      background: var(--glass-strong);
-      border: 1px solid var(--border-soft);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
       border-radius: 14px;
-      font-size: 0.89rem;
-      color: var(--slate-800);
-      font-weight: 650;
-      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      font-weight: 600;
     }
 
     kbd {
       font-family: "Cascadia Code", "Consolas", monospace;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 700;
-      color: var(--slate-900);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
+      color: var(--milk-50);
+      background: rgba(250, 249, 246, 0.14);
+      border: 1px solid var(--glass-border-bright);
       padding: 3px 9px;
       border-radius: 8px;
     }
@@ -754,25 +722,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 34px 0 44px;
-      margin-top: 34px;
-      border-top: 1px solid var(--border-soft);
-      color: var(--slate-500);
+      padding: 34px 0 42px;
+      margin-top: 32px;
+      border-top: 1px solid rgba(250, 249, 246, 0.14);
+      color: var(--text-muted);
       font-size: 0.9rem;
     }
 
     footer a {
-      color: var(--slate-800);
+      color: var(--silver-200);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
     }
 
-    footer a:hover { color: var(--cyan-accent); }
+    footer a:hover { color: #ffffff; }
 
     @media (max-width: 860px) {
-      .hero-card, .showcase-single { grid-template-columns: 1fr; padding: 28px; }
-      .hero-card { text-align: center; }
+      .hero-card { grid-template-columns: 1fr; padding: 28px; text-align: center; }
       .hero-actions, .hero-badges { justify-content: center; }
+      .cards-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -787,7 +755,7 @@
       <div class="nav-links">
         <a href="#downloads">Download</a>
         <a href="#theme-studio">11 Themes</a>
-        <a href="#installer">Setup Wizard</a>
+        <a href="#showcase">Showcase</a>
         <a href="#features">Features</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="https://github.com/Zanwer-T/Flash/releases/latest" id="nav-repo-link" class="nav-cta">GitHub Release</a>
@@ -800,32 +768,32 @@
     <section class="hero">
       <div class="hero-card">
         <div>
-          <div class="eyebrow">Pure Rust • GTK4 &amp; Libadwaita • Ephemeral Editor</div>
+          <div class="eyebrow">100% Pure Rust • GTK4 &amp; Libadwaita • Ephemeral Editor</div>
           <h1>Focus in a <span class="accent">Flash.</span> Zero Clutter.</h1>
           <p class="hero-sub">
-            <strong>Flash 1.0</strong> is a minimalist, ultra-fast ephemeral text editor built in <strong>Rust</strong> with GTK4, Libadwaita, and GtkSourceView 5. Designed around a clean <strong>grey &amp; milky-white Flash Grenade identity</strong>, it pairs a distraction-free draggable canvas with <strong>11 curated themes</strong> (visual preview cards in Preferences), <strong>1-click toggleable Vim Mode</strong> (<code>Ctrl+Alt+V</code>), spellcheck, smart lists, and standalone Windows, Linux &amp; macOS installers.
+            <strong>Flash 1.0</strong> is a minimalist, ultra-fast ephemeral text editor built in <strong>Rust</strong> with GTK4, Libadwaita, and GtkSourceView 5. Designed around a clean <strong>grey &amp; milky-white Flash Grenade identity</strong>, it pairs a distraction-free draggable canvas with <strong>11 curated themes</strong> (visual preview cards in Preferences), <strong>1-click toggleable Vim Mode</strong> (<code>Ctrl+Alt+V</code>), inline spellcheck, smart lists, and standalone Windows, Linux &amp; macOS installers.
           </p>
           <div class="hero-actions">
             <a href="https://github.com/Zanwer-T/Flash/releases/latest/download/Flash-Setup.exe" id="hero-primary-dl" class="btn-primary asset-link" data-asset="Flash-Setup.exe">
-              <span>⬇ Download Windows Setup (v1.0.0)</span>
+              <span>⬇ Download Windows Installer (v1.0.0)</span>
             </a>
             <a href="https://github.com/Zanwer-T/Flash" id="hero-source-link" class="btn-secondary">
               <span>View Rust Source on GitHub</span>
             </a>
           </div>
           <div class="hero-badges">
-            <span class="badge">🦀 Rust + GTK4 / Libadwaita</span>
-            <span class="badge">🎨 Flash Grenade + Top 10 Themes</span>
+            <span class="badge">🦀 Pure Rust + GTK4 / Libadwaita</span>
             <span class="badge">⌨️ Toggleable Vim Mode (Ctrl+Alt+V)</span>
-            <span class="badge">🪟 Windows 11 Acrylic Setup Wizard</span>
-            <span class="badge">📦 GNU GPL-3.0+</span>
+            <span class="badge">🎨 Flash Grenade + Top 10 Themes</span>
+            <span class="badge">🪟 Windows 11 DWM Acrylic Setup</span>
+            <span class="badge">🖥️ Windows • Linux • macOS</span>
           </div>
         </div>
         <div class="hero-logo-stage">
           <div class="logo-pedestal">
             <img src="logo.svg" alt="Flash M84 Shredded Paper Icon" />
           </div>
-          <div class="platform-mini">Free &amp; Open Source • Based on GNOME Buffer</div>
+          <div class="platform-mini">Free &amp; Open Source • GNU GPL-3.0+</div>
         </div>
       </div>
 
@@ -836,7 +804,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-val">11 Themes</div>
-          <div class="metric-lbl">Flash Grenade + Top 10 with live preview cards</div>
+          <div class="metric-lbl">Flash Grenade + Top 10 visual preview cards</div>
         </div>
         <div class="metric-card">
           <div class="metric-val">Vim Mode</div>
@@ -853,19 +821,19 @@
     <section id="downloads">
       <div class="section-head">
         <h2>Download Flash v1.0.0 (Windows, Linux &amp; macOS)</h2>
-        <p>Every platform ships with the grey &amp; milky-white Flash Grenade identity, 11 full-syntax themes with visual Preferences cards, toggleable Vim Mode, and dedicated uninstallers.</p>
+        <p>Every platform ships with the grey &amp; milky-white <strong>Flash Grenade</strong> identity, all 11 full-syntax themes with live visual Preferences cards, toggleable Vim Mode, and clean uninstallers.</p>
       </div>
       <div class="dl-grid">
         <div class="dl-card recommended" id="card-windows">
           <div>
             <span class="os-tag">Windows 10 / 11 • x64 • Standalone</span>
             <h3>Windows 10/11 Setup (.exe DWM Desktop Acrylic)</h3>
-            <p>Single-file grey &amp; milky-white WPF + Windows 11 Light DWM Acrylic Setup Wizard (<code>Flash-Setup.exe</code>) + dedicated <code>Uninstall-Flash.exe</code>. Bundles <code>flash.exe</code> and all 69 runtime DLLs with LZX:21 compression.</p>
+            <p>Single-file grey &amp; milky-white WPF + Windows 11 DWM Desktop Acrylic Setup Wizard (<code>Flash-Setup.exe</code>) + dedicated <code>Uninstall-Flash.exe</code>. Bundles <code>flash.exe</code> and all 69 runtime DLLs via LZX:21 compression.</p>
             <ul class="dl-list">
               <li>Zero external dependencies — runs completely standalone outside MSYS2</li>
               <li>Current User or All Users scope, optional PATH &amp; file associations</li>
               <li>Crisp M84 shredded-paper taskbar icon, Start Menu &amp; Desktop shortcuts</li>
-              <li>Full unattended silent CLI installer &amp; clean uninstaller</li>
+              <li>Full unattended silent CLI installer &amp; clean Apps &amp; Features uninstaller</li>
             </ul>
           </div>
           <div>
@@ -878,9 +846,9 @@
           <div>
             <span class="os-tag">Linux • x86_64 / arm64 • GUI / .deb / .rpm</span>
             <h3>Linux Installer (.run, GUI / .deb / .rpm)</h3>
-            <p>Self-extracting grey &amp; milky-white Graphical Setup Wizard (<code>Flash-Linux-Installer.run</code>) with rootless <code>~/.local</code> install, <code>flash-uninstall</code>, and built-in native <code>.deb</code> &amp; <code>.rpm</code> packaging.</p>
+            <p>Self-extracting grey &amp; milky-white Graphical Setup Wizard (<code>Flash-Linux-Installer.run</code>) with rootless <code>~/.local</code> install, <code>flash-uninstall</code>, and native <code>.deb</code> &amp; <code>.rpm</code> package building.</p>
             <ul class="dl-list">
-              <li>Graphical installer wizard + headless <code>--silent</code> CLI mode</li>
+              <li>Graphical GTK installer wizard + headless <code>--silent</code> CLI mode</li>
               <li>Generates native Ubuntu/Debian <code>.deb</code> &amp; Fedora/RHEL <code>.rpm</code> packages</li>
               <li>Installs scalable SVG hicolor icons, desktop entry &amp; GSettings schema</li>
               <li>Clean one-command uninstallation via <code>flash-uninstall</code></li>
@@ -896,7 +864,7 @@
           <div>
             <span class="os-tag">macOS 12+ • Apple Silicon &amp; Intel</span>
             <h3>macOS Installer (.command, .app / .pkg / .dmg)</h3>
-            <p>Finder double-clickable grey &amp; milky-white Setup Wizard (<code>Flash-macOS-Installer.command</code>) supporting Apple Silicon &amp; Intel with native <code>Flash.app</code>, <code>.pkg</code>, and <code>.dmg</code> creation.</p>
+            <p>Finder double-clickable grey &amp; milky-white Setup Wizard (<code>Flash-macOS-Installer.command</code>) supporting Apple Silicon &amp; Intel with native <code>Flash.app</code>, <code>.pkg</code>, and <code>.dmg</code> packaging.</p>
             <ul class="dl-list">
               <li>Double-click directly in Finder or run from Terminal</li>
               <li>Builds Retina <code>Flash.app</code> bundle with M84 shredded-paper <code>.icns</code></li>
@@ -914,12 +882,12 @@
           <div>
             <span class="os-tag">All Platforms • Cargo • GPL-3.0+</span>
             <h3>Build from Rust Source</h3>
-            <p>Compile straight from source with standard <code>cargo</code> against GTK4, Libadwaita, GtkSourceView 5, libspelling, and <code>blueprint-compiler</code> on Windows (MSYS2), Linux, or macOS.</p>
+            <p>Compile directly with standard <code>cargo</code> against GTK4, Libadwaita, GtkSourceView 5, libspelling, and <code>blueprint-compiler</code> on Windows (MSYS2), Linux, or macOS.</p>
             <ul class="dl-list">
               <li>Clean Rust codebase with compiled Blueprint UI &amp; GResource bundle</li>
               <li>All 11 full-syntax GtkSourceView 5 XML themes in <code>data/gtksourceview-5/styles/</code></li>
               <li>Reproducible multi-platform packaging scripts under <code>installer/</code></li>
-              <li>GitHub Actions workflow builds all three platforms automatically</li>
+              <li>Automated GitHub Actions workflow targeting Windows, Linux &amp; macOS</li>
             </ul>
           </div>
           <div>
@@ -930,86 +898,120 @@
       </div>
     </section>
 
-    <!-- Interactive 11-Theme & Vim Mode Studio -->
+    <!-- Interactive Live 11-Theme & Vim Mode Studio -->
     <section id="theme-studio">
       <div class="section-head">
-        <h2>Interactive 11-Theme &amp; Vim Mode Studio</h2>
-        <p>Preview Flash's new <strong>Preferences visual theme grid</strong> right here. Click any of the 11 theme cards—or click the live <strong>VIM</strong> toggle pill in the bottom bar—to test instant window recoloring and modal Vim status.</p>
+        <h2>Interactive Theme &amp; Vim Mode Preview</h2>
+        <p>Click any built-in theme below—or click the live <strong>VIM</strong> pill in the status bar—to preview Flash's instant window recoloring, full-syntax palettes, and modal Vim status bar.</p>
       </div>
       <div class="studio-wrap">
+        <div class="theme-pills" id="theme-pills">
+          <button class="theme-btn active" data-theme="flash-grenade">Flash Grenade</button>
+          <button class="theme-btn" data-theme="one-dark-pro">One Dark Pro</button>
+          <button class="theme-btn" data-theme="dracula">Dracula</button>
+          <button class="theme-btn" data-theme="tokyo-night">Tokyo Night</button>
+          <button class="theme-btn" data-theme="catppuccin-mocha">Catppuccin Mocha</button>
+          <button class="theme-btn" data-theme="github-light">GitHub Light</button>
+          <button class="theme-btn" data-theme="github-dark">GitHub Dark</button>
+          <button class="theme-btn" data-theme="gruvbox-dark">Gruvbox Dark</button>
+          <button class="theme-btn" data-theme="nord">Nord</button>
+          <button class="theme-btn" data-theme="monokai-pro">Monokai Pro</button>
+          <button class="theme-btn" data-theme="solarized-dark">Solarized Dark</button>
+        </div>
+
         <div class="mock-window" id="mock-win">
           <div class="mock-titlebar" id="mock-tb">
             <div class="mock-title-left">
               <img src="logo.svg" alt="" />
-              <span id="mock-title-text">Flash — Theme: Flash Grenade</span>
+              <span id="mock-title-text">scratchpad.md — Flash 1.0 (Theme: Flash Grenade)</span>
             </div>
             <div class="mock-dots">
+              <span style="background:#cbd5e1;"></span>
               <span style="background:#94a3b8;"></span>
               <span style="background:#64748b;"></span>
-              <span style="background:#475569;"></span>
             </div>
           </div>
           <div class="mock-editor" id="mock-ed">
-            <div class="code-line"><span class="ln">1</span><span><span class="hd"># Markdown</span></span></div>
-            <div class="code-line"><span class="ln">2</span><span> <span class="kw">1.</span> Numbered Lists</span></div>
-            <div class="code-line"><span class="ln">3</span><span> <span class="kw">*</span> Unnumbered and <span class="fn">[Links]</span>(<span class="lk">https://zanwer-t.github.io/Flash</span>)</span></div>
-            <div class="code-line" id="mock-hl"><span class="ln">4</span><span> <span class="kw">*</span> <span class="str">`Preformatted Text`</span> — <span class="cm">instant focus, zero clutter</span></span></div>
-            <div class="code-line"><span class="ln">5</span><span> <span class="kw">*</span> <span class="tp">_Emphasis_</span> or <span class="tp">*Emphasis*</span> <span class="cn">**Combined**</span></span></div>
-            <div class="code-line"><span class="ln">6</span><span><span class="kw">&gt;</span> Block quotes too!</span></div>
+            <div class="code-line"><span class="ln">1</span><span><span class="hd"># Flash 1.0 — Ephemeral Scratchpad</span></span></div>
+            <div class="code-line"><span class="ln">2</span><span><span class="cm">// Zero clutter, instant launch, milky-white focus</span></span></div>
+            <div class="code-line"><span class="ln">3</span><span></span></div>
+            <div class="code-line" id="mock-hl"><span class="ln">4</span><span><span class="kw">1.</span> Drag anywhere along the top bar to reposition</span></div>
+            <div class="code-line"><span class="ln">5</span><span><span class="kw">2.</span> Switch between <span class="str">`Flash Grenade`</span> &amp; Top 10 themes in <span class="fn">Preferences</span></span></div>
+            <div class="code-line"><span class="ln">6</span><span><span class="kw">3.</span> Toggle modal Vim anytime with <span class="cn">**Ctrl+Alt+V**</span></span></div>
+            <div class="code-line"><span class="ln">7</span><span></span></div>
+            <div class="code-line"><span class="ln">8</span><span><span class="kw">fn</span> <span class="fn">draft_note</span>(title: &amp;<span class="tp">str</span>) -&gt; <span class="tp">String</span> { <span class="str">"[FLASH] ready in ms"</span>.into() }</span></div>
           </div>
           <div class="mock-statusbar" id="mock-sb">
             <div class="mock-sb-left">
               <span id="mock-vim-mode" style="font-weight:800;">-- NORMAL --</span>
-              <span style="opacity:0.75;">Ctrl+Alt+V to toggle Vim • Ctrl+, for Preferences</span>
+              <span>Ln 4, Col 1</span>
+              <span style="opacity:0.72;">Ctrl+Alt+V to toggle Vim • Ctrl+, for Preferences</span>
             </div>
             <div class="mock-sb-right">
               <button class="mock-vim-btn" id="mock-vim-pill" title="Click to toggle Vim Mode preview">VIM</button>
+              <span>Markdown</span>
+              <span>LF</span>
               <span>UTF-8</span>
             </div>
           </div>
         </div>
 
-        <div class="scheme-grid" id="scheme-grid"></div>
+        <div class="preset-strip">
+          <span>All 11 Built-In Schemes Included:</span>
+          <span>Flash Grenade</span><span>One Dark Pro</span><span>Dracula</span>
+          <span>Tokyo Night</span><span>Catppuccin Mocha</span><span>GitHub Light</span>
+          <span>GitHub Dark</span><span>Gruvbox Dark</span><span>Nord</span>
+          <span>Monokai Pro</span><span>Solarized Dark</span>
+        </div>
       </div>
     </section>
 
-    <!-- Windows 11 Acrylic Installer Showcase -->
-    <section id="installer">
+    <!-- Visual Showcase -->
+    <section id="showcase">
       <div class="section-head">
-        <h2>Grey &amp; Milky-White Windows 11 Acrylic Setup Wizard</h2>
-        <p>Native single-file WPF + DWM Desktop Acrylic installer designed to match Flash's aesthetic from the very first click.</p>
+        <h2>Application Showcase</h2>
+        <p>From the signature grey &amp; milky-white editor canvas to modal Vim mode, visual Preferences theme cards, and the Windows 11 DWM Acrylic Setup Wizard.</p>
       </div>
-      <div class="showcase-single">
-        <div>
-          <h3>4-Step Glassy Setup &amp; Clean Uninstaller</h3>
-          <p><code>Flash-Setup.exe</code> bundles the Rust GTK4 binary, all 69 UCRT64 runtime DLLs, GSettings schemas, Hunspell spellcheck dictionaries, and all 11 syntax themes into a single 33.8&nbsp;MB LZX:21 executable.</p>
-          <ul class="dl-list">
-            <li>Light Windows 11 DWM Desktop Acrylic glass frame</li>
-            <li>Per-user or machine-wide installation with live disk space meter</li>
-            <li>Optional text file associations (<code>.txt</code>, <code>.md</code>, <code>.log</code>, <code>.ini</code>) &amp; PATH toggle</li>
-            <li>Includes matching glassy <code>Uninstall-Flash.exe</code> in Apps &amp; Features</li>
-          </ul>
+      <div class="cards-2">
+        <div class="card shot">
+          <h3>Flash Grenade Milky-White Canvas &amp; Draggable Top Bar</h3>
+          <p>Clean grey-and-milky-white workspace with full-width draggable headerbar, distraction-free typography, smart list continuation, and automatic emergency snapshots.</p>
+          <img src="showcase_light.png" alt="Flash Milky-White Flash Grenade Theme" />
         </div>
-        <img src="showcase_installer.png" alt="Flash Setup Windows 11 DWM Desktop Acrylic Wizard" />
+        <div class="card shot">
+          <h3>Dark Themes &amp; Toggleable Modal Vim Mode</h3>
+          <p>Native <code>GtkSourceVimIMContext</code> with Normal, Insert, Visual, and Ex commands (<code>:w</code>, <code>:q</code>, <code>:theme</code>) plus a floating bottom status pill and 1-click <strong>Exit Vim</strong>.</p>
+          <img src="showcase_dark.png" alt="Flash One Dark Pro Theme with Vim Mode Status Pill" />
+        </div>
+        <div class="card shot">
+          <h3>Visual Theme Picker in Preferences</h3>
+          <p>Live syntax-highlighted <code>GtkSourceView</code> Markdown preview card stacked directly over a 4-column <code>GtkSourceStyleSchemePreview</code> grid of all 11 built-in themes.</p>
+          <img src="showcase_preferences.png" alt="Flash Preferences Live Theme Preview Cards" />
+        </div>
+        <div class="card shot">
+          <h3>Grey &amp; Milky-White Windows 11 Acrylic Setup Wizard</h3>
+          <p>4-step Windows 11 DWM Desktop Acrylic installer (<code>Flash-Setup.exe</code>) + dedicated uninstaller with silent CLI flags, file associations, PATH registration, and zero missing DLLs.</p>
+          <img src="showcase_installer.png" alt="Flash Setup Windows 11 DWM Desktop Acrylic Wizard" />
+        </div>
       </div>
     </section>
 
     <!-- Features -->
     <section id="features">
       <div class="section-head">
-        <h2>Engineered for Speed &amp; Distraction-Free Writing</h2>
+        <h2>Engineered for Speed, Clarity &amp; Zero Bloat</h2>
         <p>Everything you need for instant scratchpad notes, code snippets, and focused drafting—nothing getting in your way.</p>
       </div>
       <div class="feat-grid">
         <div class="feat-card">
           <div class="feat-icon">🎨</div>
-          <h3>Visual Theme Picker in Preferences</h3>
+          <h3>Visual Theme Studio in Preferences</h3>
           <p>Live syntax-highlighted Markdown preview card above a 4-column <code>GtkSourceStyleSchemePreview</code> grid featuring <strong>Flash Grenade</strong> plus the top 10 developer themes.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">⌨️</div>
           <h3>Easy On/Off Vim Mode</h3>
-          <p>Native <code>GtkSourceVimIMContext</code> with Normal, Insert, Visual, and Ex commands (<code>:w</code>, <code>:q</code>, <code>:theme</code>). Toggle anytime with <code>Ctrl+Alt+V</code>, Preferences, menu, or the bottom <strong>Exit Vim</strong> pill.</p>
+          <p>Toggle native <code>GtkSourceVimIMContext</code> anytime via <code>Ctrl+Alt+V</code>, Preferences, menu popover, or the bottom <strong>Exit Vim</strong> pill. Supports Normal, Insert, Visual, and Ex commands.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">🪟</div>
@@ -1018,13 +1020,13 @@
         </div>
         <div class="feat-card">
           <div class="feat-icon">📝</div>
-          <h3>Smart Lists &amp; Spellcheck</h3>
-          <p>Automatic continuation for bullet and numbered lists, live inline Hunspell spellchecking, customizable monospace/proportional typography, and tunable line length.</p>
+          <h3>Smart Lists &amp; Inline Spellcheck</h3>
+          <p>Automatic continuation for bullet and numbered lists, live inline Hunspell spellchecking, customizable monospace/proportional fonts, and tunable line length.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">🛡️</div>
           <h3>Emergency Recovery Snapshots</h3>
-          <p>Ephemeral buffers stay lightweight with zero save-prompt friction, while optional automatic recovery snapshots preserve your last 10 closed buffers safely.</p>
+          <p>Ephemeral buffers stay lightweight with zero save-prompt friction, while optional automatic recovery snapshots safely keep your last 10 closed buffers.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">🚀</div>
@@ -1038,7 +1040,7 @@
     <section id="shortcuts">
       <div class="section-head">
         <h2>Essential Keyboard Shortcuts</h2>
-        <p>Fast muscle-memory controls built for keyboard-first ephemeral writing.</p>
+        <p>Fast muscle-memory controls across editing, navigation, themes, and modal Vim toggling.</p>
       </div>
       <div class="kbd-grid">
         <div class="kbd-card"><span>Toggle Vim Mode</span><kbd>Ctrl + Alt + V</kbd></div>
@@ -1094,7 +1096,7 @@
         if (file) el.href = repoUrl + "/releases/latest/download/" + file;
       });
 
-      // Highlight matching OS download card & Hero CTA automatically
+      // Highlight the matching OS download card & update Hero CTA automatically
       var ua = (navigator.userAgent || "").toLowerCase();
       var heroDl = document.getElementById("hero-primary-dl");
       var cardWin = document.getElementById("card-windows");
@@ -1105,56 +1107,33 @@
         if (cardMac) cardMac.classList.add("recommended");
         if (heroDl) {
           heroDl.href = repoUrl + "/releases/latest/download/Flash-macOS-Installer.command";
-          heroDl.innerHTML = "<span>⬇ Download macOS Installer (.command • v1.0.0)</span>";
+          heroDl.innerHTML = "<span>⬇ Download for macOS (.command • v1.0.0)</span>";
         }
       } else if (ua.indexOf("linux") !== -1 && ua.indexOf("android") === -1) {
         if (cardWin) cardWin.classList.remove("recommended");
         if (cardLin) cardLin.classList.add("recommended");
         if (heroDl) {
           heroDl.href = repoUrl + "/releases/latest/download/Flash-Linux-Installer.run";
-          heroDl.innerHTML = "<span>⬇ Download Linux Installer (.run • v1.0.0)</span>";
+          heroDl.innerHTML = "<span>⬇ Download for Linux (.run • v1.0.0)</span>";
         }
       }
 
-      var themes = [
-        { id: "flash-grenade",    name: "Flash Grenade",    bg: "#FAF9F6", tb: "#EDEEF0", fg: "#272A30", hl: "#EFF1F4", bdr: "#CFD4DC", acc: "#525864", kw: "#3B4252", str: "#2B7A78", fn: "#465162", tp: "#5C6675", cn: "#6E5A3E", lk: "#2D6F7A", cm: "#7B828E" },
-        { id: "one-dark-pro",     name: "One Dark Pro",     bg: "#282C34", tb: "#21252B", fg: "#ABB2BF", hl: "#2C313C", bdr: "#363B46", acc: "#61AFEF", kw: "#C678DD", str: "#98C379", fn: "#61AFEF", tp: "#E5C07B", cn: "#D19A66", lk: "#56B6C2", cm: "#5C6370" },
-        { id: "dracula",          name: "Dracula",          bg: "#282A36", tb: "#21222C", fg: "#F8F8F2", hl: "#343746", bdr: "#383B4B", acc: "#BD93F9", kw: "#FF79C6", str: "#F1FA8C", fn: "#50FA7B", tp: "#8BE9FD", cn: "#BD93F9", lk: "#8BE9FD", cm: "#6272A4" },
-        { id: "tokyo-night",      name: "Tokyo Night",      bg: "#1A1B26", tb: "#16161E", fg: "#C0CAF5", hl: "#24283B", bdr: "#292E42", acc: "#7AA2F7", kw: "#BB9AF7", str: "#9ECE6A", fn: "#7AA2F7", tp: "#2AC3DE", cn: "#FF9E64", lk: "#7DCFFF", cm: "#565F89" },
-        { id: "catppuccin-mocha", name: "Catppuccin Mocha", bg: "#1E1E2E", tb: "#181825", fg: "#CDD6F4", hl: "#2A2B3D", bdr: "#313244", acc: "#CBA6F7", kw: "#CBA6F7", str: "#A6E3A1", fn: "#89B4FA", tp: "#F9E2AF", cn: "#FAB387", lk: "#94E2D5", cm: "#6C7086" },
-        { id: "github-light",     name: "GitHub Light",     bg: "#FFFFFF", tb: "#F6F8FA", fg: "#24292F", hl: "#F3F6FA", bdr: "#D0D7DE", acc: "#0969DA", kw: "#CF222E", str: "#0A3069", fn: "#8250DF", tp: "#953800", cn: "#0550AE", lk: "#0969DA", cm: "#6E7781" },
-        { id: "github-dark",      name: "GitHub Dark",      bg: "#0D1117", tb: "#161B22", fg: "#E6EDF3", hl: "#161B22", bdr: "#30363D", acc: "#58A6FF", kw: "#FF7B72", str: "#A5D6FF", fn: "#D2A8FF", tp: "#FFA657", cn: "#79C0FF", lk: "#58A6FF", cm: "#8B949E" },
-        { id: "gruvbox-dark",     name: "Gruvbox Dark",     bg: "#282828", tb: "#1D2021", fg: "#EBDBB2", hl: "#32302F", bdr: "#3C3836", acc: "#FABD2F", kw: "#FB4934", str: "#B8BB26", fn: "#FABD2F", tp: "#83A598", cn: "#D3869B", lk: "#8EC07C", cm: "#928374" },
-        { id: "nord",             name: "Nord",             bg: "#2E3440", tb: "#272C36", fg: "#ECEFF4", hl: "#3B4252", bdr: "#3B4252", acc: "#88C0D0", kw: "#81A1C1", str: "#A3BE8C", fn: "#88C0D0", tp: "#8FBCBB", cn: "#B48EAD", lk: "#88C0D0", cm: "#616E88" },
-        { id: "monokai-pro",      name: "Monokai Pro",      bg: "#2D2A2E", tb: "#221F22", fg: "#FCFCFA", hl: "#383539", bdr: "#403E41", acc: "#FFD866", kw: "#FF6188", str: "#FFD866", fn: "#A9DC76", tp: "#78DCE8", cn: "#AB9DF2", lk: "#78DCE8", cm: "#727072" },
-        { id: "solarized-dark",   name: "Solarized Dark",   bg: "#002B36", tb: "#073642", fg: "#93A1A1", hl: "#073642", bdr: "#154652", acc: "#268BD2", kw: "#859900", str: "#2AA198", fn: "#268BD2", tp: "#B58900", cn: "#CB4B16", lk: "#268BD2", cm: "#586E75" }
-      ];
+      var presets = {
+        "flash-grenade":    { name: "Flash Grenade",    tbBg: "#edeef0", tbFg: "#272a30", border: "#cfd4dc", edBg: "#faf9f6", edFg: "#272a30", hl: "#eff1f4", kw: "#3b4252", fn: "#465162", str: "#2b7a78", tp: "#5c6675", cn: "#6e5a3e", cm: "#7b828e", accent: "#525864" },
+        "one-dark-pro":     { name: "One Dark Pro",     tbBg: "#21252b", tbFg: "#abb2bf", border: "#61afef", edBg: "#282c34", edFg: "#abb2bf", hl: "#2c313c", kw: "#c678dd", fn: "#61afef", str: "#98c379", tp: "#e5c07b", cn: "#d19a66", cm: "#5c6370", accent: "#61afef" },
+        "dracula":          { name: "Dracula",          tbBg: "#21222c", tbFg: "#f8f8f2", border: "#bd93f9", edBg: "#282a36", edFg: "#f8f8f2", hl: "#343746", kw: "#ff79c6", fn: "#50fa7b", str: "#f1fa8c", tp: "#8be9fd", cn: "#bd93f9", cm: "#6272a4", accent: "#bd93f9" },
+        "tokyo-night":      { name: "Tokyo Night",      tbBg: "#16161e", tbFg: "#c0caf5", border: "#7aa2f7", edBg: "#1a1b26", edFg: "#c0caf5", hl: "#24283b", kw: "#bb9af7", fn: "#7aa2f7", str: "#9ece6a", tp: "#2ac3de", cn: "#ff9e64", cm: "#565f89", accent: "#7aa2f7" },
+        "catppuccin-mocha": { name: "Catppuccin Mocha", tbBg: "#181825", tbFg: "#cdd6f4", border: "#cba6f7", edBg: "#1e1e2e", edFg: "#cdd6f4", hl: "#2a2b3d", kw: "#cba6f7", fn: "#89b4fa", str: "#a6e3a1", tp: "#f9e2af", cn: "#fab387", cm: "#6c7086", accent: "#cba6f7" },
+        "github-light":     { name: "GitHub Light",     tbBg: "#f6f8fa", tbFg: "#24292f", border: "#0969da", edBg: "#ffffff", edFg: "#24292f", hl: "#f3f6fa", kw: "#cf222e", fn: "#8250df", str: "#0a3069", tp: "#953800", cn: "#0550ae", cm: "#6e7781", accent: "#0969da" },
+        "github-dark":      { name: "GitHub Dark",      tbBg: "#161b22", tbFg: "#e6edf3", border: "#58a6ff", edBg: "#0d1117", edFg: "#e6edf3", hl: "#161b22", kw: "#ff7b72", fn: "#d2a8ff", str: "#a5d6ff", tp: "#ffa657", cn: "#79c0ff", cm: "#8b949e", accent: "#58a6ff" },
+        "gruvbox-dark":     { name: "Gruvbox Dark",     tbBg: "#1d2021", tbFg: "#ebdbb2", border: "#fabd2f", edBg: "#282828", edFg: "#ebdbb2", hl: "#32302f", kw: "#fb4934", fn: "#fabd2f", str: "#b8bb26", tp: "#83a598", cn: "#d3869b", cm: "#928374", accent: "#fabd2f" },
+        "nord":             { name: "Nord",             tbBg: "#272c36", tbFg: "#eceff4", border: "#88c0d0", edBg: "#2e3440", edFg: "#eceff4", hl: "#3b4252", kw: "#81a1c1", fn: "#88c0d0", str: "#a3be8c", tp: "#8fbcbb", cn: "#b48ead", cm: "#616e88", accent: "#88c0d0" },
+        "monokai-pro":      { name: "Monokai Pro",      tbBg: "#221f22", tbFg: "#fcfcfa", border: "#ffd866", edBg: "#2d2a2e", edFg: "#fcfcfa", hl: "#383539", kw: "#ff6188", fn: "#a9dc76", str: "#ffd866", tp: "#78dce8", cn: "#ab9df2", cm: "#727072", accent: "#ffd866" },
+        "solarized-dark":   { name: "Solarized Dark",   tbBg: "#073642", tbFg: "#93a1a1", border: "#268bd2", edBg: "#002b36", edFg: "#93a1a1", hl: "#073642", kw: "#859900", fn: "#268bd2", str: "#2aa198", tp: "#b58900", cn: "#cb4b16", cm: "#586e75", accent: "#268bd2" }
+      };
 
-      var currentTheme = themes[0];
+      var currentTheme = "flash-grenade";
       var vimState = 0; // 0=NORMAL, 1=INSERT, 2=OFF
-
-      var grid = document.getElementById("scheme-grid");
-      themes.forEach(function (t, idx) {
-        var btn = document.createElement("button");
-        btn.className = "scheme-card" + (idx === 0 ? " active" : "");
-        btn.style.backgroundColor = t.bg;
-        btn.style.color = t.fg;
-        btn.setAttribute("data-id", t.id);
-        btn.innerHTML =
-          '<span class="scheme-check">✓</span>' +
-          '<div class="scheme-bars">' +
-            '<div class="scheme-bar-row"><span class="scheme-seg" style="width:28%;background:' + t.acc + ';"></span><span class="scheme-seg" style="width:46%;background:' + t.fg + ';opacity:0.55;"></span></div>' +
-            '<div class="scheme-bar-row"><span class="scheme-seg" style="width:22%;background:' + t.kw + ';"></span><span class="scheme-seg" style="width:36%;background:' + t.str + ';"></span><span class="scheme-seg" style="width:24%;background:' + t.fn + ';"></span></div>' +
-            '<div class="scheme-bar-row"><span class="scheme-seg" style="width:34%;background:' + t.tp + ';"></span><span class="scheme-seg" style="width:42%;background:' + t.cm + ';opacity:0.85;"></span></div>' +
-          '</div>' +
-          '<div class="scheme-name">' + t.name + '</div>';
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".scheme-card").forEach(function (c) { c.classList.remove("active"); });
-          btn.classList.add("active");
-          applyTheme(t);
-        });
-        grid.appendChild(btn);
-      });
 
       function syncVimUI(t) {
         var lbl = document.getElementById("mock-vim-mode");
@@ -1162,63 +1141,71 @@
         if (vimState === 0) {
           lbl.textContent = "-- NORMAL --";
           lbl.style.display = "inline";
-          lbl.style.color = t.acc;
+          lbl.style.color = t.accent;
           pill.style.opacity = "1";
           pill.style.backgroundColor = t.hl;
-          pill.style.borderColor = t.acc;
-          pill.style.color = t.acc;
+          pill.style.borderColor = t.accent;
+          pill.style.color = t.accent;
         } else if (vimState === 1) {
           lbl.textContent = "-- INSERT --";
           lbl.style.display = "inline";
-          lbl.style.color = t.acc;
+          lbl.style.color = t.accent;
           pill.style.opacity = "1";
           pill.style.backgroundColor = t.hl;
-          pill.style.borderColor = t.acc;
-          pill.style.color = t.acc;
+          pill.style.borderColor = t.accent;
+          pill.style.color = t.accent;
         } else {
           lbl.style.display = "none";
-          pill.style.opacity = "0.55";
+          pill.style.opacity = "0.52";
           pill.style.backgroundColor = "transparent";
           pill.style.borderColor = "transparent";
-          pill.style.color = t.fg;
+          pill.style.color = t.tbFg;
         }
       }
 
-      function applyTheme(t) {
-        currentTheme = t;
+      function applyPreview(key) {
+        currentTheme = key;
+        var t = presets[key] || presets["flash-grenade"];
         var win = document.getElementById("mock-win");
         var tb = document.getElementById("mock-tb");
         var ed = document.getElementById("mock-ed");
         var hl = document.getElementById("mock-hl");
         var sb = document.getElementById("mock-sb");
 
-        win.style.borderColor = t.bdr;
-        tb.style.backgroundColor = t.tb;
-        tb.style.color = t.fg;
-        ed.style.backgroundColor = t.bg;
-        ed.style.color = t.fg;
+        win.style.borderColor = t.border;
+        tb.style.backgroundColor = t.tbBg;
+        tb.style.color = t.tbFg;
+        ed.style.backgroundColor = t.edBg;
+        ed.style.color = t.edFg;
         hl.style.backgroundColor = t.hl;
-        sb.style.backgroundColor = t.tb;
-        sb.style.color = t.fg;
-        document.getElementById("mock-title-text").textContent = "Flash — Theme: " + t.name;
+        sb.style.backgroundColor = t.tbBg;
+        sb.style.color = t.tbFg;
+        document.getElementById("mock-title-text").textContent = "scratchpad.md — Flash 1.0 (Theme: " + t.name + ")";
 
-        ed.querySelectorAll(".hd").forEach(function (el) { el.style.color = t.acc; el.style.fontWeight = "800"; });
+        ed.querySelectorAll(".hd").forEach(function (el) { el.style.color = t.accent; el.style.fontWeight = "800"; });
         ed.querySelectorAll(".kw").forEach(function (el) { el.style.color = t.kw; el.style.fontWeight = "700"; });
-        ed.querySelectorAll(".str").forEach(function (el) { el.style.color = t.str; });
         ed.querySelectorAll(".fn").forEach(function (el) { el.style.color = t.fn; el.style.fontWeight = "700"; });
-        ed.querySelectorAll(".tp").forEach(function (el) { el.style.color = t.tp; el.style.fontStyle = "italic"; });
+        ed.querySelectorAll(".str").forEach(function (el) { el.style.color = t.str; });
+        ed.querySelectorAll(".tp").forEach(function (el) { el.style.color = t.tp; });
         ed.querySelectorAll(".cn").forEach(function (el) { el.style.color = t.cn; el.style.fontWeight = "700"; });
-        ed.querySelectorAll(".lk").forEach(function (el) { el.style.color = t.lk; el.style.textDecoration = "underline"; });
         ed.querySelectorAll(".cm").forEach(function (el) { el.style.color = t.cm; el.style.fontStyle = "italic"; });
         syncVimUI(t);
       }
 
-      document.getElementById("mock-vim-pill").addEventListener("click", function () {
-        vimState = (vimState + 1) % 3;
-        syncVimUI(currentTheme);
+      document.querySelectorAll("#theme-pills .theme-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#theme-pills .theme-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          applyPreview(btn.getAttribute("data-theme"));
+        });
       });
 
-      applyTheme(themes[0]);
+      document.getElementById("mock-vim-pill").addEventListener("click", function () {
+        vimState = (vimState + 1) % 3;
+        syncVimUI(presets[currentTheme]);
+      });
+
+      applyPreview("flash-grenade");
     })();
   </script>
 </body>
